@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radheshyam Digital | Complete Digital Solutions</title>
+  <meta name="description" content="Ghar baithe sabhi online digital services payein — Exam Forms, PAN, PF KYC, Vehicle Insurance, Kisan Desk, Udyam, GST & RDS Ultra ERP." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #e0e7ff 0%, #f8fafc 45%, #d1fae5 100%);
+      min-height: 100vh;
+    }
+
+    /* Animated Shining Gradient Hero */
+    .hero-gradient {
+      background: linear-gradient(-45deg, #090e21, #1e3a8a, #2563eb, #0d9488, #4f46e5);
+      background-size: 380% 380%;
+      animation: gradientFlow 9s ease infinite;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Glossy Shine Sweep Effect */
+    .shine-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .shine-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-25deg);
+      animation: shineSweep 3.2s infinite;
+    }
+    @keyframes shineSweep {
+      0% { left: -130%; }
+      42%, 100% { left: 165%; }
+    }
+
+    /* Marquee Ticker */
+    .ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-move {
+      display: inline-flex;
+      gap: 2.5rem;
+      animation: tickerScroll 28s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-move {
+      animation-play-state: paused;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Glowing Service Card */
+    .service-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 36px -14px rgba(37, 99, 235, 0.28);
+    }
+    .service-card.selected-card {
+      border-color: #10b981 !important;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35), 0 14px 26px -10px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Hide Scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .glow-orb {
+      filter: blur(48px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* Modal Animation */
+    .modal-pop {
+      animation: popIn 0.22s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-36">
+
+  <!-- Main App Shell -->
+  <div class="max-w-5xl mx-auto md:my-6 md:rounded-3xl md:shadow-2xl md:overflow-hidden bg-slate-50/95 border border-white">
+
+    <!-- ================= LIVE TRENDING TICKER ================= -->
+    <div class="bg-slate-950 text-amber-300 text-[11px] md:text-xs font-semibold py-2 border-b border-white/10 ticker-wrap">
+      <div class="ticker-move">
+        <span><i class="fa-solid fa-fire text-orange-400 mr-1"></i> Bike & Tractor Insurance — 2 Minute me WhatsApp Policy</span>
+        <span><i class="fa-solid fa-graduation-cap text-cyan-400 mr-1"></i> MPPSC, MP ESB, SSC & MP TAAS Scholarship Forms Open</span>
+        <span><i class="fa-solid fa-wheat-awn text-emerald-400 mr-1"></i> Certified Khasra-Naksha & Farmer ID Instant PDF</span>
+        <span><i class="fa-solid fa-rocket text-fuchsia-400 mr-1"></i> Vyapari Special: RDS Ultra ERP Software Free Demo Available</span>
+        <span><i class="fa-solid fa-fire text-orange-400 mr-1"></i> Bike & Tractor Insurance — 2 Minute me WhatsApp Policy</span>
+        <span><i class="fa-solid fa-graduation-cap text-cyan-400 mr-1"></i> MPPSC, MP ESB, SSC & MP TAAS Scholarship Forms Open</span>
+        <span><i class="fa-solid fa-wheat-awn text-emerald-400 mr-1"></i> Certified Khasra-Naksha & Farmer ID Instant PDF</span>
+        <span><i class="fa-solid fa-rocket text-fuchsia-400 mr-1"></i> Vyapari Special: RDS Ultra ERP Software Free Demo Available</span>
+      </div>
+    </div>
+
+    <!-- ================= HERO HEADER ================= -->
+    <header class="hero-gradient relative text-white px-5 pt-6 pb-11 overflow-hidden">
+      <div class="glow-orb absolute -top-12 -left-12 w-52 h-52 rounded-full bg-cyan-400"></div>
+      <div class="glow-orb absolute -bottom-14 -right-12 w-56 h-56 rounded-full bg-fuchsia-500"></div>
+
+      <!-- Top Utility Bar -->
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div id="statusBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[11px] md:text-xs font-semibold">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+          </span>
+          <span>Timing: 9:00 AM - 5:00 PM</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Language Toggle -->
+          <button onclick="toggleLanguage()" id="langBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-[11px] md:text-xs font-bold transition">
+            <i class="fa-solid fa-language text-cyan-300"></i> <span>हिंदी</span>
+          </button>
+          <!-- QR Button -->
+          <button onclick="openQrModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-[11px] md:text-xs font-bold transition">
+            <i class="fa-solid fa-qrcode text-emerald-300"></i> QR
+          </button>
+          <!-- Share Button -->
+          <button onclick="shareHub()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-[11px] md:text-xs font-bold transition">
+            <i class="fa-solid fa-share-nodes text-amber-300"></i> Share
+          </button>
+        </div>
+      </div>
+
+      <!-- Brand Title -->
+      <div class="relative z-10 text-center max-w-2xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-400/25 to-emerald-400/25 border border-amber-300/40 text-amber-200 text-[11px] md:text-xs font-bold tracking-wide uppercase mb-3">
+          <i class="fa-solid fa-shield-halved text-emerald-300"></i>
+          <span id="trustLine">Udyam (MSME) Registered • 100% Safe Online Service</span>
+        </div>
+
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight drop-shadow-md">
+          Radheshyam Digital
+        </h1>
+        <p id="subHeadline" class="mt-2 text-sm md:text-base font-medium text-cyan-100">
+          Complete Digital Solutions — Kahin Se Bhi, Ghar Baithe
+        </p>
+
+        <p id="ctaLine" class="mt-3 inline-block px-4 py-1.5 rounded-xl bg-black/25 border border-white/15 text-xs md:text-sm font-semibold text-amber-200">
+          घर बैठे डिजिटल सर्विस पाने के लिए नीचे सर्विस पर क्लिक करें 🙏🙏
+        </p>
+
+        <!-- Smart Search Bar -->
+        <div class="mt-5 relative max-w-lg mx-auto">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search service (PAN, Insurance, Khasra, PF, Exam, ERP)..."
+            class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white text-slate-800 placeholder-slate-400 text-sm font-medium shadow-xl focus:outline-none focus:ring-4 focus:ring-cyan-400/45"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Quick Search Chips -->
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-[11px]">
+          <span class="text-cyan-200/80 mr-1">Popular:</span>
+          <button onclick="quickSearch('Insurance')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/15 transition">Bike Insurance</button>
+          <button onclick="quickSearch('PAN')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/15 transition">PAN Card</button>
+          <button onclick="quickSearch('Khasra')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/15 transition">Khasra-Naksha</button>
+          <button onclick="quickSearch('PF')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/15 transition">PF KYC</button>
+          <button onclick="quickSearch('ERP')" class="px-2.5 py-1 rounded-lg bg-amber-400/25 hover:bg-amber-400/35 border border-amber-300/30 text-amber-200 transition">RDS ERP</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= 3-STEP ONLINE PROCESS + TRUST METRICS ================= -->
+    <section class="relative z-20 -mt-6 px-4 md:px-6">
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-4 grid grid-cols-3 gap-2 md:gap-4 text-center">
+        <div class="flex flex-col items-center">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-400 to-green-600 text-white flex items-center justify-center shadow-md mb-1.5">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+          </div>
+          <span id="step1Title" class="text-[11px] md:text-xs font-extrabold text-slate-800">1. Send Docs</span>
+          <span id="step1Sub" class="text-[10px] text-slate-500">WhatsApp par</span>
+        </div>
+
+        <div class="flex flex-col items-center border-x border-slate-100 px-1">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-md mb-1.5">
+            <i class="fa-solid fa-indian-rupee-sign text-lg"></i>
+          </div>
+          <span id="step2Title" class="text-[11px] md:text-xs font-extrabold text-slate-800">2. Preview & UPI</span>
+          <span id="step2Sub" class="text-[10px] text-slate-500">Confirm ke baad</span>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-md mb-1.5">
+            <i class="fa-solid fa-file-circle-check text-lg"></i>
+          </div>
+          <span id="step3Title" class="text-[11px] md:text-xs font-extrabold text-slate-800">3. Fast PDF</span>
+          <span id="step3Sub" class="text-[10px] text-slate-500">Digital Receipt</span>
+        </div>
+      </div>
+
+      <!-- Mini Trust Highlights -->
+      <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+        <div class="bg-white/80 border border-slate-200/70 rounded-xl py-2 px-2.5 flex items-center justify-center gap-2 text-[11px] font-bold text-slate-700">
+          <i class="fa-solid fa-bolt text-amber-500"></i> 2–15 Min Fast Work
+        </div>
+        <div class="bg-white/80 border border-slate-200/70 rounded-xl py-2 px-2.5 flex items-center justify-center gap-2 text-[11px] font-bold text-slate-700">
+          <i class="fa-solid fa-receipt text-emerald-500"></i> Digital ERP Receipt
+        </div>
+        <div class="bg-white/80 border border-slate-200/70 rounded-xl py-2 px-2.5 flex items-center justify-center gap-2 text-[11px] font-bold text-slate-700">
+          <i class="fa-solid fa-lock text-blue-600"></i> 100% Data Privacy
+        </div>
+        <div class="bg-white/80 border border-slate-200/70 rounded-xl py-2 px-2.5 flex items-center justify-center gap-2 text-[11px] font-bold text-slate-700">
+          <i class="fa-solid fa-globe text-purple-600"></i> All-India Online
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORY FILTER TABS ================= -->
+    <nav class="sticky top-0 z-30 bg-slate-50/90 backdrop-blur-lg border-b border-slate-200/70 px-4 md:px-6 py-3 mt-4">
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <!-- Populated by JS -->
+      </div>
+    </nav>
+
+    <!-- ================= SERVICES GRID ================= -->
+    <main class="px-4 md:px-6 mt-5 space-y-8" id="servicesContainer">
+      <!-- Populated dynamically by JS -->
+    </main>
+
+    <!-- Empty Search State -->
+    <div id="noResults" class="hidden text-center py-12 px-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-3">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+      <h3 class="text-base font-bold text-slate-800">Yeh service list me nahi mili?</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-4">Koi baat nahi! Seedhe WhatsApp par message karein — hum sabhi online digital kaam karte hain.</p>
+      <button onclick="openQuickOrderModal(['Custom Digital Service Inquiry'])"
+         class="shine-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 text-white text-sm font-bold shadow-lg">
+        <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp par Puchhein
+      </button>
+    </div>
+
+    <!-- ================= SPECIAL B2B / ERP SPOTLIGHT BANNER ================= -->
+    <section class="px-4 md:px-6 mt-9">
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-900 text-white p-5 md:p-6 shadow-xl border border-indigo-500/30">
+        <div class="glow-orb absolute -right-8 -top-8 w-40 h-40 rounded-full bg-amber-400"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/40 text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-2">
+              <i class="fa-solid fa-crown mr-1"></i> For MP Online, CSC & Retail Shop Owners
+            </span>
+            <h2 class="text-lg md:text-2xl font-extrabold">RDS Ultra ERP — Apni Dukan ko 100% Smart Banayein!</h2>
+            <p class="text-xs md:text-sm text-indigo-100 mt-1.5 leading-relaxed">
+              Daily Cash/UPI Hisab, Separate Net Profit Tracking, 1-Click Udhari WhatsApp Reminder, Work Progress Tracker & Clean Digital Receipts — sirf apne mobile/laptop par.
+            </p>
+          </div>
+          <button onclick="openQuickOrderModal(['RDS Ultra ERP Software Free Demo'])"
+             class="shine-btn shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-sm shadow-lg hover:scale-[1.02] transition">
+            <i class="fa-solid fa-rocket"></i> Book Free ERP Demo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE TRUST FAQ ================= -->
+    <section class="px-4 md:px-6 mt-8">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
+          <h2 id="faqHeading" class="text-base md:text-lg font-extrabold text-slate-800">Online Service Kaise Kaam Karti Hai? (FAQs)</h2>
+        </div>
+
+        <div class="space-y-2.5" id="faqContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER (ZERO PHYSICAL ADDRESS) ================= -->
+    <footer class="mt-9 px-5 py-8 bg-slate-900 text-slate-300 text-center">
+      <h3 class="text-white font-extrabold text-xl">Radheshyam Digital</h3>
+      <p class="text-xs text-cyan-300 font-semibold mt-1">Complete Digital Solutions • Kahin Se Bhi, Ghar Baithe</p>
+
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-xs">
+        <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-semibold">
+          <i class="fa-regular fa-clock text-emerald-400 mr-1"></i> 9:00 AM - 5:00 PM
+        </span>
+        <a href="tel:7999029169" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition">
+          <i class="fa-solid fa-phone text-sky-400 mr-1"></i> 7999029169
+        </a>
+        <a href="https://wa.me/917999029169" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-semibold hover:bg-emerald-500/30 transition">
+          <i class="fa-brands fa-whatsapp mr-1"></i> wa.me/917999029169
+        </a>
+      </div>
+
+      <p class="mt-4 text-xs md:text-sm text-amber-300 font-bold">
+        घर बैठे डिजिटल सर्विस पाने के लिए link पर click kare 🙏🙏
+      </p>
+      <p class="mt-3 text-[11px] text-slate-500">
+        © 2026 Radheshyam Digital — Complete Digital Solutions. All Rights Reserved.
+      </p>
+    </footer>
+  </div>
+
+  <!-- ================= FLOATING MULTI-SERVICE CART BAR ================= -->
+  <div id="cartBar" class="hidden fixed bottom-20 left-0 right-0 z-40 px-4">
+    <div class="max-w-3xl mx-auto rounded-2xl bg-slate-900 text-white p-3.5 shadow-2xl border border-emerald-400/40 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-emerald-500 text-white font-extrabold flex items-center justify-center text-sm" id="cartCount">0</div>
+        <div class="truncate">
+          <p class="text-xs font-extrabold text-emerald-300">Services Selected</p>
+          <p class="text-[11px] text-slate-300 truncate" id="cartSummaryText"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="clearCart()" class="px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">Clear</button>
+        <button onclick="openQuickOrderModal(selectedServices)" class="shine-btn px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-500 text-white text-xs font-extrabold shadow-md">
+          Order All <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY BOTTOM ACTION BAR ================= -->
+  <div class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl border-t border-slate-200/80 shadow-[0_-8px_25px_rgba(15,23,42,0.08)] px-4 py-3">
+    <div class="max-w-5xl mx-auto grid grid-cols-2 gap-3">
+      <a href="tel:7999029169"
+         class="flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 text-white font-bold text-sm shadow-md active:scale-95 transition">
+        <i class="fa-solid fa-phone-volume"></i> Call: 7999029169
+      </a>
+      <button onclick="openQuickOrderModal(selectedServices.length ? selectedServices : ['General Online Digital Service'])"
+         class="shine-btn flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold text-sm shadow-md active:scale-95 transition">
+        <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Order
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 1: DOCUMENT CHECKLIST ================= -->
+  <div id="docsModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-pop bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-100">
+      <div class="bg-gradient-to-r from-blue-700 to-indigo-700 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-bold text-cyan-200">Required Documents</span>
+          <h3 id="docsModalTitle" class="text-base font-extrabold leading-snug">Service Name</h3>
+        </div>
+        <button onclick="closeModal('docsModal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center justify-between text-xs bg-indigo-50 text-indigo-800 px-3.5 py-2 rounded-xl font-semibold mb-4">
+          <span><i class="fa-regular fa-clock mr-1"></i> Estimated Time:</span>
+          <span id="docsModalTime" class="font-extrabold">5–15 Minutes</span>
+        </div>
+        <ul id="docsModalList" class="space-y-2.5 text-sm text-slate-700 mb-5"></ul>
+        <p class="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-100 mb-4">
+          <i class="fa-solid fa-circle-info text-blue-500 mr-1"></i>
+          Saaf photo ya PDF WhatsApp par bhejein — final submit se pehle preview confirmation milega.
+        </p>
+        <button id="docsModalOrderBtn" class="shine-btn w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-extrabold text-sm shadow-md">
+          <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> Proceed to WhatsApp Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: SMART QUICK ORDER FORM ================= -->
+  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-pop bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-100">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-100">Fast WhatsApp Order</span>
+          <h3 class="text-base font-extrabold">Confirm Your Order Details</h3>
+        </div>
+        <button onclick="closeModal('orderModal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label class="text-xs font-bold text-slate-600 block mb-1.5">Selected Service(s):</label>
+          <div id="orderServicesChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-600 block mb-1">Aapka Naam (Your Name) *</label>
+          <input type="text" id="custName" placeholder="e.g. Rajesh Verma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-600 block mb-1">Extra Detail / Vehicle No. / Exam Name (Optional)</label>
+          <input type="text" id="custNote" placeholder="e.g. MP10-XX-1234 ya MP ESB Form" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <button onclick="submitWhatsAppOrder()" class="shine-btn w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-extrabold text-sm shadow-lg">
+          <i class="fa-brands fa-whatsapp text-base mr-1.5"></i> Send Order on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: SCAN & SHARE QR CODE ================= -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-pop bg-white rounded-3xl max-w-xs w-full p-6 text-center shadow-2xl border border-slate-100">
+      <div class="flex justify-between items-center mb-3">
+        <span class="text-xs font-extrabold text-indigo-700 uppercase">Scan Digital Hub</span>
+        <button onclick="closeModal('qrModal')" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      </div>
+      <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 inline-block">
+        <img id="qrImage" src="" alt="Radheshyam Digital QR" class="w-48 h-48 rounded-lg" />
+      </div>
+      <h4 class="mt-3 font-extrabold text-slate-800 text-sm">Radheshyam Digital</h4>
+      <p class="text-[11px] text-slate-500 mt-0.5">Scan karke ghar baithe sabhi online services payein</p>
+      <p class="text-[11px] font-bold text-emerald-600 mt-2">9:00 AM - 5:00 PM • 7999029169</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl border border-white/15">
+    Copied! Ab kahin bhi share karein.
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    const PHONE = "917999029169";
+    let currentLang = "en";
+    let activeCategory = "all";
+    let searchQuery = "";
+    let selectedServices = [];
+    let modalOrderServices = [];
+
+    const serviceCategories = [
+      {
+        id: "students",
+        name: "Students & Exams",
+        nameHi: "छात्र एवं सरकारी भर्ती",
+        badgeColor: "from-blue-600 to-indigo-600",
+        iconBg: "from-blue-500 to-indigo-600",
+        ringColor: "border-blue-100",
+        items: [
+          {
+            title: "Sarkari Bharti & Exam Forms",
+            desc: "MPPSC, MP ESB (Vyapam), SSC, Railway, Banking, Police & Agniveer online forms.",
+            icon: "fa-file-signature",
+            tag: "Zero Error",
+            time: "15–20 Min",
+            docs: ["10th / 12th / Graduation Marksheet", "Passport Photo & Signature", "Aadhaar Card & Mobile Number", "Caste / Domicile Certificate (if applicable)"]
+          },
+          {
+            title: "MP TAAS & Scholarship Forms",
+            desc: "New profile registration, Aadhaar e-KYC, renewal & post-matric scholarship.",
+            icon: "fa-graduation-cap",
+            tag: "Popular",
+            time: "10–15 Min",
+            docs: ["Samagra ID & Aadhaar Card", "Digital Caste & Income Certificate", "Previous Year Marksheet & Fee Receipt", "NPCI/DBT Linked Bank Passbook"]
+          },
+          {
+            title: "College Admission & Admit Card",
+            desc: "E-Pravesh counseling, university exam forms, enrollment, result & admit cards.",
+            icon: "fa-id-card-clip",
+            tag: "Instant PDF",
+            time: "5–10 Min",
+            docs: ["Application / Roll Number", "10th & 12th Marksheet", "Photo, Signature & Mobile OTP"]
+          },
+          {
+            title: "Bulk School & Coaching Printing",
+            desc: "Coaching notes, question papers, scholarship forms & bulk PVC ID cards.",
+            icon: "fa-print",
+            tag: "Bulk Discount",
+            time: "Same Day",
+            docs: ["PDF / Word File on WhatsApp", "Total Quantity & Paper Size Requirement"]
+          }
+        ]
+      },
+      {
+        id: "documents",
+        name: "PAN, PF & Smart Cards",
+        nameHi: "पैन, पीएफ और स्मार्ट कार्ड",
+        badgeColor: "from-fuchsia-600 to-purple-600",
+        iconBg: "from-fuchsia-500 to-purple-600",
+        ringColor: "border-purple-100",
+        items: [
+          {
+            title: "PAN Card (New / Correction / Reprint)",
+            desc: "Naya PAN card, naam/DOB/father name sudhar, e-PAN aur PAN-Aadhaar link.",
+            icon: "fa-address-card",
+            tag: "Top Service",
+            time: "e-PAN 2–3 Days",
+            docs: ["Aadhaar Card (Clear Photo)", "2 Passport Size Photos & Signature", "Old PAN Copy (for correction/reprint)", "Active Mobile Number & Email"]
+          },
+          {
+            title: "PF / EPFO KYC & Withdrawal",
+            desc: "UAN activation, bank/PAN KYC update, PF advance claim & full settlement.",
+            icon: "fa-vault",
+            tag: "100% Safe",
+            time: "10–15 Min Apply",
+            docs: ["UAN Number & Password", "Aadhaar Linked Mobile Number (for OTP)", "Bank Passbook / Cancelled Cheque Photo", "PAN Card"]
+          },
+          {
+            title: "ABHA, APAAR & Ayushman Card",
+            desc: "Health ID (ABHA), Student APAAR ID, Ayushman card download & e-KYC.",
+            icon: "fa-heart-pulse",
+            tag: "Fast KYC",
+            time: "5–10 Min",
+            docs: ["Aadhaar Card", "Samagra ID / Ration Card (for Ayushman)", "Mobile Number for OTP"]
+          },
+          {
+            title: "Waterproof PVC Smart Card",
+            desc: "High-quality laser PVC print for Aadhaar, PAN, Voter, DL, RC & Ayushman.",
+            icon: "fa-credit-card",
+            tag: "HD Quality",
+            time: "Instant Print",
+            docs: ["Original PDF / Clear Front-Back Photo on WhatsApp"]
+          },
+          {
+            title: "Aay, Jati, Niwas & Shram Card",
+            desc: "Income, Domicile, Caste certificate apply & MP Shram Sewa / E-Shram card.",
+            icon: "fa-file-shield",
+            tag: "Govt Docs",
+            time: "Online Apply",
+            docs: ["Aadhaar Card & Samagra ID", "Passport Size Photo", "Self-Declaration / Old Record (for Caste)"]
+          }
+        ]
+      },
+      {
+        id: "kisan",
+        name: "Kisan & Zameen Desk",
+        nameHi: "किसान एवं ज़मीन डेस्क",
+        badgeColor: "from-emerald-600 to-teal-600",
+        iconBg: "from-emerald-500 to-teal-600",
+        ringColor: "border-emerald-100",
+        items: [
+          {
+            title: "Certified Khasra, Khatauni & Naksha",
+            desc: "MP Bhu-Abhilekh se digitally signed Khasra, B1 Khatauni aur Zameen Naksha PDF.",
+            icon: "fa-map-location-dot",
+            tag: "Instant PDF",
+            time: "5 Minutes",
+            docs: ["District, Tehsil & Village Name", "Khasra Number ya Bhoomiswami Name"]
+          },
+          {
+            title: "Farmer ID, PM & CM Kisan e-KYC",
+            desc: "MP Farmer Registry ID, PM/CM Kisan installment check, e-KYC & DBT status.",
+            icon: "fa-wheat-awn",
+            tag: "Kisan Special",
+            time: "10 Minutes",
+            docs: ["Aadhaar Card & Mobile OTP", "Khasra / B1 Copy", "Samagra ID"]
+          },
+          {
+            title: "Samagra e-KYC & Sarkari Yojna",
+            desc: "Samagra Parivar ID update, member add, Ladli Behna & Sambal 2.0 card.",
+            icon: "fa-users-gear",
+            tag: "Fast Update",
+            time: "10 Minutes",
+            docs: ["Samagra ID (8 & 9 Digit)", "Aadhaar Card & Mobile Number", "Bank Passbook (for DBT)"]
+          }
+        ]
+      },
+      {
+        id: "vehicle",
+        name: "Vehicle Insurance & RTO",
+        nameHi: "वाहन बीमा एवं आरटीओ",
+        badgeColor: "from-orange-500 to-rose-600",
+        iconBg: "from-orange-500 to-rose-500",
+        ringColor: "border-orange-100",
+        items: [
+          {
+            title: "Bike / Two-Wheeler Insurance",
+            desc: "Third-party & comprehensive policy — 2 minute me official PDF WhatsApp par.",
+            icon: "fa-motorcycle",
+            tag: "2 Min Policy",
+            time: "2–5 Minutes",
+            docs: ["Vehicle RC Front-Back Photo", "Previous Policy Photo (if available)", "Owner Mobile Number & Email"]
+          },
+          {
+            title: "Tractor, Car & Commercial Insurance",
+            desc: "Tractor, Bolero, Pickup aur Car ka best-rate full/third-party insurance.",
+            icon: "fa-tractor",
+            tag: "Best Rate",
+            time: "5–10 Minutes",
+            docs: ["Vehicle RC Copy", "Owner Aadhaar / PAN (for KYC)", "Previous Policy Details"]
+          },
+          {
+            title: "Driving Licence, RC & Challan",
+            desc: "Learner/Permanent DL apply, Parivahan RC/DL PDF download & e-Challan check.",
+            icon: "fa-id-badge",
+            tag: "RTO Online",
+            time: "10–15 Min",
+            docs: ["Aadhaar Card & 10th Marksheet (for DL)", "Blood Group & Photo", "Vehicle Number (for RC/Challan)"]
+          },
+          {
+            title: "FASTag New Issue & Recharge",
+            desc: "Car/commercial vehicle FASTag KYC, balance recharge & blacklist check.",
+            icon: "fa-road",
+            tag: "Instant",
+            time: "5 Minutes",
+            docs: ["Vehicle Number & RC Copy", "Owner Mobile Number"]
+          }
+        ]
+      },
+      {
+        id: "banking",
+        name: "Banking, IPPB & DBT",
+        nameHi: "बैंकिंग, IPPB और DBT",
+        badgeColor: "from-teal-600 to-cyan-700",
+        iconBg: "from-teal-500 to-cyan-600",
+        ringColor: "border-teal-100",
+        items: [
+          {
+            title: "IPPB, Child Aadhaar & DBT Help",
+            desc: "IPPB account guidance, NPCI/DBT seeding check aur Child Aadhaar info.",
+            icon: "fa-building-columns",
+            tag: "Trusted",
+            time: "5–10 Min",
+            docs: ["Aadhaar Card & Mobile Number", "Child Birth Certificate (for Child Aadhaar guidance)"]
+          },
+          {
+            title: "AEPS Safe Banking & Cash Info",
+            desc: "Aadhaar banking guidance, mini statement, balance check & fraud safety.",
+            icon: "fa-fingerprint",
+            tag: "100% Secure",
+            time: "Instant",
+            docs: ["Bank Name & Aadhaar Linked Details"]
+          },
+          {
+            title: "Account Opening & Bank KYC",
+            desc: "Zero-balance digital account guidance & bank KYC form assistance.",
+            icon: "fa-landmark",
+            tag: "Easy Guide",
+            time: "10–15 Min",
+            docs: ["Aadhaar Card & PAN Card", "Active Mobile Number"]
+          }
+        ]
+      },
+      {
+        id: "telecom",
+        name: "SIM, Travel & Utility Bills",
+        nameHi: "सिम, टिकट और बिल भुगतान",
+        badgeColor: "from-sky-600 to-blue-700",
+        iconBg: "from-sky-500 to-blue-600",
+        ringColor: "border-sky-100",
+        items: [
+          {
+            title: "Jio & Airtel SIM / MNP (Port)",
+            desc: "New SIM guidance, MNP porting offers aur best cashback mobile/DTH recharge.",
+            icon: "fa-sim-card",
+            tag: "Best Plans",
+            time: "5 Minutes",
+            docs: ["Mobile Number & Current Operator Name", "UPC Porting Code (for MNP)"]
+          },
+          {
+            title: "IRCTC Train Ticket & Passport",
+            desc: "Confirmed rail tickets, Tatkal inquiry aur New/Renewal Passport appointment.",
+            icon: "fa-train-subway",
+            tag: "Fast Booking",
+            time: "5–15 Min",
+            docs: ["Passenger Name, Age & Travel Date (Train)", "Aadhaar, PAN & 10th Marksheet (Passport)"]
+          },
+          {
+            title: "Electricity & BBPS Utility Bills",
+            desc: "MPPKVVCL / All-India Bijli bill, Gas cylinder, Water bill & instant receipt.",
+            icon: "fa-bolt",
+            tag: "Instant Receipt",
+            time: "2 Minutes",
+            docs: ["IVRS / Consumer Number & Board Name"]
+          }
+        ]
+      },
+      {
+        id: "vyapari",
+        name: "Vyapari & B2B Solutions",
+        nameHi: "व्यापारी एवं B2B सॉल्यूशंस",
+        badgeColor: "from-amber-500 to-orange-600",
+        iconBg: "from-amber-500 to-orange-600",
+        ringColor: "border-amber-100",
+        items: [
+          {
+            title: "Udyam (MSME) & Gumasta Licence",
+            desc: "Official Govt MSME Udyam certificate aur MP Shop Act / Gumasta licence.",
+            icon: "fa-store",
+            tag: "Business Pro",
+            time: "15–30 Min",
+            docs: ["Owner Aadhaar & PAN Card", "Shop Name & Business Start Date", "Bank Account & IFSC Code"]
+          },
+          {
+            title: "GST Registration & ITR Support",
+            desc: "New GST number apply, business compliance aur CA/ITR filing assistance.",
+            icon: "fa-file-invoice-dollar",
+            tag: "B2B Service",
+            time: "Online Filing",
+            docs: ["PAN, Aadhaar & Passport Photo", "Electricity Bill / Rent Agreement", "Bank Statement / Cancelled Cheque"]
+          },
+          {
+            title: "RDS Ultra ERP Software (B2B)",
+            desc: "MP Online, CSC & Retail dukandaron ke liye Cash, Udhari, Profit & Receipt ERP.",
+            icon: "fa-laptop-code",
+            tag: "Free Demo",
+            time: "5 Min Setup",
+            docs: ["Shop Name & Owner Name", "WhatsApp Number for 7-Day Trial Demo"]
+          },
+          {
+            title: "Digital Posters & Business QR Hub",
+            desc: "Apne business ke liye WhatsApp ads, festival posters aur online service webpage.",
+            icon: "fa-wand-magic-sparkles",
+            tag: "Brand Growth",
+            time: "Same Day",
+            docs: ["Business Name, Services List & Contact Number"]
+          }
+        ]
+      }
+    ];
+
+    const faqs = [
+      {
+        q: "Bina dukan aaye online kaam karwana safe kaise hai?",
+        qHi: "बिना दुकान आए ऑनलाइन काम करवाना सुरक्षित कैसे है?",
+        a: "Hum Udyam (MSME) Registered Digital Solutions hain. Har kaam ka final submit karne se pehle aapko WhatsApp par screenshot bhej kar verify karwaya jata hai, aur kaam pura hone par official PDF aur Digital ERP Receipt milti hai."
+      },
+      {
+        q: "Payment kab aur kaise karna hoga?",
+        qHi: "पेमेंट कब और कैसे करना होगा?",
+        a: "Document check hone ke baad aapko fix total charge bataya jata hai. Aap PhonePe, GPay ya Paytm se seedha UPI (7999029169) par safe payment kar sakte hain."
+      },
+      {
+        q: "Kaam pura hone me kitna samay lagta hai?",
+        qHi: "काम पूरा होने में कितना समय लगता है?",
+        a: "Bike Insurance, Khasra-Naksha, Bijli Bill aur Admit Card 2–5 minute me WhatsApp PDF par mil jate hain. Exam Forms, PAN aur Udyam 10–20 minute me submit hokar receipt mil jati hai."
+      },
+      {
+        q: "Kya main ek saath 2–3 kaam order kar sakta hoon?",
+        qHi: "क्या मैं एक साथ 2–3 काम ऑर्डर कर सकता हूँ?",
+        a: "Haan! Har service card par '+ Add' button dabayein aur neeche 'Order All' par click karke ek hi WhatsApp message me apne saare kaam bhej dein."
+      }
+    ];
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "hi" : "en";
+      document.getElementById("langBtn").innerHTML = currentLang === "en"
+        ? '<i class="fa-solid fa-language text-cyan-300"></i> <span>हिंदी</span>'
+        : '<i class="fa-solid fa-language text-cyan-300"></i> <span>English</span>';
+
+      document.getElementById("subHeadline").textContent = currentLang === "en"
+        ? "Complete Digital Solutions — Kahin Se Bhi, Ghar Baithe"
+        : "कम्पलीट डिजिटल सॉल्यूशंस — कहीं से भी, घर बैठे ऑनलाइन सेवा";
+      document.getElementById("step1Title").textContent = currentLang === "en" ? "1. Send Docs" : "1. डॉक्यूमेंट भेजें";
+      document.getElementById("step2Title").textContent = currentLang === "en" ? "2. Preview & UPI" : "2. वेरिफाई व UPI";
+      document.getElementById("step3Title").textContent = currentLang === "en" ? "3. Fast PDF" : "3. तुरंत PDF पाएं";
+      document.getElementById("faqHeading").textContent = currentLang === "en"
+        ? "Online Service Kaise Kaam Karti Hai? (FAQs)"
+        : "ऑनलाइन सर्विस कैसे काम करती है? (अक्सर पूछे जाने वाले सवाल)";
+
+      renderTabs();
+      renderServices();
+      renderFaqs();
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById("categoryTabs");
+      const allBtnClass = activeCategory === "all"
+        ? "bg-gradient-to-r from-slate-900 to-indigo-900 text-white shadow-md"
+        : "bg-white text-slate-600 border border-slate-200 hover:border-indigo-300";
+
+      let html = `
+        <button onclick="selectCategory('all')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition ${allBtnClass}">
+          <i class="fa-solid fa-layer-group mr-1"></i> ${currentLang === "en" ? "All Services" : "सभी सेवाएं"}
+        </button>
+      `;
+
+      serviceCategories.forEach(cat => {
+        const isActive = activeCategory === cat.id;
+        const btnClass = isActive
+          ? `bg-gradient-to-r ${cat.badgeColor} text-white shadow-md`
+          : "bg-white text-slate-600 border border-slate-200 hover:border-indigo-300";
+        html += `
+          <button onclick="selectCategory('${cat.id}')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition ${btnClass}">
+            ${currentLang === "en" ? cat.name : cat.nameHi}
+          </button>
+        `;
+      });
+      tabsContainer.innerHTML = html;
+    }
+
+    function renderServices() {
+      const container = document.getElementById("servicesContainer");
+      const noResults = document.getElementById("noResults");
+      let html = "";
+      let totalVisible = 0;
+
+      serviceCategories.forEach((cat, cIdx) => {
+        if (activeCategory !== "all" && activeCategory !== cat.id) return;
+
+        const filteredItems = cat.items
+          .map((item, iIdx) => ({ ...item, cIdx, iIdx }))
+          .filter(item => {
+            const text = `${item.title} ${item.desc} ${cat.name} ${cat.nameHi} ${item.tag} ${item.docs.join(" ")}`.toLowerCase();
+            return text.includes(searchQuery.toLowerCase());
+          });
+
+        if (filteredItems.length === 0) return;
+        totalVisible += filteredItems.length;
+
+        html += `
+          <section>
+            <div class="flex items-center justify-between mb-3.5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-gradient-to-r ${cat.badgeColor} text-white text-xs md:text-sm font-extrabold shadow-sm">
+                <i class="fa-solid fa-sparkles text-amber-200 text-[11px]"></i> ${currentLang === "en" ? cat.name : cat.nameHi}
+              </span>
+              <span class="text-[11px] font-bold text-slate-400">${filteredItems.length} Services</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${filteredItems.map(item => {
+                const isSelected = selectedServices.includes(item.title);
+                return `
+                <div class="service-card ${isSelected ? 'selected-card' : ''} rounded-2xl p-4 border ${cat.ringColor} shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                      <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${cat.iconBg} text-white flex items-center justify-center text-lg shadow-md">
+                        <i class="fa-solid ${item.icon}"></i>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">${item.tag}</span>
+                        <button onclick="toggleSelectService('${item.title.replace(/'/g, "\\'")}')" title="Add to Multi-Order"
+                          class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border transition ${isSelected ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-white text-slate-600 border-slate-300 hover:border-emerald-500 hover:text-emerald-600'}">
+                          ${isSelected ? '<i class="fa-solid fa-check"></i> Added' : '+ Add'}
+                        </button>
+                      </div>
+                    </div>
+                    <h3 class="text-sm md:text-base font-extrabold text-slate-800 leading-snug">${item.title}</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${item.desc}</p>
+                    <p class="text-[11px] font-semibold text-indigo-600 mt-2"><i class="fa-regular fa-clock mr-1"></i> ${item.time}</p>
+                  </div>
+
+                  <div class="mt-4 grid grid-cols-5 gap-2">
+                    <button onclick="openDocsModal(${item.cIdx}, ${item.iIdx})"
+                      class="col-span-2 py-2.5 px-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold border border-indigo-100 transition flex items-center justify-center gap-1">
+                      <i class="fa-solid fa-list-check"></i> Docs
+                    </button>
+                    <button onclick="openQuickOrderModal(['${item.title.replace(/'/g, "\\'")}'])"
+                      class="shine-btn col-span-3 py-2.5 px-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+                      <i class="fa-brands fa-whatsapp text-sm"></i> Order
+                    </button>
+                  </div>
+                </div>
+              `}).join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+      noResults.classList.toggle("hidden", totalVisible > 0);
+    }
+
+    function renderFaqs() {
+      const container = document.getElementById("faqContainer");
+      container.innerHTML = faqs.map((f, idx) => `
+        <div class="border border-slate-200/80 rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(${idx})" class="w-full px-4 py-3 text-left flex items-center justify-between gap-2 bg-slate-50/70 hover:bg-slate-100/80 transition">
+            <span class="text-xs md:text-sm font-bold text-slate-800">${currentLang === "en" ? f.q : f.qHi}</span>
+            <i id="faqIcon-${idx}" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+          </button>
+          <div id="faqAns-${idx}" class="hidden px-4 py-3 text-xs text-slate-600 leading-relaxed bg-white border-t border-slate-100">
+            ${f.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleFaq(idx) {
+      const ans = document.getElementById(`faqAns-${idx}`);
+      const icon = document.getElementById(`faqIcon-${idx}`);
+      ans.classList.toggle("hidden");
+      icon.classList.toggle("rotate-180");
+    }
+
+    function toggleSelectService(title) {
+      if (selectedServices.includes(title)) {
+        selectedServices = selectedServices.filter(s => s !== title);
+      } else {
+        selectedServices.push(title);
+      }
+      updateCartBar();
+      renderServices();
+    }
+
+    function clearCart() {
+      selectedServices = [];
+      updateCartBar();
+      renderServices();
+    }
+
+    function updateCartBar() {
+      const bar = document.getElementById("cartBar");
+      if (selectedServices.length > 0) {
+        bar.classList.remove("hidden");
+        document.getElementById("cartCount").textContent = selectedServices.length;
+        document.getElementById("cartSummaryText").textContent = selectedServices.join(", ");
+      } else {
+        bar.classList.add("hidden");
+      }
+    }
+
+    function openDocsModal(cIdx, iIdx) {
+      const item = serviceCategories[cIdx].items[iIdx];
+      document.getElementById("docsModalTitle").textContent = item.title;
+      document.getElementById("docsModalTime").textContent = item.time;
+      document.getElementById("docsModalList").innerHTML = item.docs.map(d => `
+        <li class="flex items-start gap-2.5">
+          <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
+          <span class="font-medium">${d}</span>
+        </li>
+      `).join("");
+
+      const orderBtn = document.getElementById("docsModalOrderBtn");
+      orderBtn.onclick = () => {
+        closeModal("docsModal");
+        openQuickOrderModal([item.title]);
+      };
+      document.getElementById("docsModal").classList.remove("hidden");
+    }
+
+    function openQuickOrderModal(servicesArray) {
+      modalOrderServices = [...servicesArray];
+      document.getElementById("orderServicesChips").innerHTML = modalOrderServices.map(s => `
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">${s}</span>
+      `).join("");
+      document.getElementById("orderModal").classList.remove("hidden");
+    }
+
+    function submitWhatsAppOrder() {
+      const name = document.getElementById("custName").value.trim() || "Customer";
+      const note = document.getElementById("custNote").value.trim();
+      const serviceList = modalOrderServices.map((s, i) => `${i + 1}. ${s}`).join("\n");
+
+      let message = `Namaste Radheshyam Digital! 🙏\n\n*Name:* ${name}\n*Selected Service(s):*\n${serviceList}`;
+      if (note) message += `\n*Details:* ${note}`;
+      message += `\n\nKripya process aur total charge batayein.`;
+
+      window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`, "_blank");
+      closeModal("orderModal");
+    }
+
+    function openQrModal() {
+      const targetUrl = window.location.protocol.startsWith("http")
+        ? window.location.href
+        : `https://wa.me/${PHONE}`;
+      document.getElementById("qrImage").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(targetUrl)}`;
+      document.getElementById("qrModal").classList.remove("hidden");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function selectCategory(catId) {
+      activeCategory = catId;
+      renderTabs();
+      renderServices();
+    }
+
+    function quickSearch(term) {
+      const input = document.getElementById("searchInput");
+      input.value = term;
+      searchQuery = term;
+      activeCategory = "all";
+      document.getElementById("clearSearchBtn").classList.remove("hidden");
+      renderTabs();
+      renderServices();
+      document.getElementById("servicesContainer").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      searchQuery = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderServices();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      document.getElementById("clearSearchBtn").classList.toggle("hidden", !searchQuery);
+      renderServices();
+    });
+
+    // Live Store Timing Indicator (9:00 AM - 5:00 PM IST)
+    function updateLiveStatus() {
+      const now = new Date();
+      const istTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+      const hour = istTime.getHours();
+      const badge = document.getElementById("statusBadge");
+      if (hour >= 9 && hour < 17) {
+        badge.innerHTML = `
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+          </span>
+          <span>Online Now • 9:00 AM - 5:00 PM</span>
+        `;
+      } else {
+        badge.innerHTML = `
+          <span class="inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+          <span>Timing: 9:00 AM - 5:00 PM (Msg Anytime)</span>
+        `;
+      }
+    }
+
+    async function shareHub() {
+      const shareData = {
+        title: "Radheshyam Digital — Complete Digital Solutions",
+        text: "Ghar baithe Exam Forms, PAN, PF KYC, Bike Insurance, Khasra-Naksha, Udyam & RDS ERP services payein:",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch (e) {}
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        const toast = document.getElementById("toast");
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 2500);
+      }
+    }
+
+    // Close modals on backdrop click
+    ["docsModal", "orderModal", "qrModal"].forEach(id => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    updateLiveStatus();
+    renderTabs();
+    renderServices();
+    renderFaqs();
+  </script>
+</body>
+</html>
