@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="rds-electric">
+<html lang="en" data-theme="cyber-neon">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RDS SaaS Product OS — B2B Command Center</title>
+  <title>RDS SaaS Product OS — Super Ultra Command Center</title>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,6 +18,7 @@
         extend: {
           fontFamily: {
             sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
         },
@@ -26,60 +27,111 @@
   </script>
 
   <style>
-    /* ==================== THEME TOKENS ==================== */
-    :root, [data-theme="rds-electric"] {
-      --bg-0: #020612;
-      --bg-1: #060B1E;
-      --bg-2: #0B1533;
-      --card-bg: rgba(8, 17, 42, 0.84);
+    /* =====================================================================
+       3 PREMIUM SEMANTIC THEMES: CYBER NEON • ROYAL GOLD • CRYSTAL WHITE
+       Every surface, text token, chart grid, input & modal adapts automatically.
+       ===================================================================== */
+
+    /* 1. CYBER NEON (Default — Ultra-Glossy Dark Electric Glass) */
+    :root, [data-theme="cyber-neon"] {
+      --bg-base: #020614;
+      --bg-grad-1: rgba(0, 229, 255, 0.16);
+      --bg-grad-2: rgba(168, 85, 247, 0.15);
+      --bg-grad-3: rgba(37, 99, 235, 0.16);
+      --bg-linear: linear-gradient(180deg, #050B20 0%, #020614 100%);
+      --card-bg: rgba(9, 17, 42, 0.84);
+      --card-inner: rgba(4, 9, 24, 0.72);
       --card-border: rgba(0, 229, 255, 0.28);
-      --accent: #00E5FF;
-      --accent-2: #3B82F6;
-      --emerald: #10B981;
-      --purple: #A855F7;
-      --gold: #F59E0B;
-      --crimson: #EF4444;
+      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --pill-bg: rgba(15, 23, 42, 0.78);
+      --pill-border: rgba(148, 163, 184, 0.28);
+      --pill-text: #CBD5E1;
+      --input-bg: rgba(3, 8, 22, 0.9);
+      --input-border: rgba(100, 116, 139, 0.45);
       --text-main: #F8FAFC;
-      --text-sub: #94A3B8;
+      --text-body: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-soft: rgba(51, 65, 85, 0.65);
+      --accent: #00E5FF;
+      --accent-2: #2563EB;
+      --accent-btn-text: #020614;
+      --accent-glow: rgba(0, 229, 255, 0.38);
+      --emerald: #10B981;
+      --gold: #F59E0B;
+      --purple: #A855F7;
+      --crimson: #EF4444;
+      --track-bg: rgba(15, 23, 42, 0.95);
+      --chart-grid: rgba(148, 163, 184, 0.16);
+      --chart-label: #94A3B8;
+      --overlay-bg: rgba(2, 6, 18, 0.82);
     }
 
+    /* 2. ROYAL GOLD (Luxury Obsidian & Gilded Champagne Glass) */
     [data-theme="royal-gold"] {
-      --bg-0: #090602;
-      --bg-1: #140E05;
-      --bg-2: #211708;
-      --card-bg: rgba(24, 17, 7, 0.86);
-      --card-border: rgba(245, 158, 11, 0.35);
+      --bg-base: #090602;
+      --bg-grad-1: rgba(245, 158, 11, 0.20);
+      --bg-grad-2: rgba(217, 119, 6, 0.15);
+      --bg-grad-3: rgba(251, 191, 36, 0.12);
+      --bg-linear: linear-gradient(180deg, #160F05 0%, #090602 100%);
+      --card-bg: rgba(24, 17, 7, 0.88);
+      --card-inner: rgba(14, 10, 4, 0.78);
+      --card-border: rgba(245, 158, 11, 0.36);
+      --card-shadow: 0 12px 34px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(251, 191, 36, 0.14);
+      --pill-bg: rgba(34, 24, 10, 0.85);
+      --pill-border: rgba(245, 158, 11, 0.32);
+      --pill-text: #FDE68A;
+      --input-bg: rgba(15, 10, 3, 0.92);
+      --input-border: rgba(217, 119, 6, 0.45);
+      --text-main: #FFFBEB;
+      --text-body: #F3E5C2;
+      --text-muted: #C9B282;
+      --border-soft: rgba(120, 86, 30, 0.55);
       --accent: #FBBF24;
       --accent-2: #D97706;
+      --accent-btn-text: #120B02;
+      --accent-glow: rgba(251, 191, 36, 0.4);
       --emerald: #34D399;
-      --text-main: #FFFBEB;
-      --text-sub: #D6C39A;
+      --gold: #FBBF24;
+      --purple: #C084FC;
+      --crimson: #FB7185;
+      --track-bg: rgba(38, 27, 10, 0.95);
+      --chart-grid: rgba(251, 191, 36, 0.16);
+      --chart-label: #D6C39A;
+      --overlay-bg: rgba(10, 7, 2, 0.85);
     }
 
-    [data-theme="titanium-emerald"] {
-      --bg-0: #020C0A;
-      --bg-1: #041A15;
-      --bg-2: #082921;
-      --card-bg: rgba(5, 28, 22, 0.86);
-      --card-border: rgba(16, 185, 129, 0.36);
-      --accent: #10B981;
-      --accent-2: #00E5FF;
-      --emerald: #34D399;
-      --text-main: #ECFDF5;
-      --text-sub: #86C5B5;
-    }
-
-    [data-theme="crystal-glass"] {
-      --bg-0: #060D1F;
-      --bg-1: #0B1733;
-      --bg-2: #122347;
-      --card-bg: rgba(19, 36, 72, 0.72);
-      --card-border: rgba(148, 163, 184, 0.35);
-      --accent: #38BDF8;
-      --accent-2: #818CF8;
-      --emerald: #2DD4BF;
-      --text-main: #F8FAFC;
-      --text-sub: #CBD5E1;
+    /* 3. CRYSTAL WHITE (Executive Pearl Frosted Light Mode) */
+    [data-theme="crystal-white"] {
+      --bg-base: #F1F5F9;
+      --bg-grad-1: rgba(37, 99, 235, 0.10);
+      --bg-grad-2: rgba(16, 185, 129, 0.10);
+      --bg-grad-3: rgba(14, 165, 233, 0.10);
+      --bg-linear: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-inner: rgba(241, 245, 249, 0.9);
+      --card-border: rgba(37, 99, 235, 0.20);
+      --card-shadow: 0 10px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --pill-bg: rgba(255, 255, 255, 0.95);
+      --pill-border: rgba(148, 163, 184, 0.45);
+      --pill-text: #334155;
+      --input-bg: #FFFFFF;
+      --input-border: rgba(148, 163, 184, 0.55);
+      --text-main: #0F172A;
+      --text-body: #334155;
+      --text-muted: #64748B;
+      --border-soft: rgba(203, 213, 225, 0.95);
+      --accent: #2563EB;
+      --accent-2: #0284C7;
+      --accent-btn-text: #FFFFFF;
+      --accent-glow: rgba(37, 99, 235, 0.28);
+      --emerald: #059669;
+      --gold: #D97706;
+      --purple: #7C3AED;
+      --crimson: #DC2626;
+      --track-bg: #E2E8F0;
+      --chart-grid: rgba(100, 116, 139, 0.22);
+      --chart-label: #475569;
+      --overlay-bg: rgba(15, 23, 42, 0.58);
     }
 
     * { box-sizing: border-box; }
@@ -88,80 +140,145 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.12), transparent 34%),
-        radial-gradient(circle at 50% 95%, rgba(0, 229, 255, 0.10), transparent 40%),
-        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-grad-1), transparent 38%),
+        radial-gradient(circle at 88% 12%, var(--bg-grad-2), transparent 38%),
+        radial-gradient(circle at 50% 96%, var(--bg-grad-3), transparent 44%),
+        var(--bg-linear);
+      background-attachment: fixed;
       color: var(--text-main);
       font-family: 'Inter', system-ui, sans-serif;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .glass-panel {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-main);
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
+
+    .inner-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border-soft);
+      color: var(--text-body);
+    }
+
+    .text-main { color: var(--text-main); }
+    .text-body { color: var(--text-body); }
+    .text-muted { color: var(--text-muted); }
+    .text-accent { color: var(--accent); }
+    .border-soft { border-color: var(--border-soft); }
 
     .kpi-card {
       position: relative;
       border-radius: 16px;
       padding: 14px;
       background: var(--card-bg);
+      box-shadow: var(--card-shadow);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .kpi-card:hover {
-      transform: translateY(-2px);
-    }
-    .kpi-purple  { border: 1px solid rgba(168, 85, 247, 0.55); box-shadow: 0 0 18px rgba(168, 85, 247, 0.18); }
-    .kpi-blue    { border: 1px solid rgba(59, 130, 246, 0.55); box-shadow: 0 0 18px rgba(59, 130, 246, 0.18); }
-    .kpi-emerald { border: 1px solid rgba(16, 185, 129, 0.55); box-shadow: 0 0 18px rgba(16, 185, 129, 0.18); }
-    .kpi-gold    { border: 1px solid rgba(245, 158, 11, 0.55); box-shadow: 0 0 18px rgba(245, 158, 11, 0.18); }
-    .kpi-cyan    { border: 1px solid rgba(0, 229, 255, 0.55); box-shadow: 0 0 18px rgba(0, 229, 255, 0.18); }
-    .kpi-crimson { border: 1px solid rgba(239, 68, 68, 0.55); box-shadow: 0 0 18px rgba(239, 68, 68, 0.18); }
+    .kpi-card:hover { transform: translateY(-2px); }
+    .kpi-purple  { border: 1.5px solid rgba(168, 85, 247, 0.55); }
+    .kpi-blue    { border: 1.5px solid rgba(59, 130, 246, 0.55); }
+    .kpi-emerald { border: 1.5px solid rgba(16, 185, 129, 0.55); }
+    .kpi-gold    { border: 1.5px solid rgba(245, 158, 11, 0.55); }
+    .kpi-cyan    { border: 1.5px solid rgba(0, 229, 255, 0.55); }
+    .kpi-crimson { border: 1.5px solid rgba(239, 68, 68, 0.55); }
+
+    [data-theme="crystal-white"] .kpi-cyan { border-color: rgba(2, 132, 199, 0.45); }
 
     .nav-pill {
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #CBD5E1;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
       transition: all 0.16s ease;
       white-space: nowrap;
+      cursor: pointer;
     }
     .nav-pill:hover {
       border-color: var(--accent);
-      color: #FFFFFF;
+      color: var(--text-main);
     }
     .nav-pill.active {
       background: linear-gradient(90deg, var(--accent-2), var(--accent));
       border-color: transparent;
-      color: #020612;
+      color: var(--accent-btn-text);
       font-weight: 700;
-      box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+      box-shadow: 0 0 14px var(--accent-glow);
     }
 
     .os-btn-primary {
       background: linear-gradient(90deg, var(--accent-2), var(--accent));
-      color: #020612;
+      color: var(--accent-btn-text);
       font-weight: 700;
+      box-shadow: 0 4px 14px var(--accent-glow);
       transition: opacity 0.15s ease, transform 0.15s ease;
+      cursor: pointer;
     }
     .os-btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
 
+    .os-btn-emerald {
+      background: linear-gradient(90deg, #059669, #10B981);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+    .os-btn-emerald:hover { opacity: 0.94; transform: translateY(-1px); }
+
     .os-input {
-      background: rgba(2, 6, 18, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      color: #F8FAFC;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-main);
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .os-input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.18);
+      box-shadow: 0 0 0 3px var(--accent-glow);
     }
+    .os-input::placeholder { color: var(--text-muted); }
+
+    .modal-backdrop {
+      background: var(--overlay-bg);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* Theme swatch chips */
+    .theme-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .theme-chip.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+      color: var(--text-main);
+    }
+
+    .badge-emerald { background: rgba(16, 185, 129, 0.16); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-amber   { background: rgba(245, 158, 11, 0.16); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-purple  { background: rgba(168, 85, 247, 0.16); color: var(--purple); border: 1px solid rgba(168, 85, 247, 0.4); }
+    .badge-crimson { background: rgba(239, 68, 68, 0.16); color: var(--crimson); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge-accent  { background: rgba(37, 99, 235, 0.14); color: var(--accent); border: 1px solid var(--card-border); }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -170,38 +287,52 @@
 <body class="flex flex-col min-h-screen">
 
   <!-- ==================== 4-DIGIT PIN LOCK OVERLAY ==================== -->
-  <div id="pin-lock-screen" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#020612]/95 backdrop-blur-md p-4">
+  <div id="pin-lock-screen" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-4">
     <div class="glass-panel rounded-2xl p-6 w-full max-w-xs text-center space-y-4">
-      <div class="w-12 h-12 mx-auto rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
+      <div class="w-12 h-12 mx-auto rounded-xl badge-accent flex items-center justify-center">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
       </div>
       <div>
-        <h2 class="text-base font-bold text-white">RDS Product OS Locked</h2>
-        <p class="text-xs text-slate-400 mt-0.5">Enter your 4-digit PIN to unlock</p>
+        <h2 class="text-base font-bold text-main">RDS Product OS Locked</h2>
+        <p class="text-xs text-muted mt-0.5">Enter your 4-digit PIN to unlock</p>
       </div>
       <input id="pin-unlock-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
         onkeydown="if(event.key==='Enter') unlockWithPin()"
         class="os-input w-full text-center tracking-[0.5em] text-xl font-mono rounded-xl py-2.5 px-3" />
-      <p id="pin-error-msg" class="text-xs text-rose-400 hidden">Incorrect PIN. Try again.</p>
+      <p id="pin-error-msg" class="text-xs font-semibold hidden" style="color:var(--crimson)">Incorrect PIN. Try again.</p>
       <button onclick="unlockWithPin()" class="w-full os-btn-primary rounded-xl py-2.5 text-sm">Unlock Dashboard</button>
     </div>
   </div>
 
   <!-- ==================== MAIN WRAPPER ==================== -->
-  <div class="w-full max-w-[1600px] mx-auto px-3 sm:px-4 pt-2.5 pb-24 flex-1 flex flex-col gap-3">
+  <div class="w-full max-w-[1620px] mx-auto px-3 sm:px-4 pt-2.5 pb-24 flex-1 flex flex-col gap-3">
 
     <!-- ========== QUICK-SWITCH HUB NAVIGATION BAR ========== -->
     <div class="glass-panel rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
       <div class="flex items-center gap-1.5 text-[11px] font-medium shrink-0">
-        <span class="text-cyan-400 font-bold tracking-wider uppercase text-[10px] mr-1">RDS Hub:</span>
-        <a href="index.html" class="nav-pill px-2.5 py-1 rounded-lg">Digital Menu</a>
-        <a href="receipt.html" class="nav-pill px-2.5 py-1 rounded-lg">UPI Receipt</a>
-        <a href="crm.html" class="nav-pill px-2.5 py-1 rounded-lg">B2B CRM</a>
-        <a href="promo.html" class="nav-pill px-2.5 py-1 rounded-lg">Promo Card</a>
-        <a href="product-os.html" class="nav-pill active px-2.5 py-1 rounded-lg">Product OS</a>
+        <span class="text-accent font-extrabold tracking-wider uppercase text-[10px] mr-1">RDS Hub:</span>
+        <a href="https://dudawe29-prog.github.io/radheshyam-digital-hub/" target="_blank" rel="noopener noreferrer" class="nav-pill px-2.5 py-1 rounded-lg">Digital Menu</a>
+        <a href="https://dudawe29-prog.github.io/radheshyam-digital-hub/receipt.html" target="_blank" rel="noopener noreferrer" class="nav-pill px-2.5 py-1 rounded-lg">UPI Receipt</a>
+        <a href="https://dudawe29-prog.github.io/radheshyam-digital-hub/crm.html" target="_blank" rel="noopener noreferrer" class="nav-pill px-2.5 py-1 rounded-lg">B2B CRM</a>
+        <a href="https://dudawe29-prog.github.io/radheshyam-digital-hub/promo.html" target="_blank" rel="noopener noreferrer" class="nav-pill px-2.5 py-1 rounded-lg">Promo Card</a>
+        <button type="button" onclick="switchTab('overview')" class="nav-pill active px-2.5 py-1 rounded-lg">Product OS Ultra</button>
       </div>
-      <div class="hidden sm:flex items-center gap-2 text-[11px] font-mono text-slate-400 shrink-0">
-        <span id="cloud-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+
+      <!-- 3-Theme Instant Switcher Pills -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" data-theme-btn="cyber-neon" onclick="setTheme('cyber-neon')" class="theme-chip active" title="Cyber Neon Theme">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#00E5FF] border border-blue-500"></span>
+          <span>Cyber Neon</span>
+        </button>
+        <button type="button" data-theme-btn="royal-gold" onclick="setTheme('royal-gold')" class="theme-chip" title="Royal Gold Theme">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24] border border-amber-700"></span>
+          <span>Royal Gold</span>
+        </button>
+        <button type="button" data-theme-btn="crystal-white" onclick="setTheme('crystal-white')" class="theme-chip" title="Crystal White Theme">
+          <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400"></span>
+          <span>Crystal White</span>
+        </button>
+        <span id="cloud-badge" onclick="openModal('firebase-modal')" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold badge-emerald cursor-pointer ml-1">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
           Local Auto-Save
         </span>
@@ -209,73 +340,78 @@
     </div>
 
     <!-- ========== MAIN COMMAND HEADER ========== -->
-    <header class="glass-panel rounded-2xl px-3.5 py-2.5 flex flex-wrap xl:flex-nowrap items-center justify-between gap-3">
+    <header class="glass-panel rounded-2xl px-3.5 py-3 flex flex-wrap xl:flex-nowrap items-center justify-between gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600/30 to-cyan-400/20 border border-cyan-400/50 flex items-center justify-center">
+        <div class="w-10 h-10 rounded-xl badge-accent flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none">
-            <path d="M12 46L28 18L40 34L52 14" stroke="#00E5FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 46L28 18L40 34L52 14" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M44 14H52V22" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="28" cy="18" r="3.5" fill="#10B981"/>
           </svg>
         </div>
         <div>
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">RDS SaaS Product OS</h1>
-          <p class="text-[11px] text-slate-400">B2B Command Center • Radheshyam Digital Solutions</p>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display text-sm sm:text-base font-extrabold tracking-tight text-main leading-tight">RDS SaaS Product OS</h1>
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase badge-emerald">ULTRA v4</span>
+          </div>
+          <p class="text-[11px] text-muted">Deep Product Management • Radheshyam Digital Solutions</p>
         </div>
       </div>
 
-      <!-- Right Tools -->
+      <!-- Global Smart Search Bar -->
+      <div class="relative flex-1 min-w-[200px] max-w-md">
+        <svg class="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+        <input id="global-search" type="text" oninput="onSearchInput(this.value)" placeholder="Search products, features, feedbacks, questions..."
+          class="os-input w-full rounded-xl pl-8 pr-7 py-1.5 text-xs" />
+        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-muted hover:text-main text-sm leading-none">&times;</button>
+      </div>
+
+      <!-- Right Command Tools + Dedicated ADD PRODUCT Button -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <!-- Product Filter -->
+        <!-- Product Filter Dropdown -->
         <select id="product-filter" onchange="onSelectProduct(this.value)"
-          class="os-input rounded-xl px-2.5 py-1.5 text-xs font-semibold cursor-pointer">
-          <option value="all">All Products (5)</option>
+          class="os-input rounded-xl px-2.5 py-1.5 text-xs font-semibold cursor-pointer max-w-[175px]">
+          <option value="all">All Products</option>
         </select>
 
-        <!-- Theme Switcher -->
-        <select id="theme-select" onchange="setTheme(this.value)" aria-label="Theme Switcher"
-          class="os-input rounded-xl px-2.5 py-1.5 text-xs font-semibold cursor-pointer">
-          <option value="rds-electric">RDS Electric</option>
-          <option value="royal-gold">Royal Gold</option>
-          <option value="titanium-emerald">Titanium Emerald</option>
-          <option value="crystal-glass">Crystal Glass</option>
-        </select>
+        <!-- DEDICATED + ADD PRODUCT BUTTON -->
+        <button type="button" onclick="openProductModal()"
+          class="os-btn-emerald rounded-xl px-3 py-1.5 text-xs flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
+          <span>Add Product</span>
+        </button>
 
-        <!-- PIN Lock Button -->
-        <button onclick="openPinSettings()" title="PIN Lock Settings"
+        <!-- PIN Lock -->
+        <button type="button" onclick="openPinSettings()" title="4-Digit PIN Lock"
           class="nav-pill rounded-xl px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1">
-          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <svg class="w-3.5 h-3.5" style="color:var(--gold)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           <span class="hidden sm:inline" id="pin-btn-label">PIN</span>
         </button>
 
-        <!-- Export JSON -->
-        <button onclick="exportJSON()" class="nav-pill rounded-xl px-2.5 py-1.5 text-xs font-semibold">JSON</button>
-
-        <!-- Import JSON -->
-        <label class="nav-pill rounded-xl px-2.5 py-1.5 text-xs font-semibold cursor-pointer">
+        <!-- JSON Export / Import / CSV -->
+        <button type="button" onclick="exportJSON()" class="nav-pill rounded-xl px-2.5 py-1.5 text-xs font-semibold" title="Backup JSON">JSON</button>
+        <label class="nav-pill rounded-xl px-2.5 py-1.5 text-xs font-semibold cursor-pointer" title="Restore JSON Backup">
           Import
           <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
         </label>
+        <button type="button" onclick="exportCSV()" class="nav-pill rounded-xl px-2.5 py-1.5 text-xs font-semibold" style="color:var(--emerald)" title="Export Excel/Sheets CSV">CSV</button>
 
-        <!-- Export CSV -->
-        <button onclick="exportCSV()" class="nav-pill rounded-xl px-2.5 py-1.5 text-xs font-semibold text-emerald-300 border-emerald-500/40">CSV</button>
-
-        <!-- Firebase Cloud Config -->
-        <button onclick="openModal('firebase-modal')" class="nav-pill rounded-xl px-2.5 py-1.5 text-xs font-semibold text-cyan-300 border-cyan-400/40">
+        <!-- Firebase Cloud Sync Button -->
+        <button type="button" onclick="openModal('firebase-modal')" class="nav-pill rounded-xl px-2.5 py-1.5 text-xs font-semibold text-accent" title="Firebase Real-Time Sync">
           Cloud
         </button>
       </div>
     </header>
 
-    <!-- ========== 5-MODULE NAVIGATION TABS ========== -->
+    <!-- ========== 6-MODULE NAVIGATION TABS ========== -->
     <nav id="module-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
       <button data-tab="overview" onclick="switchTab('overview')" class="nav-pill active px-3.5 py-2 rounded-xl text-xs font-semibold">Overview</button>
-      <button data-tab="core" onclick="switchTab('core')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-semibold">Core &amp; Value</button>
-      <button data-tab="questions" onclick="switchTab('questions')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-semibold">Questions &amp; Doubts (<span id="cnt-q">0</span>)</button>
-      <button data-tab="features" onclick="switchTab('features')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-semibold">Features (<span id="cnt-f">0</span>)</button>
+      <button data-tab="core" onclick="switchTab('core')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-semibold">Products &amp; Core (<span id="cnt-p">0</span>)</button>
+      <button data-tab="features" onclick="switchTab('features')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-semibold">Add / Fix / Remove (<span id="cnt-f">0</span>)</button>
+      <button data-tab="questions" onclick="switchTab('questions')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-semibold">Questions &amp; Pitch (<span id="cnt-q">0</span>)</button>
       <button data-tab="feedback" onclick="switchTab('feedback')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-semibold">Customer Feedback (<span id="cnt-fb">0</span>)</button>
-      <button data-tab="roadmap" onclick="switchTab('roadmap')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-semibold">Progress &amp; Roadmap</button>
+      <button data-tab="roadmap" onclick="switchTab('roadmap')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-semibold">Sprint Tasks &amp; Roadmap (<span id="cnt-t">0</span>)</button>
     </nav>
 
     <!-- ========== MAIN DYNAMIC CONTENT AREA ========== -->
@@ -283,78 +419,195 @@
   </div>
 
   <!-- ==================== FLOATING BOTTOM CHROME ==================== -->
-  <!-- Bottom-Left: RDS ASSIST Quick-Pitch Drawer -->
-  <button onclick="openAssistDrawer()"
-    class="fixed bottom-4 left-4 z-30 flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 text-white text-xs font-bold shadow-[0_0_20px_rgba(168,85,247,0.45)] border border-purple-300/40 hover:scale-105 transition">
+  <button type="button" onclick="openAssistDrawer()"
+    class="fixed bottom-4 left-4 z-30 flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 text-white text-xs font-bold shadow-[0_0_20px_rgba(124,58,237,0.45)] border border-white/25 hover:scale-105 transition cursor-pointer">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
     <span>RDS ASSIST</span>
   </button>
 
-  <!-- Bottom-Right: + NEW ENTRY FAB -->
-  <button onclick="openNewEntryModal('feature')"
-    class="fixed bottom-4 right-4 z-30 flex items-center gap-1.5 px-4 py-2.5 rounded-full os-btn-primary text-xs sm:text-sm shadow-[0_0_22px_rgba(0,229,255,0.5)] border border-white/40 hover:scale-105 transition">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
-    <span>NEW ENTRY</span>
-  </button>
+  <div class="fixed bottom-4 right-4 z-30 flex items-center gap-2">
+    <button type="button" onclick="openProductModal()"
+      class="hidden sm:flex items-center gap-1.5 px-3.5 py-2.5 rounded-full os-btn-emerald text-xs border border-white/30 hover:scale-105 transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+      <span>+ PRODUCT</span>
+    </button>
+    <button type="button" onclick="openNewEntryModal('feature')"
+      class="flex items-center gap-1.5 px-4 py-2.5 rounded-full os-btn-primary text-xs sm:text-sm border border-white/30 hover:scale-105 transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
+      <span>NEW ENTRY</span>
+    </button>
+  </div>
 
-  <!-- ==================== RDS ASSIST DRAWER ==================== -->
-  <div id="assist-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-3">
-    <div class="glass-panel rounded-2xl w-full max-w-lg max-h-[82vh] flex flex-col overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-700/70">
-        <h3 class="font-bold text-sm text-white">RDS ASSIST — Ready WhatsApp Pitches</h3>
-        <button onclick="closeModal('assist-modal')" class="text-slate-300 hover:text-white text-xl leading-none px-1">&times;</button>
+  <!-- ==================== MODAL 1: ADD / EDIT DEEP PRODUCT BLUEPRINT ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-3">
+    <div class="glass-panel rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-4 sm:p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-soft pb-2.5">
+        <div>
+          <h3 id="pm-title" class="font-display font-bold text-base text-main">Add New B2B SaaS Product</h3>
+          <p class="text-[11px] text-muted">Define deep core details, pricing, Day-1 customer value &amp; benefits</p>
+        </div>
+        <button type="button" onclick="closeModal('product-modal')" class="text-muted hover:text-main text-2xl leading-none px-1">&times;</button>
       </div>
-      <div id="assist-content" class="p-4 overflow-y-auto space-y-3 text-xs"></div>
+
+      <form id="product-form" onsubmit="window.rdsOS.submitProduct(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="pm-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-semibold text-muted mb-1">Product Full Name *</label>
+            <input id="pm-name" required placeholder="e.g. RDS WhatsApp Auto-Bot" class="os-input w-full rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Short Name (Chart) *</label>
+            <input id="pm-short" required placeholder="e.g. WA Bot" maxlength="16" class="os-input w-full rounded-xl px-3 py-2" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Version *</label>
+            <input id="pm-version" required placeholder="v1.0" value="v1.0" class="os-input w-full rounded-xl px-3 py-2 font-mono" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Status</label>
+            <select id="pm-status" class="os-input w-full rounded-xl px-2.5 py-2">
+              <option value="Live">Live</option>
+              <option value="Beta">Beta</option>
+              <option value="In Dev">In Dev</option>
+              <option value="Planned">Planned</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Active Clients</label>
+            <input id="pm-clients" type="number" min="0" value="0" class="os-input w-full rounded-xl px-3 py-2 font-mono" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Est. Revenue (₹)</label>
+            <input id="pm-revenue" type="number" min="0" value="0" class="os-input w-full rounded-xl px-3 py-2 font-mono" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Pricing Model *</label>
+            <input id="pm-pricing" required placeholder="₹2,499 Setup + ₹299/mo" class="os-input w-full rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Target Business *</label>
+            <input id="pm-target" required placeholder="Shops, Clinics, Coaching..." class="os-input w-full rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Tech Stack</label>
+            <input id="pm-stack" placeholder="HTML + Firebase / Sheets" class="os-input w-full rounded-xl px-3 py-2" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Live / Demo URL (Optional)</label>
+            <input id="pm-url" type="url" placeholder="https://dudawe29-prog.github.io/..." class="os-input w-full rounded-xl px-3 py-2 font-mono" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Key USP / Edge</label>
+            <input id="pm-usp" placeholder="100% mobile-first, zero server fee..." class="os-input w-full rounded-xl px-3 py-2" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-muted mb-1">Product Core Statement (Yeh Exactly Kya Hai?) *</label>
+          <textarea id="pm-core" required rows="2" placeholder="1-2 lines defining the core heart of this product..." class="os-input w-full rounded-xl px-3 py-2"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Exact Business Problem Solved *</label>
+            <textarea id="pm-problem" required rows="2" placeholder="Customer ki kaunsi exact problem door hogi?" class="os-input w-full rounded-xl px-3 py-2"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">New Customer Day-1 Value / Onboarding *</label>
+            <textarea id="pm-day1" required rows="2" placeholder="Naye customer ko pehle din se kya fayda milega?" class="os-input w-full rounded-xl px-3 py-2"></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-muted mb-1">Top Measurable Benefits (Har line me 1 fayda likhein) *</label>
+          <textarea id="pm-benefits" required rows="3" placeholder="Saves 1 hour daily&#10;Stops pending udhari leakage&#10;Live sync on phone &amp; laptop" class="os-input w-full rounded-xl px-3 py-2"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-soft">
+          <button type="button" onclick="closeModal('product-modal')" class="nav-pill rounded-xl px-4 py-2 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="os-btn-emerald rounded-xl px-5 py-2 text-xs">Save Product Blueprint</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- ==================== + NEW ENTRY MODAL ==================== -->
-  <div id="entry-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3">
+  <!-- ==================== MODAL 2: + NEW ENTRY (FEATURE / FEEDBACK / QUESTION / TASK / RELEASE) ==================== -->
+  <div id="entry-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-3">
     <div class="glass-panel rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-4 sm:p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-700/70 pb-2.5">
-        <h3 class="font-bold text-base text-white">Add New Entry</h3>
-        <button onclick="closeModal('entry-modal')" class="text-slate-300 hover:text-white text-xl leading-none px-1">&times;</button>
+      <div class="flex items-center justify-between border-b border-soft pb-2.5">
+        <h3 class="font-display font-bold text-base text-main">Add Deep Entry</h3>
+        <button type="button" onclick="closeModal('entry-modal')" class="text-muted hover:text-main text-2xl leading-none px-1">&times;</button>
       </div>
-      <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
+      <div class="grid grid-cols-5 gap-1.5 text-[11px] font-semibold">
         <button id="ne-tab-feature" onclick="setEntryType('feature')" class="nav-pill active py-1.5 rounded-lg">Feature</button>
         <button id="ne-tab-feedback" onclick="setEntryType('feedback')" class="nav-pill py-1.5 rounded-lg">Feedback</button>
         <button id="ne-tab-question" onclick="setEntryType('question')" class="nav-pill py-1.5 rounded-lg">Question</button>
+        <button id="ne-tab-task" onclick="setEntryType('task')" class="nav-pill py-1.5 rounded-lg">Task</button>
+        <button id="ne-tab-release" onclick="setEntryType('release')" class="nav-pill py-1.5 rounded-lg">Release</button>
       </div>
       <div id="entry-form-box"></div>
     </div>
   </div>
 
-  <!-- ==================== PIN SETTINGS MODAL ==================== -->
-  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3">
-    <div class="glass-panel rounded-2xl w-full max-w-sm p-5 space-y-3">
-      <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
-        <h3 class="font-bold text-sm text-white">4-Digit PIN Lock Settings</h3>
-        <button onclick="closeModal('pin-modal')" class="text-slate-300 hover:text-white text-xl leading-none px-1">&times;</button>
+  <!-- ==================== MODAL 3: RDS ASSIST DRAWER ==================== -->
+  <div id="assist-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
+    <div class="glass-panel rounded-2xl w-full max-w-xl max-h-[84vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-soft">
+        <div>
+          <h3 class="font-display font-bold text-sm text-main">RDS ASSIST — 1-Min Demo Sheet &amp; WhatsApp Pitches</h3>
+          <p class="text-[11px] text-muted">Copy ready Hinglish sales pitch or full Demo Cheat Sheet for any product</p>
+        </div>
+        <button type="button" onclick="closeModal('assist-modal')" class="text-muted hover:text-main text-2xl leading-none px-1">&times;</button>
       </div>
-      <p class="text-xs text-slate-300">Set a 4-digit PIN to lock your Product OS dashboard in this browser.</p>
-      <input id="pin-set-input" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4 digits" class="os-input w-full rounded-xl px-3 py-2 text-center font-mono tracking-[0.4em] text-base" />
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="savePin()" class="os-btn-primary rounded-xl py-2 text-xs">Enable / Update PIN</button>
-        <button onclick="lockNow()" class="nav-pill rounded-xl py-2 text-xs font-semibold text-amber-300 border-amber-500/40">Lock Now</button>
-      </div>
-      <button onclick="disablePin()" class="w-full py-2 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/35">Remove PIN Lock</button>
+      <div id="assist-content" class="p-4 overflow-y-auto space-y-3 text-xs"></div>
     </div>
   </div>
 
-  <!-- ==================== FIREBASE CONFIG MODAL ==================== -->
-  <div id="firebase-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3">
-    <div class="glass-panel rounded-2xl w-full max-w-lg p-5 space-y-3">
-      <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
-        <div>
-          <h3 class="font-bold text-sm text-white">Firebase Cloud Sync Config (Optional)</h3>
-          <p class="text-[11px] text-slate-400">Paste your Web App <code>firebaseConfig</code> JSON to prepare cloud sync.</p>
-        </div>
-        <button onclick="closeModal('firebase-modal')" class="text-slate-300 hover:text-white text-xl leading-none px-1">&times;</button>
+  <!-- ==================== MODAL 4: PIN SETTINGS ==================== -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-3">
+    <div class="glass-panel rounded-2xl w-full max-w-sm p-5 space-y-3">
+      <div class="flex items-center justify-between border-b border-soft pb-2">
+        <h3 class="font-bold text-sm text-main">4-Digit PIN Lock Settings</h3>
+        <button type="button" onclick="closeModal('pin-modal')" class="text-muted hover:text-main text-2xl leading-none px-1">&times;</button>
       </div>
-      <textarea id="fb-json-input" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="os-input w-full rounded-xl p-3 text-xs font-mono"></textarea>
-      <div class="flex items-center justify-between gap-2">
-        <button onclick="clearFirebaseConfig()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/35">Use Local Mode</button>
-        <button onclick="saveFirebaseConfig()" class="os-btn-primary rounded-xl px-4 py-2 text-xs">Save Config</button>
+      <p class="text-xs text-body">Protect your RDS Product OS with a local 4-digit PIN lock.</p>
+      <input id="pin-set-input" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4 digits" class="os-input w-full rounded-xl px-3 py-2 text-center font-mono tracking-[0.4em] text-base" />
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="savePin()" class="os-btn-primary rounded-xl py-2 text-xs">Enable / Update</button>
+        <button type="button" onclick="lockNow()" class="nav-pill rounded-xl py-2 text-xs font-semibold" style="color:var(--gold)">Lock Now</button>
+      </div>
+      <button type="button" onclick="disablePin()" class="w-full py-2 rounded-xl text-xs font-semibold badge-crimson cursor-pointer">Remove PIN Lock</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: FIREBASE REAL-TIME SYNC CONFIG ==================== -->
+  <div id="firebase-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-3">
+    <div class="glass-panel rounded-2xl w-full max-w-lg p-5 space-y-3">
+      <div class="flex items-center justify-between border-b border-soft pb-2">
+        <div>
+          <h3 class="font-bold text-sm text-main">Firebase Real-Time Cloud Sync</h3>
+          <p class="text-[11px] text-muted">Sync your entire Product OS live across Phone &amp; Laptop (Firestore doc: <code>rds_product_os/master</code>)</p>
+        </div>
+        <button type="button" onclick="closeModal('firebase-modal')" class="text-muted hover:text-main text-2xl leading-none px-1">&times;</button>
+      </div>
+      <textarea id="fb-json-input" rows="5" placeholder='Paste JSON or const firebaseConfig = { apiKey: "...", projectId: "...", appId: "..." };' class="os-input w-full rounded-xl p-3 text-xs font-mono"></textarea>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="clearFirebaseConfig()" class="px-3 py-2 rounded-xl text-xs font-semibold badge-crimson cursor-pointer">Disconnect (Local)</button>
+        <div class="flex gap-2">
+          <button type="button" onclick="pushLocalToCloud()" class="nav-pill rounded-xl px-3 py-2 text-xs font-semibold">Push Local to Cloud</button>
+          <button type="button" onclick="saveFirebaseConfig()" class="os-btn-primary rounded-xl px-4 py-2 text-xs">Save &amp; Sync Live</button>
+        </div>
       </div>
     </div>
   </div>
@@ -362,1000 +615,1495 @@
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast-box" class="fixed top-4 right-4 z-50 space-y-2 pointer-events-none"></div>
 
-  <!-- ==================== CLEAN ZERO-ERROR APPLICATION SCRIPT ==================== -->
-  <script>
-    (function () {
-      'use strict';
+  <!-- ==================== SUPER ULTRA APPLICATION ENGINE (FIREBASE + LOCAL) ==================== -->
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-      var STORAGE_KEY = 'rds_product_os_v3';
-      var THEME_KEY = 'rds_product_os_theme_v3';
-      var PIN_KEY = 'rds_product_os_pin_v3';
-      var FB_KEY = 'rds_product_os_fb_v3';
+    const STORAGE_KEY = 'rds_product_os_v4';
+    const LEGACY_V3_KEY = 'rds_product_os_v3';
+    const THEME_KEY = 'rds_product_os_theme_v4';
+    const PIN_KEY = 'rds_product_os_pin_v3';
+    const FB_KEY = 'rds_product_os_fb_v4';
 
-      function getDefaultData() {
-        return {
-          velocity: [
-            { month: 'Jul', planned: 4, shipped: 3 },
-            { month: 'Aug', planned: 5, shipped: 4 },
-            { month: 'Sep', planned: 6, shipped: 5 },
-            { month: 'Oct', planned: 7, shipped: 6 },
-            { month: 'Nov', planned: 8, shipped: 7 },
-            { month: 'Dec', planned: 10, shipped: 9 }
-          ],
-          products: [
-            {
-              id: 'erp-lite',
-              shortName: 'ERP Lite',
-              name: 'RDS ERP Lite',
-              version: 'v1.4',
-              target: 'Kirana, Medical & Local Retail',
-              pricing: '₹1,499 One-time',
-              stack: 'Google Sheets + Web App',
-              core: 'Simple Google Sheets daily sales, cash/bank tracking, and pending udhari recovery system.',
-              problem: 'Manual diary entries get lost, pending udhari is forgotten, and exact monthly profit stays unclear.',
-              benefits: [
-                'Saves 45+ minutes of daily manual bookkeeping',
-                '1-click WhatsApp payment reminders stop udhari leakage',
-                'Zero server cost with lifetime Google Drive backup'
-              ],
-              changelog: [
-                { ver: 'v1.4', date: '15 Dec 2026', note: 'Added 1-click WhatsApp udhari reminder formula' },
-                { ver: 'v1.2', date: '28 Nov 2026', note: 'Added mobile-friendly daily entry form' }
-              ]
-            },
-            {
-              id: 'erp-ultra',
-              shortName: 'ERP Ultra',
-              name: 'RDS ERP Ultra',
-              version: 'v2.0',
-              target: 'Coaching, Service Centers & MSMEs',
-              pricing: '₹2,999 Setup + ₹299/mo',
-              stack: 'Firebase Cloud SaaS',
-              core: 'Real-time cloud ERP with Dynamic UPI QR billing and automated 5 PM closing dashboard.',
-              problem: 'Staff and owner data stays out of sync across phones, slowing down billing and daily reconciliation.',
-              benefits: [
-                'Dynamic UPI QR bills speed up customer payments',
-                'Automated 5 PM closing in under 10 seconds',
-                'Live phone and laptop sync via Firebase'
-              ],
-              changelog: [
-                { ver: 'v2.0', date: '14 Dec 2026', note: 'Launched dark-glass dashboard and cloud sync' },
-                { ver: 'v1.8', date: '20 Nov 2026', note: 'Integrated Dynamic UPI QR receipt generator' }
-              ]
-            },
-            {
-              id: 'finance-erp',
-              shortName: 'Finance ERP',
-              name: 'RDS Finance ERP',
-              version: 'v1.8',
-              target: 'Market Shopkeepers & Micro Finance',
-              pricing: '₹4,999 Setup + ₹499/mo',
-              stack: 'Loan & Collection ERP',
-              core: 'Automated weekly/monthly loan schedule, EMI due radar, and overdue recovery tracker.',
-              problem: 'Paper registers cause interest calculation mistakes and missed daily collection follow-ups.',
-              benefits: [
-                'PAR aging tracker highlights overdue accounts instantly',
-                'Accurate principal, interest, and balance calculations',
-                'UPI vs Cash vs Bank live collection split'
-              ],
-              changelog: [
-                { ver: 'v1.8', date: '17 Dec 2026', note: 'Added overdue risk buckets and recovery chart' }
-              ]
-            },
-            {
-              id: 'digital-menu',
-              shortName: 'Digital Menu',
-              name: 'Live Digital Menu',
-              version: 'v2.1',
-              target: 'Shops, Cafes & Digital Centers',
-              pricing: '₹999 One-time',
-              stack: 'index.html + QR Poster',
-              core: 'Fast mobile-first digital catalogue opened via QR code or WhatsApp link with instant service rates.',
-              problem: 'Customers repeatedly call for prices and printed rate cards become outdated quickly.',
-              benefits: [
-                'Instant 1-minute rate updates with zero printing cost',
-                'Transparent pricing builds immediate customer trust',
-                'Loads in under 1 second on mobile data'
-              ],
-              changelog: [
-                { ver: 'v2.1', date: '10 Dec 2026', note: 'Added live service search and category filters' }
-              ]
-            },
-            {
-              id: 'b2b-crm',
-              shortName: 'B2B CRM',
-              name: 'RDS B2B Lead CRM',
-              version: 'v1.2',
-              target: 'B2B Sales & Agency Teams',
-              pricing: '₹1,999 Setup',
-              stack: 'crm.html (6-Stage Pipeline)',
-              core: '6-stage Kanban lead pipeline with Today follow-up radar and 1-click WhatsApp pitch templates.',
-              problem: 'Warm B2B inquiries get buried in chat history and missed follow-ups lose easy deals.',
-              benefits: [
-                'Today/Overdue filters eliminate missed follow-ups',
-                '4 pre-built Hinglish WhatsApp B2B pitch scripts',
-                '1-click CSV export for Google Sheets backup'
-              ],
-              changelog: [
-                { ver: 'v1.2', date: '16 Dec 2026', note: 'Added Firebase real-time sync setup modal' }
-              ]
-            }
-          ],
-          questions: [
-            { id: 'q1', productId: 'erp-lite', type: 'Discovery', q: 'Abhi aap roz ki udhari aur mahine ka shuddh munafa kaise track karte hain?', a: 'Use this to show how diary entries leak money; immediately open the 1-click Profit & Udhari sheet.' },
-            { id: 'q2', productId: 'erp-lite', type: 'Objection', q: 'Mujhe computer nahi aata, kya phone se chal jayega?', a: 'Bilkul! Sirf 4 columns bharne hote hain aur hum 10-minute setup training bhi dete hain.' },
-            { id: 'q3', productId: 'erp-ultra', type: 'Discovery', q: 'Shaam ko cash aur UPI balance match karne me kitna time lagta hai?', a: 'ERP Ultra har entry par payment mode lock karta hai—5 PM closing 10 second me ho jati hai.' },
-            { id: 'q4', productId: 'finance-erp', type: 'Discovery', q: 'Aaj kin customers ki kist (EMI) due hai, yeh register me kaise dekhte hain?', a: 'Finance ERP subah hi Today Due aur Overdue list automatically ready kar deta hai.' },
-            { id: 'q5', productId: 'digital-menu', type: 'Discovery', q: 'Din me kitni baar customers sirf rate poochhne call karte hain?', a: 'Live Digital Menu ek baar WhatsApp/QR par share karein—customer 24x7 khud rate dekh lega.' },
-            { id: 'q6', productId: 'b2b-crm', type: 'Objection', q: 'Bade CRM mehenge hote hain, isme kya fayda hai?', a: 'No monthly fee, local B2B ke liye bana 6-stage Kanban, aur seedha WhatsApp pitch button.' }
-          ],
-          features: [
-            { id: 'f1', productId: 'erp-lite', title: '1-Click WhatsApp Udhari Reminder', bucket: 'Add', impact: 'High', effort: 'Easy', status: 'Done' },
-            { id: 'f2', productId: 'erp-lite', title: 'Monthly Summary KPI Card Tab', bucket: 'Improve', impact: 'High', effort: 'Easy', status: 'In Progress' },
-            { id: 'f3', productId: 'erp-lite', title: 'Remove extra GST columns for Lite', bucket: 'Remove', impact: 'Medium', effort: 'Easy', status: 'Done' },
-            { id: 'f4', productId: 'erp-ultra', title: 'Dynamic UPI QR Receipt Generator', bucket: 'Add', impact: 'High', effort: 'Medium', status: 'Done' },
-            { id: 'f5', productId: 'erp-ultra', title: 'Monthly Analytics Module (reports.html)', bucket: 'Add', impact: 'High', effort: 'Medium', status: 'In Progress' },
-            { id: 'f6', productId: 'erp-ultra', title: 'Remove legacy unused CSV fields', bucket: 'Remove', impact: 'Low', effort: 'Easy', status: 'Done' },
-            { id: 'f7', productId: 'finance-erp', title: 'Overdue PAR Risk Buckets', bucket: 'Add', impact: 'High', effort: 'Medium', status: 'Done' },
-            { id: 'f8', productId: 'finance-erp', title: 'Quick Weekly EMI Generator', bucket: 'Improve', impact: 'High', effort: 'Easy', status: 'To-Do' },
-            { id: 'f9', productId: 'digital-menu', title: 'Hindi / English Language Toggle', bucket: 'Add', impact: 'High', effort: 'Easy', status: 'In Progress' },
-            { id: 'f10', productId: 'digital-menu', title: 'Remove heavy PNG icons for 3G speed', bucket: 'Remove', impact: 'High', effort: 'Easy', status: 'Done' },
-            { id: 'f11', productId: 'b2b-crm', title: 'Firebase Cloud Sync Modal', bucket: 'Add', impact: 'High', effort: 'Medium', status: 'Done' },
-            { id: 'f12', productId: 'b2b-crm', title: '4-Digit Owner PIN Lock', bucket: 'Add', impact: 'Medium', effort: 'Easy', status: 'To-Do' }
-          ],
-          feedbacks: [
-            { id: 'fb1', productId: 'erp-lite', client: 'Narmada Hardware', category: 'Idea', priority: 'High', status: 'Open', text: 'Monthly total summary should stay pinned at the top of the sheet.' },
-            { id: 'fb2', productId: 'erp-ultra', client: 'Aarogya Clinic', category: 'Idea', priority: 'High', status: 'Open', text: 'Please add custom clinic logo inside the Dynamic UPI QR receipt.' },
-            { id: 'fb3', productId: 'finance-erp', client: 'Malwa Traders', category: 'Bug', priority: 'High', status: 'Open', text: 'Allow partial EMI payment entry without resetting next due date.' },
-            { id: 'fb4', productId: 'digital-menu', client: 'Royal Taste Cafe', category: 'Praise', priority: 'Low', status: 'Resolved', text: 'QR menu opens super fast on every customer phone.' },
-            { id: 'fb5', productId: 'b2b-crm', client: 'RDS Internal Sales', category: 'Praise', priority: 'Low', status: 'Resolved', text: '1-click Hinglish WhatsApp pitches doubled B2B follow-up replies.' }
-          ]
-        };
-      }
+    /* Optional: Paste your permanent Firebase config here once if you want auto-connect */
+    const DEFAULT_FB_CONFIG = { apiKey: "", authDomain: "", projectId: "", storageBucket: "", messagingSenderId: "", appId: "" };
 
-      var state = loadState();
-      var activeTab = 'overview';
-      var selectedProductId = 'all';
-      var velocityChartMode = 'line';
-      var featureFilter = 'All';
-      var entryType = 'feature';
+    let fbApp = null;
+    let db = null;
+    let unsubCloud = null;
+    let isCloudLive = false;
 
-      function loadState() {
-        try {
-          var raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) {
-              return parsed;
-            }
+    function getDefaultData() {
+      return {
+        velocity: [
+          { month: 'Jul', planned: 4, shipped: 3 },
+          { month: 'Aug', planned: 5, shipped: 4 },
+          { month: 'Sep', planned: 6, shipped: 5 },
+          { month: 'Oct', planned: 7, shipped: 6 },
+          { month: 'Nov', planned: 8, shipped: 7 },
+          { month: 'Dec', planned: 11, shipped: 9 }
+        ],
+        products: [
+          {
+            id: 'erp-lite',
+            shortName: 'ERP Lite',
+            name: 'RDS ERP Lite',
+            version: 'v1.4',
+            status: 'Live',
+            clients: 6,
+            revenue: 8994,
+            target: 'Kirana, Medical & Local Retail',
+            pricing: '₹1,499 One-time',
+            stack: 'Google Sheets + Web Entry',
+            url: 'https://dudawe29-prog.github.io/radheshyam-digital-hub/',
+            usp: 'Zero monthly fee, lifetime Google Drive data ownership',
+            core: 'Simple Google Sheets daily sales, cash/bank tracking, and pending udhari recovery system.',
+            problem: 'Manual diary entries get lost, pending udhari is forgotten, and exact monthly net profit stays unclear.',
+            day1Value: '10-minute setup on owner phone; Day-1 se har udhari aur cash sale ek sheet me track hona shuru.',
+            benefits: [
+              'Saves 45+ minutes of daily manual bookkeeping',
+              '1-click WhatsApp payment reminders stop udhari leakage',
+              'Zero server cost with lifetime Google Drive backup'
+            ],
+            changelog: [
+              { ver: 'v1.4', date: '15 Dec 2026', note: 'Added 1-click WhatsApp udhari reminder formula' },
+              { ver: 'v1.2', date: '28 Nov 2026', note: 'Added mobile-friendly daily entry form' }
+            ]
+          },
+          {
+            id: 'erp-ultra',
+            shortName: 'ERP Ultra',
+            name: 'RDS ERP Ultra',
+            version: 'v2.0',
+            status: 'Live',
+            clients: 3,
+            revenue: 9894,
+            target: 'Coaching, Service Centers & MSMEs',
+            pricing: '₹2,999 Setup + ₹299/mo',
+            stack: 'HTML5 + Firebase Real-Time SaaS',
+            url: 'https://dudawe29-prog.github.io/radheshyam-digital-hub/receipt.html',
+            usp: 'Dynamic UPI QR receipts + automated 5 PM closing ritual',
+            core: 'Real-time cloud ERP with Dynamic UPI QR billing and automated 5 PM closing & net profit transfer dashboard.',
+            problem: 'Staff and owner data stays out of sync across phones, slowing down billing and evening reconciliation.',
+            day1Value: 'Instant Dynamic UPI QR receipt generator live on phone/laptop; faster customer payments from bill #1.',
+            benefits: [
+              'Dynamic UPI QR bills speed up customer payments',
+              'Automated 5 PM closing in under 10 seconds',
+              'Live phone and laptop sync via Firebase'
+            ],
+            changelog: [
+              { ver: 'v2.0', date: '14 Dec 2026', note: 'Launched dark-glass dashboard and cloud sync' },
+              { ver: 'v1.8', date: '20 Nov 2026', note: 'Integrated Dynamic UPI QR receipt generator' }
+            ]
+          },
+          {
+            id: 'finance-erp',
+            shortName: 'Finance ERP',
+            name: 'RDS Finance ERP',
+            version: 'v1.8',
+            status: 'Beta',
+            clients: 2,
+            revenue: 10996,
+            target: 'Market Shopkeepers & Micro Finance',
+            pricing: '₹4,999 Setup + ₹499/mo',
+            stack: 'Loan & Collection Web ERP',
+            url: '',
+            usp: 'PAR overdue risk buckets + daily EMI due radar',
+            core: 'Automated weekly/monthly loan schedule, 7-day EMI due radar, and overdue recovery tracker.',
+            problem: 'Paper registers cause interest calculation mistakes and missed daily collection follow-ups.',
+            day1Value: 'Upload active loans once and get instant Today-Due & Overdue PAR list every morning.',
+            benefits: [
+              'PAR aging tracker highlights overdue accounts instantly',
+              'Accurate principal, interest, and balance calculations',
+              'UPI vs Cash vs Bank live collection split'
+            ],
+            changelog: [
+              { ver: 'v1.8', date: '17 Dec 2026', note: 'Added overdue risk buckets and recovery chart' }
+            ]
+          },
+          {
+            id: 'digital-menu',
+            shortName: 'Digital Menu',
+            name: 'Live Digital Menu',
+            version: 'v2.1',
+            status: 'Live',
+            clients: 8,
+            revenue: 7992,
+            target: 'Shops, Cafes & Digital Centers',
+            pricing: '₹999 One-time',
+            stack: 'GitHub Pages + QR Standee',
+            url: 'https://dudawe29-prog.github.io/radheshyam-digital-hub/',
+            usp: '1-second load speed + direct WhatsApp cart ordering',
+            core: 'Fast mobile-first digital service catalogue opened via QR code or WhatsApp link with instant rates & document checklist.',
+            problem: 'Customers repeatedly call for prices and printed rate cards become outdated quickly.',
+            day1Value: 'Print A5 Counter QR Standee & share link on WhatsApp Status — receive structured orders Day-1.',
+            benefits: [
+              'Instant 1-minute rate updates with zero printing cost',
+              'Transparent pricing builds immediate customer trust',
+              'Built-in multi-service cart sends neat WhatsApp order'
+            ],
+            changelog: [
+              { ver: 'v2.1', date: '10 Dec 2026', note: 'Added live service search, 4 themes & A5 QR standee' }
+            ]
+          },
+          {
+            id: 'b2b-crm',
+            shortName: 'B2B CRM',
+            name: 'RDS B2B Lead CRM',
+            version: 'v1.3',
+            status: 'Live',
+            clients: 2,
+            revenue: 3998,
+            target: 'B2B Sales, Agencies & Local SaaS',
+            pricing: '₹1,999 Setup',
+            stack: 'crm.html + Firebase Firestore',
+            url: 'https://dudawe29-prog.github.io/radheshyam-digital-hub/crm.html',
+            usp: '6-stage Kanban + 4 ready Hinglish WhatsApp pitches',
+            core: '6-stage Kanban lead pipeline with Today/Overdue follow-up radar and 1-click WhatsApp pitch templates.',
+            problem: 'Warm B2B inquiries get buried in chat history and missed follow-ups lose easy deals.',
+            day1Value: 'Add 5 local shop leads and send personalized WhatsApp pitches in under 2 minutes.',
+            benefits: [
+              'Today/Overdue filters eliminate missed follow-ups',
+              '4 pre-built Hinglish WhatsApp B2B pitch scripts',
+              'Phone & laptop real-time Firebase sync + CSV export'
+            ],
+            changelog: [
+              { ver: 'v1.3', date: '16 Dec 2026', note: 'Added Firebase Firestore real-time cloud sync modal' }
+            ]
           }
-        } catch (err) {
-          console.warn('Resetting invalid localStorage:', err);
+        ],
+        questions: [
+          { id: 'q1', productId: 'erp-lite', type: 'Discovery', q: 'Abhi aap roz ki udhari aur mahine ka shuddh munafa kaise track karte hain?', a: 'Use this to highlight diary leakage; immediately show the 1-click Profit & Udhari sheet.' },
+          { id: 'q2', productId: 'erp-lite', type: 'Objection', q: 'Mujhe computer nahi aata, kya phone se chal jayega?', a: 'Bilkul! Sirf 4 columns bharne hote hain aur hum 10-minute setup training bhi dete hain.' },
+          { id: 'q3', productId: 'erp-ultra', type: 'Discovery', q: 'Shaam ko cash aur UPI balance match karne me kitna time lagta hai?', a: 'ERP Ultra har entry par payment mode lock karta hai — 5 PM closing 10 second me ho jati hai.' },
+          { id: 'q4', productId: 'finance-erp', type: 'Discovery', q: 'Aaj kin customers ki kist (EMI) due hai, yeh register me kaise dekhte hain?', a: 'Finance ERP subah hi Today Due aur Overdue list automatically ready kar deta hai.' },
+          { id: 'q5', productId: 'digital-menu', type: 'Pricing', q: 'Printed pamphlet sasta padta hai, digital menu kyun lu?', a: 'Pamphlet ek baar print hone ke baad rate badalne par bekaar ho jata hai; Digital Menu life-time update hota hai aur WhatsApp se direct order laata hai.' },
+          { id: 'q6', productId: 'b2b-crm', type: 'Objection', q: 'Bade CRM mehenge hote hain, isme kya fayda hai?', a: 'Zero monthly fee, local B2B ke liye bana 6-stage Kanban, aur seedha Hinglish WhatsApp pitch button.' }
+        ],
+        features: [
+          { id: 'f1', productId: 'erp-lite', title: '1-Click WhatsApp Udhari Reminder', bucket: 'Add', impact: 'High', effort: 'Easy', status: 'Done', notes: 'Formula link opens WhatsApp with pre-filled balance.' },
+          { id: 'f2', productId: 'erp-lite', title: 'Monthly Summary KPI Card Tab', bucket: 'Improve', impact: 'High', effort: 'Easy', status: 'In Progress', notes: 'Auto SUMIFS dashboard tab for monthly profit.' },
+          { id: 'f3', productId: 'erp-lite', title: 'Remove extra GST columns for Lite', bucket: 'Remove', impact: 'Medium', effort: 'Easy', status: 'Done', notes: 'Keeps Lite version super clean for non-GST shops.' },
+          { id: 'f4', productId: 'erp-ultra', title: 'Dynamic UPI QR Receipt Generator', bucket: 'Add', impact: 'High', effort: 'Medium', status: 'Done', notes: 'NPCI URI QR auto-fills exact bill amount.' },
+          { id: 'f5', productId: 'erp-ultra', title: 'Monthly Analytics Module (reports.html)', bucket: 'Add', impact: 'High', effort: 'Medium', status: 'In Progress', notes: 'Top services chart + Paid vs Pending graph.' },
+          { id: 'f6', productId: 'erp-ultra', title: 'Remove legacy unused CSV fields', bucket: 'Remove', impact: 'Low', effort: 'Easy', status: 'Done', notes: 'Cleaner Google Sheets paste layout.' },
+          { id: 'f7', productId: 'finance-erp', title: 'Overdue PAR Risk Buckets', bucket: 'Add', impact: 'High', effort: 'Medium', status: 'Done', notes: 'On-Time, 1-30d, 31-60d, 60d+ visual risk bars.' },
+          { id: 'f8', productId: 'finance-erp', title: 'Quick Weekly EMI Schedule Generator', bucket: 'Improve', impact: 'High', effort: 'Easy', status: 'To-Do', notes: 'Auto-generate 12/24 weekly dates on loan create.' },
+          { id: 'f9', productId: 'digital-menu', title: 'Hindi / English Language Toggle', bucket: 'Add', impact: 'High', effort: 'Easy', status: 'Done', notes: 'Full bilingual support across all 29 services.' },
+          { id: 'f10', productId: 'digital-menu', title: 'Remove heavy PNG icons for 3G speed', bucket: 'Remove', impact: 'High', effort: 'Easy', status: 'Done', notes: 'Replaced with vector icons for <1s load.' },
+          { id: 'f11', productId: 'b2b-crm', title: 'Firebase Cloud Sync Modal', bucket: 'Add', impact: 'High', effort: 'Medium', status: 'Done', notes: '1-click smart paste firebaseConfig.' },
+          { id: 'f12', productId: 'b2b-crm', title: '4-Digit Owner PIN Lock', bucket: 'Add', impact: 'Medium', effort: 'Easy', status: 'To-Do', notes: 'Protect B2B leads on public GitHub link.' }
+        ],
+        feedbacks: [
+          { id: 'fb1', productId: 'erp-lite', client: 'Narmada Hardware', phone: '9893044556', date: '15 Dec 2026', category: 'Idea', priority: 'High', status: 'Open', text: 'Monthly total summary should stay pinned at the top of the sheet.' },
+          { id: 'fb2', productId: 'erp-ultra', client: 'Aarogya Clinic', phone: '9425077889', date: '16 Dec 2026', category: 'Idea', priority: 'High', status: 'Open', text: 'Please add custom clinic logo inside the Dynamic UPI QR receipt.' },
+          { id: 'fb3', productId: 'finance-erp', client: 'Malwa Traders', phone: '9826011223', date: '17 Dec 2026', category: 'Bug', priority: 'High', status: 'Open', text: 'Allow partial EMI payment entry without resetting next due date.' },
+          { id: 'fb4', productId: 'digital-menu', client: 'Royal Taste Cafe', phone: '9755099887', date: '12 Dec 2026', category: 'Praise', priority: 'Low', status: 'Resolved', text: 'QR menu opens super fast on every customer phone.' },
+          { id: 'fb5', productId: 'b2b-crm', client: 'RDS Internal Sales', phone: '7999029169', date: '18 Dec 2026', category: 'Praise', priority: 'Low', status: 'Resolved', text: '1-click Hinglish WhatsApp pitches doubled B2B follow-up replies.' }
+        ],
+        tasks: [
+          { id: 't1', productId: 'erp-ultra', title: 'Test live Firebase sync across phone & laptop', due: 'Today', priority: 'High', done: false },
+          { id: 't2', productId: 'b2b-crm', title: 'Add 3 new local B2B leads & send 60-sec demo pitch', due: 'Today', priority: 'High', done: false },
+          { id: 't3', productId: 'finance-erp', title: 'Fix partial EMI date reset bug reported by Malwa Traders', due: 'This Week', priority: 'High', done: false },
+          { id: 't4', productId: 'digital-menu', title: 'Upload promo.html to GitHub hub for 1-click promo videos', due: 'This Week', priority: 'Med', done: true }
+        ]
+      };
+    }
+
+    function normalizeState(parsed) {
+      const def = getDefaultData();
+      if (!parsed || !Array.isArray(parsed.products) || !parsed.products.length) return def;
+      parsed.velocity = Array.isArray(parsed.velocity) && parsed.velocity.length ? parsed.velocity : def.velocity;
+      parsed.questions = Array.isArray(parsed.questions) ? parsed.questions : def.questions;
+      parsed.features = Array.isArray(parsed.features) ? parsed.features : def.features;
+      parsed.feedbacks = Array.isArray(parsed.feedbacks) ? parsed.feedbacks : def.feedbacks;
+      parsed.tasks = Array.isArray(parsed.tasks) ? parsed.tasks : def.tasks;
+      parsed.products = parsed.products.map(p => ({
+        status: 'Live',
+        clients: 0,
+        revenue: 0,
+        url: '',
+        usp: '',
+        day1Value: 'Quick setup and immediate daily workflow simplification.',
+        changelog: [],
+        benefits: [],
+        ...p
+      }));
+      return parsed;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_V3_KEY);
+        if (raw) {
+          const upgraded = normalizeState(JSON.parse(raw));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(upgraded));
+          return upgraded;
         }
-        var def = getDefaultData();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(def));
-        return def;
+      } catch (err) {
+        console.warn('Resetting localStorage:', err);
       }
+      const def = getDefaultData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(def));
+      return def;
+    }
 
-      function saveState() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        renderAll();
-      }
+    let state = loadState();
+    let activeTab = 'overview';
+    let selectedProductId = 'all';
+    let searchQuery = '';
+    let velocityChartMode = 'line';
+    let featureFilter = 'All';
+    let questionFilter = 'All';
+    let feedbackFilter = 'All';
+    let entryType = 'feature';
+    let pendingDeleteKey = null;
 
-      function esc(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function byProduct(arr) {
-        if (selectedProductId === 'all') return arr;
-        return arr.filter(function (x) { return x.productId === selectedProductId; });
-      }
-
-      function productName(id) {
-        var p = state.products.find(function (item) { return item.id === id; });
-        return p ? p.name : 'General';
-      }
-
-      function productReadiness(pid) {
-        var fs = state.features.filter(function (f) { return f.productId === pid; });
-        if (!fs.length) return 0;
-        var done = fs.filter(function (f) { return f.status === 'Done'; }).length;
-        return Math.round((done / fs.length) * 100);
-      }
-
-      function toast(msg, tone) {
-        var box = document.getElementById('toast-box');
-        if (!box) return;
-        var cls = tone === 'error'
-          ? 'border-rose-500 text-rose-300'
-          : tone === 'success'
-            ? 'border-emerald-400 text-emerald-300'
-            : 'border-cyan-400 text-cyan-200';
-        var el = document.createElement('div');
-        el.className = 'px-4 py-2 rounded-xl bg-slate-950/95 border ' + cls + ' text-xs font-semibold shadow-xl';
-        el.textContent = msg;
-        box.appendChild(el);
-        setTimeout(function () { el.remove(); }, 2800);
-      }
-
-      function sparklineSVG(color, bars) {
-        var rects = bars.map(function (h, idx) {
-          var bh = Math.max(5, Math.round((h / 100) * 28));
-          var x = idx * 8 + 2;
-          var y = 32 - bh;
-          return '<rect x="' + x + '" y="' + y + '" width="5.5" height="' + bh + '" rx="2" fill="' + color + '" fill-opacity="' + (0.45 + idx * 0.1).toFixed(2) + '"/>';
-        }).join('');
-        return '<svg class="w-12 h-8 shrink-0" viewBox="0 0 50 34" fill="none">' + rects + '</svg>';
-      }
-
-      function syncHeader() {
-        var sel = document.getElementById('product-filter');
-        if (sel) {
-          sel.innerHTML = '<option value="all">All Products (' + state.products.length + ')</option>' +
-            state.products.map(function (p) {
-              return '<option value="' + p.id + '"' + (p.id === selectedProductId ? ' selected' : '') + '>' + esc(p.name) + '</option>';
-            }).join('');
-        }
-
-        document.getElementById('cnt-q').textContent = byProduct(state.questions).length;
-        document.getElementById('cnt-f').textContent = byProduct(state.features).length;
-        document.getElementById('cnt-fb').textContent = byProduct(state.feedbacks).length;
-
-        var tabs = document.querySelectorAll('#module-tabs .nav-pill');
-        tabs.forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-tab') === activeTab);
-        });
-
-        var hasPin = !!localStorage.getItem(PIN_KEY);
-        var pinLbl = document.getElementById('pin-btn-label');
-        if (pinLbl) pinLbl.textContent = hasPin ? 'PIN On' : 'PIN';
-
-        var fbBadge = document.getElementById('cloud-badge');
-        if (fbBadge) {
-          var hasFb = !!localStorage.getItem(FB_KEY);
-          fbBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full ' + (hasFb ? 'bg-cyan-400' : 'bg-emerald-400') + '"></span>' + (hasFb ? 'Firebase Ready' : 'Local Auto-Save');
-        }
-      }
-
-      /* ==================== OVERVIEW RENDERER ==================== */
-      function renderOverview() {
-        var feats = byProduct(state.features);
-        var fbs = byProduct(state.feedbacks);
-        var prods = selectedProductId === 'all' ? state.products : state.products.filter(function (p) { return p.id === selectedProductId; });
-
-        var totalF = feats.length;
-        var doneF = feats.filter(function (f) { return f.status === 'Done'; }).length;
-        var progF = feats.filter(function (f) { return f.status === 'In Progress'; }).length;
-        var todoF = feats.filter(function (f) { return f.status === 'To-Do'; }).length;
-        var donePct = totalF ? Math.round((doneF / totalF) * 100) : 0;
-
-        var openFb = fbs.filter(function (fb) { return fb.status !== 'Resolved'; }).length;
-        var highBugs = fbs.filter(function (fb) { return (fb.category === 'Bug' || fb.priority === 'High') && fb.status !== 'Resolved'; }).length;
-
-        var addCnt = feats.filter(function (f) { return f.bucket === 'Add'; }).length;
-        var impCnt = feats.filter(function (f) { return f.bucket === 'Improve'; }).length;
-        var remCnt = feats.filter(function (f) { return f.bucket === 'Remove'; }).length;
-        var qwCnt = feats.filter(function (f) { return f.impact === 'High' && f.effort === 'Easy' && f.status !== 'Done'; }).length;
-
-        var kpis = [
-          { cls: 'kpi-purple', label: 'Active Products', val: prods.length, sub: '5-Tool Hub', color: '#A855F7', bars: [45, 58, 65, 78, 88, 100], tab: 'core' },
-          { cls: 'kpi-blue', label: 'Total Features', val: totalF, sub: 'Add / Fix / Rem', color: '#3B82F6', bars: [35, 50, 62, 70, 84, 96], tab: 'features' },
-          { cls: 'kpi-emerald', label: 'Shipped / Done', val: donePct + '%', sub: doneF + ' Shipped', color: '#10B981', bars: [30, 48, 56, 72, 86, 100], tab: 'roadmap' },
-          { cls: 'kpi-gold', label: 'In Progress', val: progF, sub: todoF + ' Backlog', color: '#F59E0B', bars: [25, 45, 60, 52, 78, 90], tab: 'features' },
-          { cls: 'kpi-cyan', label: 'Open Feedbacks', val: openFb, sub: fbs.length + ' Total', color: '#00E5FF', bars: [40, 55, 62, 75, 82, 95], tab: 'feedback' },
-          { cls: 'kpi-crimson', label: 'High Prio / Bugs', val: highBugs, sub: 'Needs Action', color: '#EF4444', bars: [55, 42, 65, 50, 74, 88], tab: 'feedback' }
-        ];
-
-        var kpiHTML = '<section class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5">' +
-          kpis.map(function (k) {
-            return '<div onclick="window.rdsOS.switchTab(\'' + k.tab + '\')" class="kpi-card ' + k.cls + ' cursor-pointer">' +
-              '<div class="flex items-start justify-between gap-2">' +
-                '<div class="min-w-0">' +
-                  '<div class="text-[10px] font-bold uppercase tracking-wider text-slate-300 truncate">' + k.label + '</div>' +
-                  '<div class="text-2xl font-extrabold text-white mt-0.5 leading-tight">' + k.val + '</div>' +
-                '</div>' +
-                sparklineSVG(k.color, k.bars) +
-              '</div>' +
-              '<div class="mt-2 text-[11px] font-mono text-slate-400">' + k.sub + '</div>' +
-            '</div>';
-          }).join('') +
-        '</section>';
-
-        /* Row 2: Velocity Chart + Donut Chart */
-        var row2HTML = '<section class="grid grid-cols-1 lg:grid-cols-12 gap-3">' +
-          '<div class="lg:col-span-8 glass-panel rounded-2xl p-4 flex flex-col justify-between">' +
-            '<div class="flex items-center justify-between gap-2 mb-2">' +
-              '<div>' +
-                '<h2 class="text-sm sm:text-base font-bold text-white">6-Month Feature Velocity</h2>' +
-                '<p class="text-[11px] text-slate-400">Planned vs Shipped features across RDS SaaS</p>' +
-              '</div>' +
-              '<button onclick="window.rdsOS.toggleVelocityMode()" class="nav-pill rounded-full px-3 py-1 text-[11px] font-semibold">' +
-                (velocityChartMode === 'line' ? 'Switch to Bar' : 'Switch to Line') +
-              '</button>' +
-            '</div>' +
-            renderVelocityChart() +
-          '</div>' +
-
-          '<div class="lg:col-span-4 glass-panel rounded-2xl p-4 flex flex-col justify-between">' +
-            '<div>' +
-              '<h2 class="text-sm sm:text-base font-bold text-white">Overall Readiness Split</h2>' +
-              '<p class="text-[11px] text-slate-400">Done vs In Progress vs Backlog</p>' +
-            '</div>' +
-            '<div class="flex items-center justify-around gap-3 pt-2">' +
-              renderDonutChart(doneF, progF, todoF, donePct) +
-              '<div class="space-y-2 text-xs min-w-[115px]">' +
-                '<div class="flex items-center justify-between gap-2"><span class="flex items-center gap-1.5 text-slate-200"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Done</span><span class="font-mono font-bold text-emerald-300">' + doneF + '</span></div>' +
-                '<div class="flex items-center justify-between gap-2"><span class="flex items-center gap-1.5 text-slate-200"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>In Prog</span><span class="font-mono font-bold text-amber-300">' + progF + '</span></div>' +
-                '<div class="flex items-center justify-between gap-2"><span class="flex items-center gap-1.5 text-slate-200"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>Backlog</span><span class="font-mono font-bold text-cyan-300">' + todoF + '</span></div>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</section>';
-
-        /* Row 3: 5-Product Readiness Bar Chart + Feature Control Buckets */
-        var prodBars = state.products.map(function (p) {
-          var pct = productReadiness(p.id);
-          var isSel = selectedProductId === p.id;
-          var hPx = Math.max(20, Math.round((pct / 100) * 110));
-          return '<div onclick="window.rdsOS.onSelectProduct(\'' + p.id + '\')" class="flex-1 flex flex-col items-center gap-1 cursor-pointer group">' +
-            '<span class="font-mono text-[10px] font-bold ' + (isSel ? 'text-emerald-300' : 'text-cyan-300') + '">' + pct + '%</span>' +
-            '<div class="w-full max-w-[42px] rounded-t-lg transition-all duration-200 group-hover:brightness-125" style="height:' + hPx + 'px; background:linear-gradient(180deg, ' + (isSel ? '#10B981' : '#00E5FF') + ', #3B82F6); box-shadow:0 0 12px ' + (isSel ? 'rgba(16,185,129,0.5)' : 'rgba(0,229,255,0.35)') + ';"></div>' +
-            '<span class="text-[10px] font-semibold text-slate-300 truncate max-w-full">' + esc(p.shortName) + '</span>' +
-          '</div>';
-        }).join('');
-
-        var denom = totalF || 1;
-        var row3HTML = '<section class="grid grid-cols-1 lg:grid-cols-2 gap-3">' +
-          '<div class="glass-panel rounded-2xl p-4 flex flex-col justify-between min-h-[205px]">' +
-            '<div class="flex items-center justify-between gap-2">' +
-              '<div><h3 class="text-sm font-bold text-white">5-Product Readiness Bars</h3><p class="text-[11px] text-slate-400">Click any bar to filter that product</p></div>' +
-              (selectedProductId !== 'all' ? '<button onclick="window.rdsOS.onSelectProduct(\'all\')" class="nav-pill px-2.5 py-0.5 rounded-full text-[10px]">Reset Filter</button>' : '') +
-            '</div>' +
-            '<div class="flex items-end justify-between gap-2 pt-4 pb-1">' + prodBars + '</div>' +
-          '</div>' +
-
-          '<div class="glass-panel rounded-2xl p-4 flex flex-col justify-between min-h-[205px]">' +
-            '<div><h3 class="text-sm font-bold text-white">Feature Control Buckets</h3><p class="text-[11px] text-slate-400">Click a bucket to jump straight to Features</p></div>' +
-            '<div class="space-y-2.5 pt-2">' +
-              bucketBar('+ Add', addCnt, Math.round((addCnt / denom) * 100), '#10B981', 'Add') +
-              bucketBar('~ Improve', impCnt, Math.round((impCnt / denom) * 100), '#F59E0B', 'Improve') +
-              bucketBar('- Remove', remCnt, Math.round((remCnt / denom) * 100), '#A855F7', 'Remove') +
-              bucketBar('Quick Wins (High + Easy)', qwCnt, Math.round((qwCnt / denom) * 100), '#00E5FF', 'Quick Wins') +
-            '</div>' +
-          '</div>' +
-        '</section>';
-
-        return kpiHTML + row2HTML + row3HTML;
-      }
-
-      function bucketBar(label, count, pct, color, filterKey) {
-        return '<div onclick="window.rdsOS.jumpFeatureFilter(\'' + filterKey + '\')" class="cursor-pointer group">' +
-          '<div class="flex items-center justify-between text-xs mb-1">' +
-            '<span class="font-semibold text-slate-200 group-hover:text-cyan-300">' + label + '</span>' +
-            '<span class="font-mono font-bold" style="color:' + color + '">' + count + '</span>' +
-          '</div>' +
-          '<div class="h-2 rounded-full bg-slate-900 overflow-hidden">' +
-            '<div class="h-full rounded-full transition-all duration-300" style="width:' + Math.max(4, pct) + '%; background:' + color + ';"></div>' +
-          '</div>' +
-        '</div>';
-      }
-
-      function renderVelocityChart() {
-        var data = state.velocity;
-        var W = 640, H = 185, padL = 36, padR = 16, padT = 18, padB = 28;
-        var maxV = 12;
-        data.forEach(function (d) { if (d.planned > maxV) maxV = d.planned; if (d.shipped > maxV) maxV = d.shipped; });
-
-        if (velocityChartMode === 'bar') {
-          var step = (W - padL - padR) / data.length;
-          var bars = data.map(function (d, i) {
-            var cx = padL + i * step + step * 0.18;
-            var bw = step * 0.28;
-            var hp = Math.round((d.planned / maxV) * (H - padT - padB));
-            var hs = Math.round((d.shipped / maxV) * (H - padT - padB));
-            return '<rect x="' + cx + '" y="' + (H - padB - hp) + '" width="' + bw + '" height="' + hp + '" rx="4" fill="#3B82F6"/>' +
-                   '<rect x="' + (cx + bw + 4) + '" y="' + (H - padB - hs) + '" width="' + bw + '" height="' + hs + '" rx="4" fill="#10B981"/>' +
-                   '<text x="' + (cx + bw) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#94A3B8">' + d.month + '</text>';
-          }).join('');
-          return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-[180px]">' + bars + '</svg>';
-        }
-
-        var xAt = function (i) { return padL + (i / (data.length - 1)) * (W - padL - padR); };
-        var yAt = function (v) { return H - padB - (v / maxV) * (H - padT - padB); };
-        var pPts = data.map(function (d, i) { return xAt(i) + ',' + yAt(d.planned); }).join(' ');
-        var sPts = data.map(function (d, i) { return xAt(i) + ',' + yAt(d.shipped); }).join(' ');
-        var sArea = 'M ' + xAt(0) + ',' + (H - padB) + ' L ' + data.map(function (d, i) { return xAt(i) + ',' + yAt(d.shipped); }).join(' L ') + ' L ' + xAt(data.length - 1) + ',' + (H - padB) + ' Z';
-
-        var grid = [0, 3, 6, 9, 12].map(function (v) {
-          var y = yAt(v);
-          return '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="rgba(148,163,184,0.14)" stroke-dasharray="4 4"/>' +
-                 '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#94A3B8">' + v + '</text>';
-        }).join('');
-
-        var labelsAndDots = data.map(function (d, i) {
-          return '<text x="' + xAt(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#CBD5E1">' + d.month + '</text>' +
-                 '<circle cx="' + xAt(i) + '" cy="' + yAt(d.shipped) + '" r="4.5" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"/>';
-        }).join('');
-
-        return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-[180px]">' +
-          '<defs><linearGradient id="velGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10B981" stop-opacity="0.38"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></linearGradient></defs>' +
-          grid +
-          '<path d="' + sArea + '" fill="url(#velGrad)"/>' +
-          '<polyline points="' + pPts + '" fill="none" stroke="#00E5FF" stroke-width="2" stroke-dasharray="5 3"/>' +
-          '<polyline points="' + sPts + '" fill="none" stroke="#10B981" stroke-width="3"/>' +
-          labelsAndDots +
-        '</svg>';
-      }
-
-      function renderDonutChart(done, prog, todo, donePct) {
-        var total = done + prog + todo || 1;
-        var r = 52, c = 2 * Math.PI * r;
-        var dLen = (done / total) * c;
-        var pLen = (prog / total) * c;
-        var tLen = (todo / total) * c;
-        return '<svg class="w-32 h-32 shrink-0" viewBox="0 0 132 132">' +
-          '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="14"/>' +
-          '<g transform="rotate(-90 66 66)">' +
-            '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="#10B981" stroke-width="14" stroke-dasharray="' + dLen.toFixed(1) + ' ' + c.toFixed(1) + '" stroke-dashoffset="0"/>' +
-            '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="#F59E0B" stroke-width="14" stroke-dasharray="' + pLen.toFixed(1) + ' ' + c.toFixed(1) + '" stroke-dashoffset="' + (-dLen).toFixed(1) + '"/>' +
-            '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="#00E5FF" stroke-width="14" stroke-dasharray="' + tLen.toFixed(1) + ' ' + c.toFixed(1) + '" stroke-dashoffset="' + (-(dLen + pLen)).toFixed(1) + '"/>' +
-          '</g>' +
-          '<text x="66" y="64" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">' + donePct + '%</text>' +
-          '<text x="66" y="81" text-anchor="middle" font-size="9" font-weight="700" fill="#94A3B8">READY</text>' +
-        '</svg>';
-      }
-
-      /* ==================== MODULE 1: CORE & VALUE ==================== */
-      function renderCore() {
-        var list = selectedProductId === 'all' ? state.products : state.products.filter(function (p) { return p.id === selectedProductId; });
-        return '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">' +
-          list.map(function (p) {
-            return '<div class="glass-panel rounded-2xl p-4 space-y-3">' +
-              '<div class="flex items-start justify-between gap-2 border-b border-slate-700/70 pb-2.5">' +
-                '<div>' +
-                  '<h2 class="text-base font-bold text-white">' + esc(p.name) + ' <span class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/35">' + esc(p.version) + '</span></h2>' +
-                  '<p class="text-[11px] text-slate-400 mt-0.5">' + esc(p.target) + ' • ' + esc(p.stack) + '</p>' +
-                '</div>' +
-                '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/40">' + esc(p.pricing) + '</span>' +
-              '</div>' +
-              '<div class="space-y-2 text-xs">' +
-                '<div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800"><span class="text-[10px] font-bold uppercase text-cyan-300 block mb-0.5">Core Statement</span>' + esc(p.core) + '</div>' +
-                '<div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800"><span class="text-[10px] font-bold uppercase text-rose-300 block mb-0.5">Problem Solved</span>' + esc(p.problem) + '</div>' +
-                '<div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800"><span class="text-[10px] font-bold uppercase text-emerald-300 block mb-1">Top 3 Measurable Benefits</span><ul class="space-y-1">' +
-                  p.benefits.map(function (b) { return '<li>• ' + esc(b) + '</li>'; }).join('') +
-                '</ul></div>' +
-              '</div>' +
-              '<div class="flex justify-end">' +
-                '<button onclick="window.rdsOS.copyPitch(\'' + p.id + '\')" class="os-btn-primary rounded-xl px-3.5 py-2 text-xs">Copy 1-Min Demo Pitch</button>' +
-              '</div>' +
-            '</div>';
-          }).join('') +
-        '</div>';
-      }
-
-      /* ==================== MODULE 2: QUESTIONS & DOUBTS ==================== */
-      function renderQuestions() {
-        var list = byProduct(state.questions);
-        return '<div class="glass-panel rounded-2xl p-3 flex items-center justify-between gap-2">' +
-          '<span class="text-xs font-bold text-cyan-300">Discovery Questions &amp; Objections (' + list.length + ')</span>' +
-          '<button onclick="window.rdsOS.openNewEntryModal(\'question\')" class="os-btn-primary rounded-xl px-3 py-1.5 text-xs">+ Add Question</button>' +
-        '</div>' +
-        '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
-          list.map(function (q) {
-            return '<div class="glass-panel rounded-2xl p-4 space-y-2">' +
-              '<div class="flex items-center justify-between gap-2">' +
-                '<div class="flex items-center gap-1.5">' +
-                  '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ' + (q.type === 'Discovery' ? 'bg-cyan-500/20 text-cyan-300' : 'bg-amber-500/20 text-amber-300') + '">' + esc(q.type) + '</span>' +
-                  '<span class="text-[10px] font-mono text-slate-400">' + esc(productName(q.productId)) + '</span>' +
-                '</div>' +
-                '<button onclick="window.rdsOS.deleteQuestion(\'' + q.id + '\')" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">Delete</button>' +
-              '</div>' +
-              '<h4 class="text-sm font-bold text-white">Q: ' + esc(q.q) + '</h4>' +
-              '<p class="text-xs text-slate-200 bg-slate-950/60 p-2.5 rounded-xl border border-slate-800"><strong>Answer:</strong> ' + esc(q.a) + '</p>' +
-            '</div>';
-          }).join('') +
-        '</div>';
-      }
-
-      /* ==================== MODULE 3: FEATURES ==================== */
-      function renderFeatures() {
-        var list = byProduct(state.features).filter(function (f) {
-          if (featureFilter === 'All') return true;
-          if (featureFilter === 'Quick Wins') return f.impact === 'High' && f.effort === 'Easy' && f.status !== 'Done';
-          return f.bucket === featureFilter;
-        });
-
-        var filters = ['All', 'Add', 'Improve', 'Remove', 'Quick Wins'];
-        return '<div class="glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">' +
-          '<div class="flex flex-wrap items-center gap-1.5">' +
-            filters.map(function (fl) {
-              var lbl = fl === 'Add' ? '+ Add' : fl === 'Improve' ? '~ Improve' : fl === 'Remove' ? '- Remove' : fl;
-              return '<button onclick="window.rdsOS.setFeatureFilter(\'' + fl + '\')" class="nav-pill px-3 py-1 rounded-full text-xs ' + (featureFilter === fl ? 'active' : '') + '">' + lbl + '</button>';
-            }).join('') +
-          '</div>' +
-          '<button onclick="window.rdsOS.openNewEntryModal(\'feature\')" class="os-btn-primary rounded-xl px-3 py-1.5 text-xs">+ Add Feature</button>' +
-        '</div>' +
-        '<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">' +
-          list.map(function (f) {
-            var bCls = f.bucket === 'Add' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
-              : f.bucket === 'Improve' ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
-              : 'bg-purple-500/15 text-purple-300 border-purple-500/40';
-            return '<div class="glass-panel rounded-2xl p-3.5 flex flex-col justify-between gap-3">' +
-              '<div class="space-y-1.5">' +
-                '<div class="flex items-center justify-between gap-2">' +
-                  '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ' + bCls + '">' + esc(f.bucket) + '</span>' +
-                  '<span class="text-[10px] font-mono text-slate-400">' + esc(productName(f.productId)) + '</span>' +
-                '</div>' +
-                '<h4 class="text-sm font-bold text-white">' + esc(f.title) + '</h4>' +
-                '<div class="flex flex-wrap gap-1.5 text-[10px] font-mono">' +
-                  '<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">Impact: ' + esc(f.impact) + '</span>' +
-                  '<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">Effort: ' + esc(f.effort) + '</span>' +
-                  '<span class="px-2 py-0.5 rounded font-bold ' + (f.status === 'Done' ? 'bg-emerald-500/20 text-emerald-300' : f.status === 'In Progress' ? 'bg-amber-500/20 text-amber-300' : 'bg-cyan-500/20 text-cyan-300') + '">' + esc(f.status) + '</span>' +
-                '</div>' +
-              '</div>' +
-              '<div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">' +
-                (f.status !== 'Done' ? '<button onclick="window.rdsOS.shipFeature(\'' + f.id + '\')" class="os-btn-primary rounded-lg px-2.5 py-1 text-[11px]">Mark Done &amp; Ship</button>' : '<span class="text-[11px] font-bold text-emerald-300">Shipped</span>') +
-                '<button onclick="window.rdsOS.deleteFeature(\'' + f.id + '\')" class="text-[11px] text-rose-400 hover:text-rose-300 font-semibold">Delete</button>' +
-              '</div>' +
-            '</div>';
-          }).join('') +
-        '</div>';
-      }
-
-      /* ==================== MODULE 4: CUSTOMER FEEDBACK ==================== */
-      function renderFeedback() {
-        var list = byProduct(state.feedbacks);
-        return '<div class="glass-panel rounded-2xl p-3 flex items-center justify-between gap-2">' +
-          '<span class="text-xs font-bold text-cyan-300">Old Customer Feedback Loop (' + list.length + ')</span>' +
-          '<button onclick="window.rdsOS.openNewEntryModal(\'feedback\')" class="os-btn-primary rounded-xl px-3 py-1.5 text-xs">+ Log Feedback</button>' +
-        '</div>' +
-        '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
-          list.map(function (fb) {
-            return '<div class="glass-panel rounded-2xl p-4 space-y-2.5">' +
-              '<div class="flex items-start justify-between gap-2">' +
-                '<div><h4 class="text-sm font-bold text-white">' + esc(fb.client) + '</h4><p class="text-[10px] font-mono text-slate-400">' + esc(productName(fb.productId)) + '</p></div>' +
-                '<div class="flex gap-1.5 text-[10px] font-bold">' +
-                  '<span class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">' + esc(fb.category) + '</span>' +
-                  '<span class="px-2 py-0.5 rounded-full ' + (fb.priority === 'High' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300') + '">' + esc(fb.priority) + '</span>' +
-                '</div>' +
-              '</div>' +
-              '<p class="text-xs text-slate-200 bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">"' + esc(fb.text) + '"</p>' +
-              '<div class="flex flex-wrap items-center justify-between gap-2">' +
-                '<span class="text-[11px] font-mono text-slate-400">Status: <strong class="text-white">' + esc(fb.status) + '</strong></span>' +
-                '<div class="flex items-center gap-2">' +
-                  '<button onclick="window.rdsOS.feedbackToFeature(\'' + fb.id + '\')" class="os-btn-primary rounded-lg px-2.5 py-1 text-[11px]">Send to Feature Board</button>' +
-                  '<button onclick="window.rdsOS.deleteFeedback(\'' + fb.id + '\')" class="text-[11px] text-rose-400 hover:text-rose-300 font-semibold">Delete</button>' +
-                '</div>' +
-              '</div>' +
-            '</div>';
-          }).join('') +
-        '</div>';
-      }
-
-      /* ==================== MODULE 5: ROADMAP & CHANGELOG ==================== */
-      function renderRoadmap() {
-        var matrixRows = state.products.map(function (p) {
-          var pct = productReadiness(p.id);
-          return '<tr class="border-b border-slate-800/80 text-xs">' +
-            '<td class="py-2.5 px-2 font-bold text-white">' + esc(p.name) + '</td>' +
-            '<td class="py-2.5 px-2 font-mono text-cyan-300">' + esc(p.version) + '</td>' +
-            '<td class="py-2.5 px-2 w-48"><div class="h-2 rounded-full bg-slate-900 overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:' + pct + '%"></div></div></td>' +
-            '<td class="py-2.5 px-2 font-mono font-bold text-emerald-300">' + pct + '%</td>' +
-            '<td class="py-2.5 px-2 text-slate-300">' + esc(p.pricing) + '</td>' +
-          '</tr>';
-        }).join('');
-
-        var logs = state.products.map(function (p) {
-          var items = (p.changelog || []).map(function (c) {
-            return '<div class="p-2.5 rounded-xl bg-slate-950/60 border-l-4 border-l-emerald-400">' +
-              '<div class="flex justify-between font-mono text-[10px]"><span class="text-emerald-300 font-bold">' + esc(c.ver) + '</span><span class="text-slate-400">' + esc(c.date) + '</span></div>' +
-              '<p class="text-xs text-slate-100 mt-0.5">' + esc(c.note) + '</p>' +
-            '</div>';
-          }).join('');
-          return '<div class="glass-panel rounded-2xl p-4 space-y-2"><h4 class="text-sm font-bold text-cyan-300">' + esc(p.name) + ' Changelog</h4>' + (items || '<p class="text-xs text-slate-400">No entries yet.</p>') + '</div>';
-        }).join('');
-
-        return '<div class="glass-panel rounded-2xl p-4 overflow-x-auto">' +
-          '<h3 class="text-sm font-bold text-white mb-3">All Products Progress Matrix</h3>' +
-          '<table class="w-full text-left min-w-[540px]"><thead><tr class="border-b border-slate-700 text-[10px] font-mono uppercase text-slate-400">' +
-          '<th class="py-2 px-2">Product</th><th class="py-2 px-2">Version</th><th class="py-2 px-2">Progress</th><th class="py-2 px-2">Ready %</th><th class="py-2 px-2">Pricing</th>' +
-          '</tr></thead><tbody>' + matrixRows + '</tbody></table>' +
-        '</div>' +
-        '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + logs + '</div>';
-      }
-
-      /* ==================== CORE RENDER LOOP ==================== */
-      function renderAll() {
-        syncHeader();
-        var view = document.getElementById('app-view');
-        if (!view) return;
-        if (activeTab === 'overview') view.innerHTML = renderOverview();
-        else if (activeTab === 'core') view.innerHTML = renderCore();
-        else if (activeTab === 'questions') view.innerHTML = renderQuestions();
-        else if (activeTab === 'features') view.innerHTML = renderFeatures();
-        else if (activeTab === 'feedback') view.innerHTML = renderFeedback();
-        else if (activeTab === 'roadmap') view.innerHTML = renderRoadmap();
-      }
-
-      /* ==================== ACTIONS & MODALS ==================== */
-      function switchTab(tab) {
-        activeTab = tab;
-        renderAll();
-      }
-
-      function onSelectProduct(pid) {
-        selectedProductId = pid;
-        renderAll();
-      }
-
-      function setTheme(themeName) {
-        document.documentElement.setAttribute('data-theme', themeName);
-        localStorage.setItem(THEME_KEY, themeName);
-        var sel = document.getElementById('theme-select');
-        if (sel) sel.value = themeName;
-      }
-
-      function toggleVelocityMode() {
-        velocityChartMode = velocityChartMode === 'line' ? 'bar' : 'line';
-        renderAll();
-      }
-
-      function jumpFeatureFilter(fl) {
-        featureFilter = fl;
-        switchTab('features');
-      }
-
-      function setFeatureFilter(fl) {
-        featureFilter = fl;
-        renderAll();
-      }
-
-      function shipFeature(id) {
-        var f = state.features.find(function (x) { return x.id === id; });
-        if (!f) return;
-        f.status = 'Done';
-        var p = state.products.find(function (x) { return x.id === f.productId; });
-        if (p) {
-          p.changelog = p.changelog || [];
-          p.changelog.unshift({
-            ver: p.version,
-            date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-            note: 'Shipped: ' + f.title
+    async function saveState(skipCloudPush = false) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      if (!skipCloudPush && isCloudLive && db) {
+        try {
+          await setDoc(doc(db, 'rds_product_os', 'master'), {
+            ...state,
+            updatedAt: Date.now()
           });
+        } catch (err) {
+          console.error('Cloud sync write error:', err);
         }
-        state.velocity[state.velocity.length - 1].shipped += 1;
-        saveState();
-        toast('Marked Done & pushed to Changelog!', 'success');
+      }
+    }
+
+    /* ==================== HELPERS ==================== */
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtINR(n) {
+      return '₹' + (Number(n) || 0).toLocaleString('en-IN');
+    }
+
+    function byProduct(arr) {
+      const q = searchQuery.trim().toLowerCase();
+      return arr.filter(x => {
+        if (selectedProductId !== 'all' && x.productId !== selectedProductId) return false;
+        if (!q) return true;
+        return JSON.stringify(x).toLowerCase().includes(q) || productName(x.productId).toLowerCase().includes(q);
+      });
+    }
+
+    function filteredProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      return state.products.filter(p => {
+        if (selectedProductId !== 'all' && p.id !== selectedProductId) return false;
+        if (!q) return true;
+        return JSON.stringify(p).toLowerCase().includes(q);
+      });
+    }
+
+    function productName(id) {
+      const p = state.products.find(item => item.id === id);
+      return p ? p.name : 'General';
+    }
+
+    function productReadiness(pid) {
+      const fs = state.features.filter(f => f.productId === pid);
+      if (!fs.length) return 0;
+      const done = fs.filter(f => f.status === 'Done').length;
+      return Math.round((done / fs.length) * 100);
+    }
+
+    function toast(msg, tone) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      const style = tone === 'error'
+        ? 'border-color:var(--crimson);color:var(--crimson)'
+        : tone === 'success'
+          ? 'border-color:var(--emerald);color:var(--emerald)'
+          : 'border-color:var(--accent);color:var(--accent)';
+      const el = document.createElement('div');
+      el.className = 'glass-panel px-4 py-2 rounded-xl text-xs font-bold shadow-xl';
+      el.setAttribute('style', style);
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2900);
+    }
+
+    function sparklineSVG(color, bars) {
+      const rects = bars.map((h, idx) => {
+        const bh = Math.max(5, Math.round((h / 100) * 28));
+        const x = idx * 8 + 2;
+        const y = 32 - bh;
+        return `<rect x="${x}" y="${y}" width="5.5" height="${bh}" rx="2" fill="${color}" fill-opacity="${(0.45 + idx * 0.1).toFixed(2)}"/>`;
+      }).join('');
+      return `<svg class="w-12 h-8 shrink-0" viewBox="0 0 50 34" fill="none">${rects}</svg>`;
+    }
+
+    function syncHeader() {
+      const sel = document.getElementById('product-filter');
+      if (sel) {
+        sel.innerHTML = `<option value="all">All Products (${state.products.length})</option>` +
+          state.products.map(p => `<option value="${p.id}"${p.id === selectedProductId ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
       }
 
-      function deleteFeature(id) {
-        state.features = state.features.filter(function (x) { return x.id !== id; });
-        saveState();
+      document.getElementById('cnt-p').textContent = filteredProducts().length;
+      document.getElementById('cnt-f').textContent = byProduct(state.features).length;
+      document.getElementById('cnt-q').textContent = byProduct(state.questions).length;
+      document.getElementById('cnt-fb').textContent = byProduct(state.feedbacks).length;
+      document.getElementById('cnt-t').textContent = byProduct(state.tasks).filter(t => !t.done).length;
+
+      document.querySelectorAll('#module-tabs .nav-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === activeTab);
+      });
+
+      const hasPin = !!localStorage.getItem(PIN_KEY);
+      const pinLbl = document.getElementById('pin-btn-label');
+      if (pinLbl) pinLbl.textContent = hasPin ? 'PIN On' : 'PIN';
+
+      const fbBadge = document.getElementById('cloud-badge');
+      if (fbBadge) {
+        fbBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isCloudLive ? 'bg-cyan-400 animate-pulse' : 'bg-emerald-400'}"></span>${isCloudLive ? 'Firebase Live' : 'Local Auto-Save'}`;
+      }
+
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !searchQuery);
+    }
+
+    /* ==================== OVERVIEW DASHBOARD ==================== */
+    function renderOverview() {
+      const prods = filteredProducts();
+      const feats = byProduct(state.features);
+      const fbs = byProduct(state.feedbacks);
+      const tasks = byProduct(state.tasks);
+
+      const totalClients = prods.reduce((s, p) => s + (Number(p.clients) || 0), 0);
+      const totalRev = prods.reduce((s, p) => s + (Number(p.revenue) || 0), 0);
+      const totalF = feats.length;
+      const doneF = feats.filter(f => f.status === 'Done').length;
+      const progF = feats.filter(f => f.status === 'In Progress').length;
+      const todoF = feats.filter(f => f.status === 'To-Do').length;
+      const donePct = totalF ? Math.round((doneF / totalF) * 100) : 0;
+
+      const openFb = fbs.filter(fb => fb.status !== 'Resolved').length;
+      const highBugs = fbs.filter(fb => (fb.category === 'Bug' || fb.priority === 'High') && fb.status !== 'Resolved').length;
+      const openTasks = tasks.filter(t => !t.done).length;
+
+      const addCnt = feats.filter(f => f.bucket === 'Add').length;
+      const impCnt = feats.filter(f => f.bucket === 'Improve').length;
+      const remCnt = feats.filter(f => f.bucket === 'Remove').length;
+      const qwCnt = feats.filter(f => f.impact === 'High' && f.effort === 'Easy' && f.status !== 'Done').length;
+
+      const kpis = [
+        { cls: 'kpi-purple', label: 'SaaS Products', val: prods.length, sub: `${totalClients} Active Clients`, color: '#A855F7', bars: [45, 58, 65, 78, 88, 100], tab: 'core' },
+        { cls: 'kpi-emerald', label: 'Portfolio Rev', val: fmtINR(totalRev), sub: `${donePct}% Feature Ready`, color: '#10B981', bars: [30, 48, 56, 72, 86, 100], tab: 'roadmap' },
+        { cls: 'kpi-blue', label: 'Total Features', val: totalF, sub: `${doneF} Shipped • ${progF} Active`, color: '#3B82F6', bars: [35, 50, 62, 70, 84, 96], tab: 'features' },
+        { cls: 'kpi-gold', label: 'Quick Wins', val: qwCnt, sub: `${todoF} Backlog Items`, color: '#F59E0B', bars: [25, 45, 60, 52, 78, 90], tab: 'features' },
+        { cls: 'kpi-cyan', label: 'Open Feedbacks', val: openFb, sub: `${fbs.length} Total Logged`, color: '#00E5FF', bars: [40, 55, 62, 75, 82, 95], tab: 'feedback' },
+        { cls: 'kpi-crimson', label: 'Urgent / Tasks', val: highBugs + openTasks, sub: `${highBugs} High • ${openTasks} Tasks`, color: '#EF4444', bars: [55, 42, 65, 50, 74, 88], tab: 'roadmap' }
+      ];
+
+      const kpiHTML = `<section class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5">` +
+        kpis.map(k => `
+          <div onclick="window.rdsOS.switchTab('${k.tab}')" class="kpi-card ${k.cls} cursor-pointer">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-muted truncate">${k.label}</div>
+                <div class="text-xl sm:text-2xl font-extrabold text-main mt-0.5 leading-tight truncate">${k.val}</div>
+              </div>
+              ${sparklineSVG(k.color, k.bars)}
+            </div>
+            <div class="mt-2 text-[11px] font-mono text-muted truncate">${k.sub}</div>
+          </div>
+        `).join('') +
+      `</section>`;
+
+      const row2HTML = `<section class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-8 glass-panel rounded-2xl p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-main">6-Month Execution Velocity</h2>
+              <p class="text-[11px] text-muted">Planned vs Shipped features across RDS B2B Portfolio</p>
+            </div>
+            <button onclick="window.rdsOS.toggleVelocityMode()" class="nav-pill rounded-full px-3 py-1 text-[11px] font-semibold">
+              ${velocityChartMode === 'line' ? 'Switch to Bar' : 'Switch to Line'}
+            </button>
+          </div>
+          ${renderVelocityChart()}
+        </div>
+
+        <div class="lg:col-span-4 glass-panel rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-main">Overall Readiness Split</h2>
+            <p class="text-[11px] text-muted">Done vs In Progress vs Backlog</p>
+          </div>
+          <div class="flex items-center justify-around gap-3 pt-2">
+            ${renderDonutChart(doneF, progF, todoF, donePct)}
+            <div class="space-y-2 text-xs min-w-[115px]">
+              <div class="flex items-center justify-between gap-2"><span class="flex items-center gap-1.5 text-body"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Done</span><span class="font-mono font-bold" style="color:var(--emerald)">${doneF}</span></div>
+              <div class="flex items-center justify-between gap-2"><span class="flex items-center gap-1.5 text-body"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>In Prog</span><span class="font-mono font-bold" style="color:var(--gold)">${progF}</span></div>
+              <div class="flex items-center justify-between gap-2"><span class="flex items-center gap-1.5 text-body"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>Backlog</span><span class="font-mono font-bold text-accent">${todoF}</span></div>
+            </div>
+          </div>
+        </div>
+      </section>`;
+
+      const prodBars = state.products.map(p => {
+        const pct = productReadiness(p.id);
+        const isSel = selectedProductId === p.id;
+        const hPx = Math.max(18, Math.round((pct / 100) * 105));
+        return `<div onclick="window.rdsOS.onSelectProduct('${p.id}')" class="flex-1 min-w-[46px] flex flex-col items-center gap-1 cursor-pointer group">
+          <span class="font-mono text-[10px] font-bold" style="color:${isSel ? 'var(--emerald)' : 'var(--accent)'}">${pct}%</span>
+          <div class="w-full max-w-[42px] rounded-t-lg transition-all duration-200 group-hover:brightness-110" style="height:${hPx}px; background:linear-gradient(180deg, ${isSel ? '#10B981' : 'var(--accent)'}, var(--accent-2));"></div>
+          <span class="text-[10px] font-semibold text-body truncate max-w-full">${esc(p.shortName)}</span>
+        </div>`;
+      }).join('');
+
+      const denom = totalF || 1;
+      const topTasks = tasks.slice(0, 4).map(t => `
+        <div class="inner-box rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <label class="flex items-center gap-2 cursor-pointer min-w-0">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="window.rdsOS.toggleTask('${t.id}')" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer shrink-0" />
+            <span class="text-xs font-medium truncate ${t.done ? 'line-through text-muted' : 'text-main'}">${esc(t.title)}</span>
+          </label>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full shrink-0 ${t.priority === 'High' ? 'badge-crimson' : 'badge-amber'}">${esc(t.due)}</span>
+        </div>
+      `).join('');
+
+      const row3HTML = `<section class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-4 glass-panel rounded-2xl p-4 flex flex-col justify-between min-h-[215px]">
+          <div class="flex items-center justify-between gap-2">
+            <div><h3 class="text-sm font-bold text-main">Product Readiness Bars</h3><p class="text-[11px] text-muted">Click any bar to filter</p></div>
+            ${selectedProductId !== 'all' ? `<button onclick="window.rdsOS.onSelectProduct('all')" class="nav-pill px-2.5 py-0.5 rounded-full text-[10px]">All</button>` : `<button onclick="window.rdsOS.openProductModal()" class="os-btn-emerald px-2.5 py-1 rounded-lg text-[10px]">+ Product</button>`}
+          </div>
+          <div class="flex items-end justify-between gap-2 pt-4 pb-1 overflow-x-auto no-scrollbar">${prodBars}</div>
+        </div>
+
+        <div class="lg:col-span-4 glass-panel rounded-2xl p-4 flex flex-col justify-between min-h-[215px]">
+          <div><h3 class="text-sm font-bold text-main">Feature Control Buckets</h3><p class="text-[11px] text-muted">Click to inspect Add / Fix / Remove</p></div>
+          <div class="space-y-2.5 pt-2">
+            ${bucketBar('+ Add New Features', addCnt, Math.round((addCnt / denom) * 100), '#10B981', 'Add')}
+            ${bucketBar('~ Improve Existing', impCnt, Math.round((impCnt / denom) * 100), '#F59E0B', 'Improve')}
+            ${bucketBar('- Remove Clutter', remCnt, Math.round((remCnt / denom) * 100), '#A855F7', 'Remove')}
+            ${bucketBar('Quick Wins (High + Easy)', qwCnt, Math.round((qwCnt / denom) * 100), '#00E5FF', 'Quick Wins')}
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 glass-panel rounded-2xl p-4 flex flex-col justify-between min-h-[215px]">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div><h3 class="text-sm font-bold text-main">Execution Focus (Tasks)</h3><p class="text-[11px] text-muted">Aaj &amp; is hafte ke top management kaam</p></div>
+            <button onclick="window.rdsOS.openNewEntryModal('task')" class="nav-pill px-2.5 py-1 rounded-lg text-[10px] font-bold text-accent">+ Task</button>
+          </div>
+          <div class="space-y-1.5 flex-1">${topTasks || '<p class="text-xs text-muted py-4 text-center">No tasks yet. Click + Task to add.</p>'}</div>
+        </div>
+      </section>`;
+
+      return kpiHTML + row2HTML + row3HTML;
+    }
+
+    function bucketBar(label, count, pct, color, filterKey) {
+      return `<div onclick="window.rdsOS.jumpFeatureFilter('${filterKey}')" class="cursor-pointer group">
+        <div class="flex items-center justify-between text-xs mb-1">
+          <span class="font-semibold text-body group-hover:text-accent transition">${label}</span>
+          <span class="font-mono font-bold" style="color:${color}">${count}</span>
+        </div>
+        <div class="h-2 rounded-full overflow-hidden" style="background:var(--track-bg)">
+          <div class="h-full rounded-full transition-all duration-300" style="width:${Math.max(4, pct)}%; background:${color};"></div>
+        </div>
+      </div>`;
+    }
+
+    function renderVelocityChart() {
+      const data = state.velocity;
+      const W = 640, H = 185, padL = 36, padR = 16, padT = 18, padB = 28;
+      let maxV = 12;
+      data.forEach(d => { if (d.planned > maxV) maxV = d.planned; if (d.shipped > maxV) maxV = d.shipped; });
+
+      if (velocityChartMode === 'bar') {
+        const step = (W - padL - padR) / data.length;
+        const bars = data.map((d, i) => {
+          const cx = padL + i * step + step * 0.18;
+          const bw = step * 0.28;
+          const hp = Math.round((d.planned / maxV) * (H - padT - padB));
+          const hs = Math.round((d.shipped / maxV) * (H - padT - padB));
+          return `<rect x="${cx}" y="${H - padB - hp}" width="${bw}" height="${hp}" rx="4" fill="#3B82F6"/>
+                  <rect x="${cx + bw + 4}" y="${H - padB - hs}" width="${bw}" height="${hs}" rx="4" fill="#10B981"/>
+                  <text x="${cx + bw}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--chart-label)">${d.month}</text>`;
+        }).join('');
+        return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-[180px]">${bars}</svg>`;
+      }
+
+      const xAt = i => padL + (i / Math.max(1, data.length - 1)) * (W - padL - padR);
+      const yAt = v => H - padB - (v / maxV) * (H - padT - padB);
+      const pPts = data.map((d, i) => `${xAt(i)},${yAt(d.planned)}`).join(' ');
+      const sPts = data.map((d, i) => `${xAt(i)},${yAt(d.shipped)}`).join(' ');
+      const sArea = `M ${xAt(0)},${H - padB} L ${data.map((d, i) => `${xAt(i)},${yAt(d.shipped)}`).join(' L ')} L ${xAt(data.length - 1)},${H - padB} Z`;
+
+      const grid = [0, Math.round(maxV * 0.25), Math.round(maxV * 0.5), Math.round(maxV * 0.75), maxV].map(v => {
+        const y = yAt(v);
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="4 4"/>
+                <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--chart-label)">${v}</text>`;
+      }).join('');
+
+      const dots = data.map((d, i) => `
+        <text x="${xAt(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--chart-label)">${d.month}</text>
+        <circle cx="${xAt(i)}" cy="${yAt(d.shipped)}" r="4.5" fill="#10B981" stroke="var(--card-bg)" stroke-width="1.8"/>
+      `).join('');
+
+      return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-[180px]">
+        <defs><linearGradient id="velGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10B981" stop-opacity="0.34"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></linearGradient></defs>
+        ${grid}
+        <path d="${sArea}" fill="url(#velGrad)"/>
+        <polyline points="${pPts}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3"/>
+        <polyline points="${sPts}" fill="none" stroke="#10B981" stroke-width="3"/>
+        ${dots}
+      </svg>`;
+    }
+
+    function renderDonutChart(done, prog, todo, donePct) {
+      const total = done + prog + todo || 1;
+      const r = 52, c = 2 * Math.PI * r;
+      const dLen = (done / total) * c;
+      const pLen = (prog / total) * c;
+      const tLen = (todo / total) * c;
+      return `<svg class="w-32 h-32 shrink-0" viewBox="0 0 132 132">
+        <circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--track-bg)" stroke-width="14"/>
+        <g transform="rotate(-90 66 66)">
+          <circle cx="66" cy="66" r="${r}" fill="none" stroke="#10B981" stroke-width="14" stroke-dasharray="${dLen.toFixed(1)} ${c.toFixed(1)}" stroke-dashoffset="0"/>
+          <circle cx="66" cy="66" r="${r}" fill="none" stroke="#F59E0B" stroke-width="14" stroke-dasharray="${pLen.toFixed(1)} ${c.toFixed(1)}" stroke-dashoffset="${(-dLen).toFixed(1)}"/>
+          <circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--accent)" stroke-width="14" stroke-dasharray="${tLen.toFixed(1)} ${c.toFixed(1)}" stroke-dashoffset="${(-(dLen + pLen)).toFixed(1)}"/>
+        </g>
+        <text x="66" y="64" text-anchor="middle" font-size="22" font-weight="800" fill="var(--text-main)">${donePct}%</text>
+        <text x="66" y="81" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-muted)">READY</text>
+      </svg>`;
+    }
+
+    /* ==================== MODULE 1: PRODUCTS & CORE BLUEPRINT ==================== */
+    function renderCore() {
+      const list = filteredProducts();
+      const topBar = `<div class="glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold text-main">Deep Product Blueprints (${list.length})</span>
+          <span class="text-[11px] text-muted ml-2 hidden sm:inline">Core, Problem Solved, Day-1 Customer Value, Pricing &amp; Metrics</span>
+        </div>
+        <button onclick="window.rdsOS.openProductModal()" class="os-btn-emerald rounded-xl px-3.5 py-1.5 text-xs flex items-center gap-1.5">
+          <span>+ Add New Product</span>
+        </button>
+      </div>`;
+
+      const cards = list.map(p => {
+        const pct = productReadiness(p.id);
+        const delKey = 'prod-' + p.id;
+        const isConfirm = pendingDeleteKey === delKey;
+        const statusCls = p.status === 'Live' ? 'badge-emerald' : p.status === 'Beta' ? 'badge-amber' : 'badge-purple';
+
+        return `<article class="glass-panel rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2 border-b border-soft pb-2.5">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <h2 class="font-display text-base font-extrabold text-main">${esc(p.name)}</h2>
+                  <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full badge-accent">${esc(p.version)}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${statusCls}">${esc(p.status || 'Live')}</span>
+                </div>
+                <p class="text-[11px] text-muted mt-0.5">${esc(p.target)} • ${esc(p.stack)}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold badge-emerald shrink-0">${esc(p.pricing)}</span>
+            </div>
+
+            <!-- Deep Metrics Strip -->
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="inner-box rounded-xl py-1.5 px-2">
+                <div class="text-[9px] font-mono uppercase text-muted">Clients</div>
+                <div class="text-sm font-extrabold text-main">${Number(p.clients) || 0}</div>
+              </div>
+              <div class="inner-box rounded-xl py-1.5 px-2">
+                <div class="text-[9px] font-mono uppercase text-muted">Revenue</div>
+                <div class="text-sm font-extrabold" style="color:var(--emerald)">${fmtINR(p.revenue)}</div>
+              </div>
+              <div class="inner-box rounded-xl py-1.5 px-2">
+                <div class="text-[9px] font-mono uppercase text-muted">Readiness</div>
+                <div class="text-sm font-extrabold text-accent">${pct}%</div>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="inner-box p-2.5 rounded-xl">
+                <span class="text-[10px] font-bold uppercase text-accent block mb-0.5">Core Heart</span>
+                <p class="text-body">${esc(p.core)}</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="inner-box p-2.5 rounded-xl">
+                  <span class="text-[10px] font-bold uppercase block mb-0.5" style="color:var(--crimson)">Problem Solved</span>
+                  <p class="text-body">${esc(p.problem)}</p>
+                </div>
+                <div class="inner-box p-2.5 rounded-xl">
+                  <span class="text-[10px] font-bold uppercase block mb-0.5" style="color:var(--gold)">New Customer Day-1 Value</span>
+                  <p class="text-body">${esc(p.day1Value || 'Instant onboarding & measurable daily efficiency.')}</p>
+                </div>
+              </div>
+              ${p.usp ? `<div class="inner-box px-2.5 py-1.5 rounded-xl text-[11px]"><strong class="text-accent">USP Edge:</strong> <span class="text-body">${esc(p.usp)}</span></div>` : ''}
+              <div class="inner-box p-2.5 rounded-xl">
+                <span class="text-[10px] font-bold uppercase block mb-1" style="color:var(--emerald)">Top Measurable Benefits</span>
+                <ul class="space-y-1 text-body">${(p.benefits || []).map(b => `<li>✓ ${esc(b)}</li>`).join('')}</ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-soft">
+            <div class="flex items-center gap-1.5">
+              <button onclick="window.rdsOS.openProductModal('${p.id}')" class="nav-pill rounded-lg px-2.5 py-1.5 text-[11px] font-semibold">Edit Details</button>
+              ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="nav-pill rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-accent">Open Live ↗</a>` : ''}
+              ${isConfirm
+                ? `<button onclick="window.rdsOS.confirmDelete('product','${p.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-600 text-white cursor-pointer">Confirm Delete?</button>`
+                : `<button onclick="window.rdsOS.askDelete('${delKey}')" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer" style="color:var(--crimson)">Delete</button>`
+              }
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="window.rdsOS.copyDemoSheet('${p.id}')" class="nav-pill rounded-lg px-2.5 py-1.5 text-[11px] font-semibold">Demo Sheet</button>
+              <button onclick="window.rdsOS.copyPitch('${p.id}')" class="os-btn-primary rounded-lg px-3 py-1.5 text-[11px]">Copy Pitch</button>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+
+      return topBar + `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${cards || '<div class="glass-panel rounded-2xl p-8 text-center text-xs text-muted col-span-full">No products match your filter. Click "+ Add New Product" to create one.</div>'}</div>`;
+    }
+
+    /* ==================== MODULE 2: FEATURES (ADD / IMPROVE / REMOVE) ==================== */
+    function renderFeatures() {
+      const list = byProduct(state.features).filter(f => {
+        if (featureFilter === 'All') return true;
+        if (featureFilter === 'Quick Wins') return f.impact === 'High' && f.effort === 'Easy' && f.status !== 'Done';
+        if (['To-Do', 'In Progress', 'Done'].includes(featureFilter)) return f.status === featureFilter;
+        return f.bucket === featureFilter;
+      });
+
+      const filters = ['All', 'Add', 'Improve', 'Remove', 'Quick Wins', 'To-Do', 'In Progress', 'Done'];
+      return `<div class="glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${filters.map(fl => {
+            const lbl = fl === 'Add' ? '+ Add' : fl === 'Improve' ? '~ Improve' : fl === 'Remove' ? '- Remove' : fl;
+            return `<button onclick="window.rdsOS.setFeatureFilter('${fl}')" class="nav-pill px-2.5 py-1 rounded-full text-[11px] ${featureFilter === fl ? 'active' : ''}">${lbl}</button>`;
+          }).join('')}
+        </div>
+        <button onclick="window.rdsOS.openNewEntryModal('feature')" class="os-btn-primary rounded-xl px-3 py-1.5 text-xs">+ Add Feature</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+        ${list.map(f => {
+          const bCls = f.bucket === 'Add' ? 'badge-emerald' : f.bucket === 'Improve' ? 'badge-amber' : 'badge-purple';
+          const sCls = f.status === 'Done' ? 'badge-emerald' : f.status === 'In Progress' ? 'badge-amber' : 'badge-accent';
+          const delKey = 'feat-' + f.id;
+          return `<div class="glass-panel rounded-2xl p-3.5 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${bCls}">${esc(f.bucket)}</span>
+                <span class="text-[10px] font-mono text-muted truncate">${esc(productName(f.productId))}</span>
+              </div>
+              <h4 class="text-sm font-bold text-main">${esc(f.title)}</h4>
+              ${f.notes ? `<p class="text-[11px] text-muted inner-box rounded-lg px-2.5 py-1.5">${esc(f.notes)}</p>` : ''}
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-mono pt-0.5">
+                <span class="inner-box px-2 py-0.5 rounded">Impact: ${esc(f.impact)}</span>
+                <span class="inner-box px-2 py-0.5 rounded">Effort: ${esc(f.effort)}</span>
+                <span class="px-2 py-0.5 rounded font-bold ${sCls}">${esc(f.status)}</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-soft">
+              <div class="flex items-center gap-1.5">
+                ${f.status === 'To-Do' ? `<button onclick="window.rdsOS.setFeatureStatus('${f.id}','In Progress')" class="nav-pill rounded-lg px-2 py-1 text-[10px] font-semibold">Start</button>` : ''}
+                ${f.status !== 'Done'
+                  ? `<button onclick="window.rdsOS.shipFeature('${f.id}')" class="os-btn-primary rounded-lg px-2.5 py-1 text-[11px]">Mark Done &amp; Ship</button>`
+                  : `<span class="text-[11px] font-bold" style="color:var(--emerald)">✓ Shipped</span>`}
+              </div>
+              ${pendingDeleteKey === delKey
+                ? `<button onclick="window.rdsOS.confirmDelete('feature','${f.id}')" class="px-2 py-1 rounded text-[10px] font-bold bg-rose-600 text-white cursor-pointer">Yes?</button>`
+                : `<button onclick="window.rdsOS.askDelete('${delKey}')" class="text-[11px] font-semibold cursor-pointer" style="color:var(--crimson)">Delete</button>`
+              }
+            </div>
+          </div>`;
+        }).join('') || '<div class="glass-panel rounded-2xl p-8 text-center text-xs text-muted col-span-full">No features in this filter.</div>'}
+      </div>`;
+    }
+
+    /* ==================== MODULE 3: QUESTIONS & SALES PLAYBOOK ==================== */
+    function renderQuestions() {
+      const list = byProduct(state.questions).filter(q => questionFilter === 'All' || q.type === questionFilter);
+      const types = ['All', 'Discovery', 'Objection', 'Pricing', 'Technical'];
+
+      return `<div class="glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${types.map(t => `<button onclick="window.rdsOS.setQuestionFilter('${t}')" class="nav-pill px-2.5 py-1 rounded-full text-[11px] ${questionFilter === t ? 'active' : ''}">${t}</button>`).join('')}
+        </div>
+        <button onclick="window.rdsOS.openNewEntryModal('question')" class="os-btn-primary rounded-xl px-3 py-1.5 text-xs">+ Add Question</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        ${list.map(q => {
+          const tCls = q.type === 'Discovery' ? 'badge-accent' : q.type === 'Objection' ? 'badge-amber' : q.type === 'Pricing' ? 'badge-emerald' : 'badge-purple';
+          const delKey = 'q-' + q.id;
+          return `<div class="glass-panel rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${tCls}">${esc(q.type)}</span>
+                <span class="text-[10px] font-mono text-muted">${esc(productName(q.productId))}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="window.rdsOS.copyQA('${q.id}')" class="text-[11px] font-semibold text-accent cursor-pointer">Copy</button>
+                ${pendingDeleteKey === delKey
+                  ? `<button onclick="window.rdsOS.confirmDelete('question','${q.id}')" class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white cursor-pointer">Yes?</button>`
+                  : `<button onclick="window.rdsOS.askDelete('${delKey}')" class="text-[11px] font-semibold cursor-pointer" style="color:var(--crimson)">Delete</button>`
+                }
+              </div>
+            </div>
+            <h4 class="text-sm font-bold text-main">Q: ${esc(q.q)}</h4>
+            <p class="text-xs text-body inner-box p-2.5 rounded-xl"><strong class="text-main">Best Answer:</strong> ${esc(q.a)}</p>
+          </div>`;
+        }).join('') || '<div class="glass-panel rounded-2xl p-8 text-center text-xs text-muted col-span-full">No questions found.</div>'}
+      </div>`;
+    }
+
+    /* ==================== MODULE 4: OLD CUSTOMER FEEDBACK LOOP ==================== */
+    function renderFeedback() {
+      const list = byProduct(state.feedbacks).filter(fb => {
+        if (feedbackFilter === 'All') return true;
+        if (['Open', 'Moved', 'Resolved'].includes(feedbackFilter)) return fb.status === feedbackFilter;
+        return fb.category === feedbackFilter;
+      });
+      const filters = ['All', 'Open', 'Bug', 'Idea', 'Praise', 'Moved', 'Resolved'];
+
+      return `<div class="glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${filters.map(fl => `<button onclick="window.rdsOS.setFeedbackFilter('${fl}')" class="nav-pill px-2.5 py-1 rounded-full text-[11px] ${feedbackFilter === fl ? 'active' : ''}">${fl}</button>`).join('')}
+        </div>
+        <button onclick="window.rdsOS.openNewEntryModal('feedback')" class="os-btn-primary rounded-xl px-3 py-1.5 text-xs">+ Log Feedback</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        ${list.map(fb => {
+          const delKey = 'fb-' + fb.id;
+          const cleanPhone = String(fb.phone || '').replace(/\D/g, '').slice(-10);
+          return `<div class="glass-panel rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-bold text-main">${esc(fb.client)}</h4>
+                <p class="text-[10px] font-mono text-muted">${esc(productName(fb.productId))} ${fb.date ? '• ' + esc(fb.date) : ''}</p>
+              </div>
+              <div class="flex gap-1.5 text-[10px] font-bold">
+                <span class="px-2 py-0.5 rounded-full badge-accent">${esc(fb.category)}</span>
+                <span class="px-2 py-0.5 rounded-full ${fb.priority === 'High' ? 'badge-crimson' : 'badge-amber'}">${esc(fb.priority)}</span>
+              </div>
+            </div>
+            <p class="text-xs text-body inner-box p-2.5 rounded-xl">"${esc(fb.text)}"</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="text-[11px] font-mono text-muted">Status: <strong class="text-main">${esc(fb.status)}</strong></span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${cleanPhone.length === 10 ? `<a href="https://wa.me/91${cleanPhone}?text=${encodeURIComponent('Namaste ' + fb.client + ' ji 🙏 Aapke feedback par humne update kar diya hai!')}" target="_blank" rel="noopener noreferrer" class="nav-pill rounded-lg px-2 py-1 text-[10px] font-bold" style="color:var(--emerald)">WA Reply</a>` : ''}
+                ${fb.status !== 'Resolved' ? `<button onclick="window.rdsOS.resolveFeedback('${fb.id}')" class="nav-pill rounded-lg px-2 py-1 text-[10px] font-semibold">Resolve</button>` : ''}
+                <button onclick="window.rdsOS.feedbackToFeature('${fb.id}')" class="os-btn-primary rounded-lg px-2.5 py-1 text-[11px]">To Feature Board</button>
+                ${pendingDeleteKey === delKey
+                  ? `<button onclick="window.rdsOS.confirmDelete('feedback','${fb.id}')" class="px-2 py-1 rounded text-[10px] font-bold bg-rose-600 text-white cursor-pointer">Yes?</button>`
+                  : `<button onclick="window.rdsOS.askDelete('${delKey}')" class="text-[11px] font-semibold cursor-pointer" style="color:var(--crimson)">Delete</button>`
+                }
+              </div>
+            </div>
+          </div>`;
+        }).join('') || '<div class="glass-panel rounded-2xl p-8 text-center text-xs text-muted col-span-full">No feedbacks in this filter.</div>'}
+      </div>`;
+    }
+
+    /* ==================== MODULE 5: SPRINT TASKS, MATRIX & CHANGELOG ==================== */
+    function renderRoadmap() {
+      const tasks = byProduct(state.tasks);
+      const doneT = tasks.filter(t => t.done).length;
+      const tPct = tasks.length ? Math.round((doneT / tasks.length) * 100) : 0;
+
+      const taskListHTML = tasks.map(t => {
+        const delKey = 'task-' + t.id;
+        return `<div class="inner-box rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-[200px]">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="window.rdsOS.toggleTask('${t.id}')" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer" />
+            <div>
+              <span class="text-xs font-semibold block ${t.done ? 'line-through text-muted' : 'text-main'}">${esc(t.title)}</span>
+              <span class="text-[10px] font-mono text-muted">${esc(productName(t.productId))}</span>
+            </div>
+          </label>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${t.priority === 'High' ? 'badge-crimson' : 'badge-amber'}">${esc(t.due)} • ${esc(t.priority)}</span>
+            ${pendingDeleteKey === delKey
+              ? `<button onclick="window.rdsOS.confirmDelete('task','${t.id}')" class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white cursor-pointer">Yes?</button>`
+              : `<button onclick="window.rdsOS.askDelete('${delKey}')" class="text-[11px] font-semibold cursor-pointer px-1" style="color:var(--crimson)">&times;</button>`
+            }
+          </div>
+        </div>`;
+      }).join('');
+
+      const matrixRows = filteredProducts().map(p => {
+        const pct = productReadiness(p.id);
+        return `<tr class="border-b border-soft text-xs">
+          <td class="py-2.5 px-2 font-bold text-main">${esc(p.name)}</td>
+          <td class="py-2.5 px-2 font-mono text-accent">${esc(p.version)}</td>
+          <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.status === 'Live' ? 'badge-emerald' : 'badge-amber'}">${esc(p.status || 'Live')}</span></td>
+          <td class="py-2.5 px-2 font-mono text-body">${Number(p.clients) || 0}</td>
+          <td class="py-2.5 px-2 font-mono font-bold" style="color:var(--emerald)">${fmtINR(p.revenue)}</td>
+          <td class="py-2.5 px-2 w-40"><div class="h-2 rounded-full overflow-hidden" style="background:var(--track-bg)"><div class="h-full bg-emerald-500 rounded-full" style="width:${pct}%"></div></div></td>
+          <td class="py-2.5 px-2 font-mono font-bold" style="color:var(--emerald)">${pct}%</td>
+        </tr>`;
+      }).join('');
+
+      const logs = filteredProducts().map(p => {
+        const items = (p.changelog || []).map(c => `
+          <div class="inner-box p-2.5 rounded-xl border-l-4" style="border-left-color:var(--emerald)">
+            <div class="flex justify-between font-mono text-[10px]"><span class="font-bold" style="color:var(--emerald)">${esc(c.ver)}</span><span class="text-muted">${esc(c.date)}</span></div>
+            <p class="text-xs text-main mt-0.5">${esc(c.note)}</p>
+          </div>
+        `).join('');
+        return `<div class="glass-panel rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-accent">${esc(p.name)} Changelog</h4>
+            <span class="font-mono text-[10px] text-muted">${esc(p.version)}</span>
+          </div>
+          ${items || '<p class="text-xs text-muted">No releases logged yet.</p>'}
+        </div>`;
+      }).join('');
+
+      return `<div class="glass-panel rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-main">Daily &amp; Weekly Management Sprint Checklist (${doneT}/${tasks.length} • ${tPct}%)</h3>
+            <p class="text-[11px] text-muted">Kya karna hai, kitna ho gaya, aur kya kar liya — track every action step</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="window.rdsOS.openNewEntryModal('release')" class="nav-pill rounded-xl px-3 py-1.5 text-xs font-semibold">+ Log Release</button>
+            <button onclick="window.rdsOS.openNewEntryModal('task')" class="os-btn-primary rounded-xl px-3 py-1.5 text-xs">+ Add Sprint Task</button>
+          </div>
+        </div>
+        <div class="h-2 rounded-full overflow-hidden" style="background:var(--track-bg)">
+          <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:${tPct}%"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${taskListHTML || '<p class="text-xs text-muted">No tasks yet.</p>'}</div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-4 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-main">All Products Portfolio Matrix</h3>
+          <button onclick="window.rdsOS.openProductModal()" class="os-btn-emerald rounded-lg px-2.5 py-1 text-[11px]">+ Add Product</button>
+        </div>
+        <table class="w-full text-left min-w-[640px]"><thead><tr class="border-b border-soft text-[10px] font-mono uppercase text-muted">
+          <th class="py-2 px-2">Product</th><th class="py-2 px-2">Version</th><th class="py-2 px-2">Status</th><th class="py-2 px-2">Clients</th><th class="py-2 px-2">Revenue</th><th class="py-2 px-2">Progress</th><th class="py-2 px-2">Ready %</th>
+        </tr></thead><tbody>${matrixRows}</tbody></table>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${logs}</div>`;
+    }
+
+    function renderAll() {
+      syncHeader();
+      const view = document.getElementById('app-view');
+      if (!view) return;
+      if (activeTab === 'overview') view.innerHTML = renderOverview();
+      else if (activeTab === 'core') view.innerHTML = renderCore();
+      else if (activeTab === 'features') view.innerHTML = renderFeatures();
+      else if (activeTab === 'questions') view.innerHTML = renderQuestions();
+      else if (activeTab === 'feedback') view.innerHTML = renderFeedback();
+      else if (activeTab === 'roadmap') view.innerHTML = renderRoadmap();
+    }
+
+    /* ==================== PRODUCT ADD / EDIT CRUD ==================== */
+    function openProductModal(pid = null) {
+      const isEdit = !!pid;
+      const p = isEdit ? state.products.find(x => x.id === pid) : null;
+      document.getElementById('pm-title').textContent = isEdit ? `Edit Product — ${p.name}` : 'Add New B2B SaaS Product';
+      document.getElementById('pm-id').value = p ? p.id : '';
+      document.getElementById('pm-name').value = p ? p.name : '';
+      document.getElementById('pm-short').value = p ? p.shortName : '';
+      document.getElementById('pm-version').value = p ? p.version : 'v1.0';
+      document.getElementById('pm-status').value = p ? (p.status || 'Live') : 'Live';
+      document.getElementById('pm-clients').value = p ? (p.clients || 0) : 0;
+      document.getElementById('pm-revenue').value = p ? (p.revenue || 0) : 0;
+      document.getElementById('pm-pricing').value = p ? p.pricing : '';
+      document.getElementById('pm-target').value = p ? p.target : '';
+      document.getElementById('pm-stack').value = p ? (p.stack || '') : '';
+      document.getElementById('pm-url').value = p ? (p.url || '') : '';
+      document.getElementById('pm-usp').value = p ? (p.usp || '') : '';
+      document.getElementById('pm-core').value = p ? p.core : '';
+      document.getElementById('pm-problem').value = p ? p.problem : '';
+      document.getElementById('pm-day1').value = p ? (p.day1Value || '') : '';
+      document.getElementById('pm-benefits').value = p ? (p.benefits || []).join('\n') : '';
+      openModal('product-modal');
+    }
+
+    function submitProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById('pm-id').value;
+      const name = document.getElementById('pm-name').value.trim();
+      const shortName = document.getElementById('pm-short').value.trim() || name.slice(0, 12);
+      const benefits = document.getElementById('pm-benefits').value
+        .split('\n').map(s => s.trim()).filter(Boolean);
+
+      const payload = {
+        name,
+        shortName,
+        version: document.getElementById('pm-version').value.trim() || 'v1.0',
+        status: document.getElementById('pm-status').value,
+        clients: Math.max(0, Number(document.getElementById('pm-clients').value) || 0),
+        revenue: Math.max(0, Number(document.getElementById('pm-revenue').value) || 0),
+        pricing: document.getElementById('pm-pricing').value.trim(),
+        target: document.getElementById('pm-target').value.trim(),
+        stack: document.getElementById('pm-stack').value.trim() || 'Web SaaS',
+        url: document.getElementById('pm-url').value.trim(),
+        usp: document.getElementById('pm-usp').value.trim(),
+        core: document.getElementById('pm-core').value.trim(),
+        problem: document.getElementById('pm-problem').value.trim(),
+        day1Value: document.getElementById('pm-day1').value.trim(),
+        benefits: benefits.length ? benefits : ['Fast digital setup', 'Saves manual work']
+      };
+
+      if (id) {
+        const idx = state.products.findIndex(x => x.id === id);
+        if (idx >= 0) {
+          state.products[idx] = { ...state.products[idx], ...payload };
+          toast(`Updated product: ${name}`, 'success');
+        }
+      } else {
+        const newId = 'prod-' + Date.now();
+        const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        state.products.push({
+          id: newId,
+          ...payload,
+          changelog: [{ ver: payload.version, date: today, note: 'Initial product blueprint created in RDS Product OS' }]
+        });
+        selectedProductId = newId;
+        activeTab = 'core';
+        toast(`Added new product: ${name}!`, 'success');
+      }
+
+      closeModal('product-modal');
+      saveState();
+    }
+
+    /* ==================== GENERAL ACTIONS ==================== */
+    function switchTab(tab) { activeTab = tab; pendingDeleteKey = null; renderAll(); }
+    function onSelectProduct(pid) { selectedProductId = pid; renderAll(); }
+    function onSearchInput(val) { searchQuery = val; renderAll(); }
+    function clearSearch() { searchQuery = ''; document.getElementById('global-search').value = ''; renderAll(); }
+    function toggleVelocityMode() { velocityChartMode = velocityChartMode === 'line' ? 'bar' : 'line'; renderAll(); }
+    function jumpFeatureFilter(fl) { featureFilter = fl; switchTab('features'); }
+    function setFeatureFilter(fl) { featureFilter = fl; renderAll(); }
+    function setQuestionFilter(fl) { questionFilter = fl; renderAll(); }
+    function setFeedbackFilter(fl) { feedbackFilter = fl; renderAll(); }
+
+    function setTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      localStorage.setItem(THEME_KEY, themeName);
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === themeName);
+      });
+    }
+
+    function setFeatureStatus(id, status) {
+      const f = state.features.find(x => x.id === id);
+      if (!f) return;
+      f.status = status;
+      saveState();
+      toast(`Moved to ${status}`, 'info');
+    }
+
+    function shipFeature(id) {
+      const f = state.features.find(x => x.id === id);
+      if (!f) return;
+      f.status = 'Done';
+      const p = state.products.find(x => x.id === f.productId);
+      if (p) {
+        p.changelog = p.changelog || [];
+        p.changelog.unshift({
+          ver: p.version,
+          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+          note: 'Shipped: ' + f.title
+        });
+      }
+      state.velocity[state.velocity.length - 1].shipped += 1;
+      saveState();
+      toast('Shipped & logged in Changelog!', 'success');
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      saveState();
+    }
+
+    function resolveFeedback(id) {
+      const fb = state.feedbacks.find(x => x.id === id);
+      if (!fb) return;
+      fb.status = 'Resolved';
+      saveState();
+      toast('Feedback marked Resolved!', 'success');
+    }
+
+    function feedbackToFeature(id) {
+      const fb = state.feedbacks.find(x => x.id === id);
+      if (!fb) return;
+      state.features.unshift({
+        id: 'f-' + Date.now(),
+        productId: fb.productId,
+        title: fb.client + ': ' + fb.text.slice(0, 62),
+        bucket: fb.category === 'Bug' ? 'Improve' : 'Add',
+        impact: fb.priority === 'High' ? 'High' : 'Medium',
+        effort: 'Easy',
+        status: 'To-Do',
+        notes: 'Converted from customer feedback'
+      });
+      fb.status = 'Moved';
+      saveState();
+      toast('Moved to Feature Board!', 'success');
+    }
+
+    function askDelete(key) {
+      pendingDeleteKey = key;
+      renderAll();
+    }
+
+    function confirmDelete(type, id) {
+      pendingDeleteKey = null;
+      if (type === 'product') {
+        if (state.products.length <= 1) {
+          toast('At least 1 product must remain.', 'error');
+          renderAll();
+          return;
+        }
+        state.products = state.products.filter(x => x.id !== id);
+        state.features = state.features.filter(x => x.productId !== id);
+        state.questions = state.questions.filter(x => x.productId !== id);
+        state.feedbacks = state.feedbacks.filter(x => x.productId !== id);
+        state.tasks = state.tasks.filter(x => x.productId !== id);
+        if (selectedProductId === id) selectedProductId = 'all';
+        toast('Product deleted.', 'error');
+      } else if (type === 'feature') {
+        state.features = state.features.filter(x => x.id !== id);
         toast('Feature deleted.', 'error');
-      }
-
-      function deleteQuestion(id) {
-        state.questions = state.questions.filter(function (x) { return x.id !== id; });
-        saveState();
+      } else if (type === 'question') {
+        state.questions = state.questions.filter(x => x.id !== id);
         toast('Question deleted.', 'error');
-      }
-
-      function deleteFeedback(id) {
-        state.feedbacks = state.feedbacks.filter(function (x) { return x.id !== id; });
-        saveState();
+      } else if (type === 'feedback') {
+        state.feedbacks = state.feedbacks.filter(x => x.id !== id);
         toast('Feedback deleted.', 'error');
+      } else if (type === 'task') {
+        state.tasks = state.tasks.filter(x => x.id !== id);
+        toast('Task deleted.', 'error');
       }
+      saveState();
+    }
 
-      function feedbackToFeature(id) {
-        var fb = state.feedbacks.find(function (x) { return x.id === id; });
-        if (!fb) return;
+    function copyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        toast(successMsg, 'success');
+      } catch (err) {
+        toast('Copy failed.', 'error');
+      }
+      ta.remove();
+    }
+
+    function copyPitch(pid) {
+      const p = state.products.find(x => x.id === pid) || state.products[0];
+      const txt = `🚀 *${p.name}* (${p.version})\n${p.core}\n\n` +
+        (p.benefits || []).map(b => `✅ ${b}`).join('\n') +
+        `\n\n💰 *Investment:* ${p.pricing}` +
+        (p.url ? `\n🌐 *Live Demo:* ${p.url}` : '') +
+        `\n\n⏰ Timing: 9:00 AM - 5:00 PM | 📞 Call: 7999029169\n💬 WhatsApp: wa.me/917999029169\nघर बैठे डिजिटल सर्विस पाने के लिए link पर click kare 🙏🙏`;
+      copyText(txt, 'WhatsApp Pitch copied!');
+    }
+
+    function copyDemoSheet(pid) {
+      const p = state.products.find(x => x.id === pid) || state.products[0];
+      const qs = state.questions.filter(q => q.productId === p.id).slice(0, 3);
+      const txt = `=== 1-MIN DEMO CHEAT SHEET: ${p.name} (${p.version}) ===\n` +
+        `Target: ${p.target} | Pricing: ${p.pricing}\n` +
+        `Core: ${p.core}\nProblem: ${p.problem}\nDay-1 Value: ${p.day1Value}\n\n` +
+        `Benefits:\n${(p.benefits || []).map(b => '- ' + b).join('\n')}\n\n` +
+        `Key Questions:\n${qs.map(q => `Q: ${q.q}\nA: ${q.a}`).join('\n\n')}`;
+      copyText(txt, '1-Min Demo Sheet copied!');
+    }
+
+    function copyQA(id) {
+      const q = state.questions.find(x => x.id === id);
+      if (!q) return;
+      copyText(`Q: ${q.q}\nAnswer: ${q.a}`, 'Q&A copied!');
+    }
+
+    function openAssistDrawer() {
+      const box = document.getElementById('assist-content');
+      box.innerHTML = state.products.map(p => `
+        <div class="inner-box p-3 rounded-xl space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-main">${esc(p.name)} <span class="text-[10px] font-mono text-accent">${esc(p.pricing)}</span></span>
+            <div class="flex gap-1.5">
+              <button onclick="window.rdsOS.copyDemoSheet('${p.id}')" class="nav-pill rounded-lg px-2 py-1 text-[10px] font-semibold">Demo Sheet</button>
+              <button onclick="window.rdsOS.copyPitch('${p.id}')" class="os-btn-primary rounded-lg px-2.5 py-1 text-[11px]">WA Pitch</button>
+            </div>
+          </div>
+          <p class="text-[11px] text-body">${esc(p.core)}</p>
+        </div>
+      `).join('');
+      openModal('assist-modal');
+    }
+
+    /* ==================== + NEW ENTRY MODAL ==================== */
+    function openNewEntryModal(type) {
+      setEntryType(type || 'feature');
+      openModal('entry-modal');
+    }
+
+    function setEntryType(type) {
+      entryType = type;
+      ['feature', 'feedback', 'question', 'task', 'release'].forEach(t => {
+        const btn = document.getElementById('ne-tab-' + t);
+        if (btn) btn.classList.toggle('active', t === type);
+      });
+      const opts = state.products.map(p => `<option value="${p.id}"${p.id === selectedProductId ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
+      const box = document.getElementById('entry-form-box');
+
+      if (type === 'feature') {
+        box.innerHTML = `<form onsubmit="window.rdsOS.submitEntry(event)" class="space-y-2.5 text-xs">
+          <select id="ne-prod" class="os-input w-full rounded-xl px-3 py-2">${opts}</select>
+          <input id="ne-title" required placeholder="Feature title..." class="os-input w-full rounded-xl px-3 py-2"/>
+          <div class="grid grid-cols-3 gap-2">
+            <select id="ne-bucket" class="os-input rounded-xl px-2 py-2"><option>Add</option><option>Improve</option><option>Remove</option></select>
+            <select id="ne-impact" class="os-input rounded-xl px-2 py-2"><option>High</option><option>Medium</option><option>Low</option></select>
+            <select id="ne-effort" class="os-input rounded-xl px-2 py-2"><option>Easy</option><option>Medium</option><option>Hard</option></select>
+          </div>
+          <textarea id="ne-notes" rows="2" placeholder="Optional spec / implementation detail..." class="os-input w-full rounded-xl px-3 py-2"></textarea>
+          <button type="submit" class="w-full os-btn-primary rounded-xl py-2.5">Save Feature</button>
+        </form>`;
+      } else if (type === 'feedback') {
+        box.innerHTML = `<form onsubmit="window.rdsOS.submitEntry(event)" class="space-y-2.5 text-xs">
+          <select id="ne-prod" class="os-input w-full rounded-xl px-3 py-2">${opts}</select>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="ne-client" required placeholder="Client / Shop Name..." class="os-input rounded-xl px-3 py-2"/>
+            <input id="ne-phone" placeholder="WhatsApp (Optional)" maxlength="12" class="os-input rounded-xl px-3 py-2 font-mono"/>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="ne-cat" class="os-input rounded-xl px-2 py-2"><option>Idea</option><option>Bug</option><option>Praise</option><option>Support</option></select>
+            <select id="ne-prio" class="os-input rounded-xl px-2 py-2"><option>High</option><option>Med</option><option>Low</option></select>
+          </div>
+          <textarea id="ne-text" required rows="3" placeholder="Exact customer feedback..." class="os-input w-full rounded-xl px-3 py-2"></textarea>
+          <button type="submit" class="w-full os-btn-primary rounded-xl py-2.5">Log Customer Feedback</button>
+        </form>`;
+      } else if (type === 'question') {
+        box.innerHTML = `<form onsubmit="window.rdsOS.submitEntry(event)" class="space-y-2.5 text-xs">
+          <select id="ne-prod" class="os-input w-full rounded-xl px-3 py-2">${opts}</select>
+          <select id="ne-qtype" class="os-input w-full rounded-xl px-3 py-2"><option>Discovery</option><option>Objection</option><option>Pricing</option><option>Technical</option></select>
+          <input id="ne-q" required placeholder="Customer question or objection..." class="os-input w-full rounded-xl px-3 py-2"/>
+          <textarea id="ne-a" required rows="3" placeholder="Winning answer / pitch angle..." class="os-input w-full rounded-xl px-3 py-2"></textarea>
+          <button type="submit" class="w-full os-btn-primary rounded-xl py-2.5">Save Q&amp;A</button>
+        </form>`;
+      } else if (type === 'task') {
+        box.innerHTML = `<form onsubmit="window.rdsOS.submitEntry(event)" class="space-y-2.5 text-xs">
+          <select id="ne-prod" class="os-input w-full rounded-xl px-3 py-2">${opts}</select>
+          <input id="ne-ttitle" required placeholder="Action task (e.g. Deploy updated reports.html)..." class="os-input w-full rounded-xl px-3 py-2"/>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="ne-tdue" class="os-input rounded-xl px-2 py-2"><option>Today</option><option>Tomorrow</option><option>This Week</option><option>This Month</option></select>
+            <select id="ne-tprio" class="os-input rounded-xl px-2 py-2"><option>High</option><option>Med</option><option>Low</option></select>
+          </div>
+          <button type="submit" class="w-full os-btn-primary rounded-xl py-2.5">Add Sprint Task</button>
+        </form>`;
+      } else {
+        box.innerHTML = `<form onsubmit="window.rdsOS.submitEntry(event)" class="space-y-2.5 text-xs">
+          <select id="ne-prod" class="os-input w-full rounded-xl px-3 py-2">${opts}</select>
+          <input id="ne-rver" required placeholder="New Version (e.g. v2.2)" class="os-input w-full rounded-xl px-3 py-2 font-mono"/>
+          <textarea id="ne-rnote" required rows="3" placeholder="What was built or improved in this release?" class="os-input w-full rounded-xl px-3 py-2"></textarea>
+          <button type="submit" class="w-full os-btn-emerald rounded-xl py-2.5">Publish Release &amp; Bump Version</button>
+        </form>`;
+      }
+    }
+
+    function submitEntry(e) {
+      e.preventDefault();
+      const pid = document.getElementById('ne-prod').value;
+      const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+      if (entryType === 'feature') {
         state.features.unshift({
           id: 'f-' + Date.now(),
-          productId: fb.productId,
-          title: fb.client + ': ' + fb.text.slice(0, 56),
-          bucket: fb.category === 'Bug' ? 'Improve' : 'Add',
-          impact: fb.priority === 'High' ? 'High' : 'Medium',
-          effort: 'Easy',
+          productId: pid,
+          title: document.getElementById('ne-title').value.trim(),
+          bucket: document.getElementById('ne-bucket').value,
+          impact: document.getElementById('ne-impact').value,
+          effort: document.getElementById('ne-effort').value,
+          notes: document.getElementById('ne-notes').value.trim(),
           status: 'To-Do'
         });
-        fb.status = 'Moved';
-        saveState();
-        toast('Sent to Feature Board!', 'success');
-      }
-
-      function copyText(text, successMsg) {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          toast(successMsg, 'success');
-        } catch (err) {
-          toast('Copy failed.', 'error');
-        }
-        ta.remove();
-      }
-
-      function copyPitch(pid) {
-        var p = state.products.find(function (x) { return x.id === pid; }) || state.products[0];
-        var txt = '🚀 ' + p.name + ' (' + p.version + ')\n' +
-          p.core + '\n\n' +
-          p.benefits.map(function (b) { return '✅ ' + b; }).join('\n') +
-          '\n\nPricing: ' + p.pricing +
-          '\nRadheshyam Digital Solutions | Call: 7999029169\nWhatsApp: wa.me/917999029169';
-        copyText(txt, 'WhatsApp pitch copied!');
-      }
-
-      function openAssistDrawer() {
-        var box = document.getElementById('assist-content');
-        box.innerHTML = state.products.map(function (p) {
-          return '<div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">' +
-            '<div class="flex items-center justify-between gap-2">' +
-              '<span class="font-bold text-white">' + esc(p.name) + ' <span class="text-[10px] font-mono text-cyan-300">' + esc(p.pricing) + '</span></span>' +
-              '<button onclick="window.rdsOS.copyPitch(\'' + p.id + '\')" class="os-btn-primary rounded-lg px-2.5 py-1 text-[11px]">Copy Pitch</button>' +
-            '</div>' +
-            '<p class="text-[11px] text-slate-300">' + esc(p.core) + '</p>' +
-          '</div>';
-        }).join('');
-        openModal('assist-modal');
-      }
-
-      function openNewEntryModal(type) {
-        setEntryType(type || 'feature');
-        openModal('entry-modal');
-      }
-
-      function setEntryType(type) {
-        entryType = type;
-        ['feature', 'feedback', 'question'].forEach(function (t) {
-          document.getElementById('ne-tab-' + t).classList.toggle('active', t === type);
+        state.velocity[state.velocity.length - 1].planned += 1;
+        toast('Feature added!', 'success');
+      } else if (entryType === 'feedback') {
+        state.feedbacks.unshift({
+          id: 'fb-' + Date.now(),
+          productId: pid,
+          client: document.getElementById('ne-client').value.trim(),
+          phone: document.getElementById('ne-phone').value.trim(),
+          date: today,
+          category: document.getElementById('ne-cat').value,
+          priority: document.getElementById('ne-prio').value,
+          status: 'Open',
+          text: document.getElementById('ne-text').value.trim()
         });
-        var opts = state.products.map(function (p) {
-          return '<option value="' + p.id + '"' + (p.id === selectedProductId ? ' selected' : '') + '>' + esc(p.name) + '</option>';
-        }).join('');
-        var box = document.getElementById('entry-form-box');
-        if (type === 'feature') {
-          box.innerHTML = '<form onsubmit="window.rdsOS.submitEntry(event)" class="space-y-2.5 text-xs">' +
-            '<select id="ne-prod" class="os-input w-full rounded-xl px-3 py-2">' + opts + '</select>' +
-            '<input id="ne-title" required placeholder="Feature title..." class="os-input w-full rounded-xl px-3 py-2"/>' +
-            '<div class="grid grid-cols-3 gap-2">' +
-              '<select id="ne-bucket" class="os-input rounded-xl px-2 py-2"><option>Add</option><option>Improve</option><option>Remove</option></select>' +
-              '<select id="ne-impact" class="os-input rounded-xl px-2 py-2"><option>High</option><option>Medium</option><option>Low</option></select>' +
-              '<select id="ne-effort" class="os-input rounded-xl px-2 py-2"><option>Easy</option><option>Medium</option><option>Hard</option></select>' +
-            '</div>' +
-            '<button type="submit" class="w-full os-btn-primary rounded-xl py-2.5">Save Feature</button>' +
-          '</form>';
-        } else if (type === 'feedback') {
-          box.innerHTML = '<form onsubmit="window.rdsOS.submitEntry(event)" class="space-y-2.5 text-xs">' +
-            '<select id="ne-prod" class="os-input w-full rounded-xl px-3 py-2">' + opts + '</select>' +
-            '<input id="ne-client" required placeholder="Client name..." class="os-input w-full rounded-xl px-3 py-2"/>' +
-            '<div class="grid grid-cols-2 gap-2">' +
-              '<select id="ne-cat" class="os-input rounded-xl px-2 py-2"><option>Idea</option><option>Bug</option><option>Praise</option></select>' +
-              '<select id="ne-prio" class="os-input rounded-xl px-2 py-2"><option>High</option><option>Med</option><option>Low</option></select>' +
-            '</div>' +
-            '<textarea id="ne-text" required rows="3" placeholder="Customer feedback..." class="os-input w-full rounded-xl px-3 py-2"></textarea>' +
-            '<button type="submit" class="w-full os-btn-primary rounded-xl py-2.5">Save Feedback</button>' +
-          '</form>';
-        } else {
-          box.innerHTML = '<form onsubmit="window.rdsOS.submitEntry(event)" class="space-y-2.5 text-xs">' +
-            '<select id="ne-prod" class="os-input w-full rounded-xl px-3 py-2">' + opts + '</select>' +
-            '<select id="ne-qtype" class="os-input w-full rounded-xl px-3 py-2"><option>Discovery</option><option>Objection</option></select>' +
-            '<input id="ne-q" required placeholder="Question or objection..." class="os-input w-full rounded-xl px-3 py-2"/>' +
-            '<textarea id="ne-a" required rows="3" placeholder="Best answer..." class="os-input w-full rounded-xl px-3 py-2"></textarea>' +
-            '<button type="submit" class="w-full os-btn-primary rounded-xl py-2.5">Save Question</button>' +
-          '</form>';
-        }
-      }
-
-      function submitEntry(e) {
-        e.preventDefault();
-        var pid = document.getElementById('ne-prod').value;
-        if (entryType === 'feature') {
-          state.features.unshift({
-            id: 'f-' + Date.now(),
-            productId: pid,
-            title: document.getElementById('ne-title').value.trim(),
-            bucket: document.getElementById('ne-bucket').value,
-            impact: document.getElementById('ne-impact').value,
-            effort: document.getElementById('ne-effort').value,
-            status: 'To-Do'
-          });
-          toast('Feature added!', 'success');
-        } else if (entryType === 'feedback') {
-          state.feedbacks.unshift({
-            id: 'fb-' + Date.now(),
-            productId: pid,
-            client: document.getElementById('ne-client').value.trim(),
-            category: document.getElementById('ne-cat').value,
-            priority: document.getElementById('ne-prio').value,
-            status: 'Open',
-            text: document.getElementById('ne-text').value.trim()
-          });
-          toast('Feedback logged!', 'success');
-        } else {
-          state.questions.unshift({
-            id: 'q-' + Date.now(),
-            productId: pid,
-            type: document.getElementById('ne-qtype').value,
-            q: document.getElementById('ne-q').value.trim(),
-            a: document.getElementById('ne-a').value.trim()
-          });
-          toast('Question saved!', 'success');
-        }
-        closeModal('entry-modal');
-        saveState();
-      }
-
-      /* ==================== PIN LOCK ==================== */
-      function openPinSettings() {
-        document.getElementById('pin-set-input').value = '';
-        openModal('pin-modal');
-      }
-      function savePin() {
-        var val = document.getElementById('pin-set-input').value.trim();
-        if (!/^\d{4}$/.test(val)) {
-          toast('Please enter exactly 4 digits.', 'error');
-          return;
-        }
-        localStorage.setItem(PIN_KEY, val);
-        closeModal('pin-modal');
-        syncHeader();
-        toast('4-digit PIN lock enabled!', 'success');
-      }
-      function disablePin() {
-        localStorage.removeItem(PIN_KEY);
-        closeModal('pin-modal');
-        syncHeader();
-        toast('PIN lock removed.', 'success');
-      }
-      function lockNow() {
-        if (!localStorage.getItem(PIN_KEY)) {
-          toast('Set a 4-digit PIN first.', 'error');
-          return;
-        }
-        closeModal('pin-modal');
-        document.getElementById('pin-unlock-input').value = '';
-        document.getElementById('pin-error-msg').classList.add('hidden');
-        var scr = document.getElementById('pin-lock-screen');
-        scr.classList.remove('hidden');
-        scr.classList.add('flex');
-      }
-      function unlockWithPin() {
-        var saved = localStorage.getItem(PIN_KEY);
-        var entered = document.getElementById('pin-unlock-input').value.trim();
-        if (entered === saved) {
-          var scr = document.getElementById('pin-lock-screen');
-          scr.classList.add('hidden');
-          scr.classList.remove('flex');
-          toast('Unlocked!', 'success');
-        } else {
-          document.getElementById('pin-error-msg').classList.remove('hidden');
-        }
-      }
-
-      /* ==================== EXPORT / IMPORT / FIREBASE ==================== */
-      function exportJSON() {
-        var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'RDS_Product_OS_Backup.json';
-        a.click();
-        toast('JSON backup downloaded!', 'success');
-      }
-      function importJSON(e) {
-        var file = e.target.files && e.target.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function (ev) {
-          try {
-            var d = JSON.parse(ev.target.result);
-            if (d && Array.isArray(d.products)) {
-              state = d;
-              saveState();
-              toast('Backup restored successfully!', 'success');
-            } else {
-              throw new Error('Invalid');
-            }
-          } catch (err) {
-            toast('Invalid JSON backup file.', 'error');
-          }
-          e.target.value = '';
-        };
-        reader.readAsText(file);
-      }
-      function exportCSV() {
-        var rows = [['Type', 'Product', 'Title/Text', 'Status', 'Meta']];
-        state.features.forEach(function (f) {
-          rows.push(['Feature', productName(f.productId), f.title, f.status, f.bucket + '/' + f.impact]);
+        toast('Feedback logged!', 'success');
+      } else if (entryType === 'question') {
+        state.questions.unshift({
+          id: 'q-' + Date.now(),
+          productId: pid,
+          type: document.getElementById('ne-qtype').value,
+          q: document.getElementById('ne-q').value.trim(),
+          a: document.getElementById('ne-a').value.trim()
         });
-        state.feedbacks.forEach(function (fb) {
-          rows.push(['Feedback', productName(fb.productId), fb.text, fb.status, fb.client + '/' + fb.category]);
+        toast('Q&A saved!', 'success');
+      } else if (entryType === 'task') {
+        state.tasks.unshift({
+          id: 't-' + Date.now(),
+          productId: pid,
+          title: document.getElementById('ne-ttitle').value.trim(),
+          due: document.getElementById('ne-tdue').value,
+          priority: document.getElementById('ne-tprio').value,
+          done: false
         });
-        var csv = rows.map(function (r) {
-          return r.map(function (v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; }).join(',');
-        }).join('\n');
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-        a.download = 'RDS_Product_OS_Report.csv';
-        a.click();
-        toast('CSV report exported!', 'success');
-      }
-      function saveFirebaseConfig() {
-        try {
-          var cfg = JSON.parse(document.getElementById('fb-json-input').value.trim());
-          if (!cfg.apiKey || !cfg.projectId) throw new Error('Missing keys');
-          localStorage.setItem(FB_KEY, JSON.stringify(cfg));
-          closeModal('firebase-modal');
-          syncHeader();
-          toast('Firebase config saved!', 'success');
-        } catch (err) {
-          toast('Enter valid JSON with apiKey & projectId.', 'error');
+        toast('Sprint task added!', 'success');
+      } else {
+        const ver = document.getElementById('ne-rver').value.trim();
+        const note = document.getElementById('ne-rnote').value.trim();
+        const p = state.products.find(x => x.id === pid);
+        if (p) {
+          p.version = ver;
+          p.changelog = p.changelog || [];
+          p.changelog.unshift({ ver, date: today, note });
         }
-      }
-      function clearFirebaseConfig() {
-        localStorage.removeItem(FB_KEY);
-        closeModal('firebase-modal');
-        syncHeader();
-        toast('Switched to Local Auto-Save mode.');
+        toast(`Published ${ver} to Changelog!`, 'success');
       }
 
-      function openModal(id) {
-        var el = document.getElementById(id);
-        if (el) { el.classList.remove('hidden'); el.classList.add('flex'); }
-      }
-      function closeModal(id) {
-        var el = document.getElementById(id);
-        if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
-      }
+      closeModal('entry-modal');
+      saveState();
+    }
 
-      /* Expose clean namespace for inline handlers */
-      window.rdsOS = {
-        switchTab: switchTab,
-        onSelectProduct: onSelectProduct,
-        toggleVelocityMode: toggleVelocityMode,
-        jumpFeatureFilter: jumpFeatureFilter,
-        setFeatureFilter: setFeatureFilter,
-        shipFeature: shipFeature,
-        deleteFeature: deleteFeature,
-        deleteQuestion: deleteQuestion,
-        deleteFeedback: deleteFeedback,
-        feedbackToFeature: feedbackToFeature,
-        copyPitch: copyPitch,
-        openNewEntryModal: openNewEntryModal,
-        submitEntry: submitEntry
-      };
-      window.switchTab = switchTab;
-      window.onSelectProduct = onSelectProduct;
-      window.setTheme = setTheme;
-      window.openPinSettings = openPinSettings;
-      window.savePin = savePin;
-      window.disablePin = disablePin;
-      window.lockNow = lockNow;
-      window.unlockWithPin = unlockWithPin;
-      window.exportJSON = exportJSON;
-      window.importJSON = importJSON;
-      window.exportCSV = exportCSV;
-      window.saveFirebaseConfig = saveFirebaseConfig;
-      window.clearFirebaseConfig = clearFirebaseConfig;
-      window.openAssistDrawer = openAssistDrawer;
-      window.openNewEntryModal = openNewEntryModal;
-      window.setEntryType = setEntryType;
-      window.openModal = openModal;
-      window.closeModal = closeModal;
+    /* ==================== PIN LOCK ==================== */
+    function openPinSettings() { document.getElementById('pin-set-input').value = ''; openModal('pin-modal'); }
+    function savePin() {
+      const val = document.getElementById('pin-set-input').value.trim();
+      if (!/^\d{4}$/.test(val)) { toast('Enter exactly 4 digits.', 'error'); return; }
+      localStorage.setItem(PIN_KEY, val);
+      closeModal('pin-modal');
+      syncHeader();
+      toast('4-digit PIN lock enabled!', 'success');
+    }
+    function disablePin() {
+      localStorage.removeItem(PIN_KEY);
+      closeModal('pin-modal');
+      syncHeader();
+      toast('PIN lock removed.', 'success');
+    }
+    function lockNow() {
+      if (!localStorage.getItem(PIN_KEY)) { toast('Set a 4-digit PIN first.', 'error'); return; }
+      closeModal('pin-modal');
+      document.getElementById('pin-unlock-input').value = '';
+      document.getElementById('pin-error-msg').classList.add('hidden');
+      const scr = document.getElementById('pin-lock-screen');
+      scr.classList.remove('hidden');
+      scr.classList.add('flex');
+    }
+    function unlockWithPin() {
+      const saved = localStorage.getItem(PIN_KEY);
+      const entered = document.getElementById('pin-unlock-input').value.trim();
+      if (entered === saved) {
+        const scr = document.getElementById('pin-lock-screen');
+        scr.classList.add('hidden');
+        scr.classList.remove('flex');
+        toast('Unlocked!', 'success');
+      } else {
+        document.getElementById('pin-error-msg').classList.remove('hidden');
+      }
+    }
 
-      document.addEventListener('DOMContentLoaded', function () {
-        var savedTheme = localStorage.getItem(THEME_KEY) || 'rds-electric';
-        setTheme(savedTheme);
-        renderAll();
+    /* ==================== FIREBASE REAL-TIME SYNC ==================== */
+    function getSavedFirebaseConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(FB_KEY));
+        if (saved && saved.apiKey && saved.projectId) return saved;
+      } catch {}
+      if (DEFAULT_FB_CONFIG.apiKey && DEFAULT_FB_CONFIG.projectId) return DEFAULT_FB_CONFIG;
+      return null;
+    }
+
+    function parseLooseFirebaseConfig(raw) {
+      try {
+        const direct = JSON.parse(raw);
+        if (direct.apiKey && direct.projectId) return direct;
+      } catch {}
+      const keys = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId'];
+      const cfg = {};
+      keys.forEach(k => {
+        const m = raw.match(new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`));
+        if (m && m[1]) cfg[k] = m[1].trim();
       });
-    })();
+      if (!cfg.apiKey || !cfg.projectId) throw new Error('Invalid');
+      return cfg;
+    }
+
+    async function connectFirebase() {
+      const cfg = getSavedFirebaseConfig();
+      if (!cfg) {
+        isCloudLive = false;
+        syncHeader();
+        return;
+      }
+      try {
+        if (unsubCloud) { unsubCloud(); unsubCloud = null; }
+        if (getApps().length) await Promise.all(getApps().map(a => deleteApp(a)));
+        fbApp = initializeApp(cfg);
+        db = getFirestore(fbApp);
+        const masterRef = doc(db, 'rds_product_os', 'master');
+
+        unsubCloud = onSnapshot(masterRef, snap => {
+          isCloudLive = true;
+          if (snap.exists()) {
+            state = normalizeState(snap.data());
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderAll();
+          } else {
+            saveState(false);
+          }
+          syncHeader();
+        }, err => {
+          console.error('Firestore listen error:', err);
+          isCloudLive = false;
+          syncHeader();
+          toast('Cloud sync paused — using local mode.', 'error');
+        });
+      } catch (err) {
+        console.error('Firebase init failed:', err);
+        isCloudLive = false;
+        syncHeader();
+      }
+    }
+
+    async function saveFirebaseConfig() {
+      try {
+        const raw = document.getElementById('fb-json-input').value.trim();
+        const cfg = parseLooseFirebaseConfig(raw);
+        localStorage.setItem(FB_KEY, JSON.stringify(cfg));
+        closeModal('firebase-modal');
+        toast('Connecting to Firebase Cloud...', 'info');
+        await connectFirebase();
+      } catch {
+        toast('Paste valid firebaseConfig JSON or snippet.', 'error');
+      }
+    }
+
+    async function pushLocalToCloud() {
+      if (!isCloudLive || !db) {
+        toast('Connect Firebase first.', 'error');
+        return;
+      }
+      await saveState(false);
+      toast('Local Product OS pushed to Firebase!', 'success');
+    }
+
+    function clearFirebaseConfig() {
+      localStorage.removeItem(FB_KEY);
+      if (unsubCloud) { unsubCloud(); unsubCloud = null; }
+      isCloudLive = false;
+      db = null;
+      closeModal('firebase-modal');
+      syncHeader();
+      toast('Switched to Local Auto-Save mode.');
+    }
+
+    /* ==================== BACKUP / EXPORT ==================== */
+    function exportJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = 'RDS_Product_OS_Ultra_Backup.json';
+      a.click();
+      toast('JSON backup downloaded!', 'success');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          if (d && Array.isArray(d.products)) {
+            state = normalizeState(d);
+            saveState();
+            toast('Backup restored!', 'success');
+          } else {
+            throw new Error('Invalid');
+          }
+        } catch {
+          toast('Invalid JSON backup file.', 'error');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCSV() {
+      const rows = [['Type', 'Product', 'Title/Text', 'Status', 'Meta']];
+      state.products.forEach(p => rows.push(['Product', p.name, p.core, p.status, `${p.version} | Clients:${p.clients} | Rev:${p.revenue}`]));
+      state.features.forEach(f => rows.push(['Feature', productName(f.productId), f.title, f.status, `${f.bucket}/${f.impact}/${f.effort}`]));
+      state.feedbacks.forEach(fb => rows.push(['Feedback', productName(fb.productId), fb.text, fb.status, `${fb.client}/${fb.category}`]));
+      state.tasks.forEach(t => rows.push(['Task', productName(t.productId), t.title, t.done ? 'Done' : 'Pending', `${t.due}/${t.priority}`]));
+      const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'RDS_Product_OS_Ultra_Report.csv';
+      a.click();
+      toast('Full CSV report exported!', 'success');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.remove('hidden'); el.classList.add('flex'); }
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+    }
+
+    /* Expose clean handlers for inline DOM attributes */
+    window.rdsOS = {
+      switchTab, onSelectProduct, toggleVelocityMode, jumpFeatureFilter,
+      setFeatureFilter, setQuestionFilter, setFeedbackFilter,
+      openProductModal, submitProduct, setFeatureStatus, shipFeature,
+      toggleTask, resolveFeedback, feedbackToFeature, askDelete, confirmDelete,
+      copyPitch, copyDemoSheet, copyQA, openNewEntryModal, submitEntry
+    };
+    Object.assign(window, {
+      switchTab, onSelectProduct, onSearchInput, clearSearch, setTheme,
+      openProductModal, openPinSettings, savePin, disablePin, lockNow, unlockWithPin,
+      exportJSON, importJSON, exportCSV, saveFirebaseConfig, pushLocalToCloud, clearFirebaseConfig,
+      openAssistDrawer, openNewEntryModal, setEntryType, openModal, closeModal
+    });
+
+    /* Bootstrap */
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'cyber-neon';
+      setTheme(savedTheme);
+      const savedFb = getSavedFirebaseConfig();
+      if (savedFb) {
+        const fbInp = document.getElementById('fb-json-input');
+        if (fbInp) fbInp.value = JSON.stringify(savedFb, null, 2);
+      }
+      renderAll();
+      connectFirebase();
+    });
   </script>
 </body>
 </html>
