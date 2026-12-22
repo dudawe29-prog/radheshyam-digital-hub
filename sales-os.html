@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyber-neon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RDS Revenue &amp; Billing Hub — Sales OS v1.0</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Firebase v10 Compat SDKs (Safe for GitHub Pages & standalone preview) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & 3 ADAPTIVE HIGH-CONTRAST THEMES
+       ========================================================================= */
+    :root,
+    html[data-theme="cyber-neon"] {
+      --bg-app: #040816;
+      --bg-header: rgba(6, 11, 30, 0.96);
+      --bg-card: rgba(11, 19, 44, 0.92);
+      --bg-card-alt: rgba(7, 13, 32, 0.95);
+      --bg-input: #070E24;
+      --border: rgba(0, 229, 255, 0.20);
+      --border-strong: rgba(0, 229, 255, 0.48);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-inv: #040816;
+      --primary: #00E5FF;
+      --primary-bg: rgba(0, 229, 255, 0.14);
+      --accent: #10B981;
+      --accent-bg: rgba(16, 185, 129, 0.15);
+      --warn: #F59E0B;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --danger: #F43F5E;
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    html[data-theme="crystal-white"] {
+      --bg-app: #F1F5F9;
+      --bg-header: rgba(255, 255, 255, 0.98);
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #F8FAFC;
+      --bg-input: #FFFFFF;
+      --border: #CBD5E1;
+      --border-strong: #2563EB;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-inv: #FFFFFF;
+      --primary: #2563EB;
+      --primary-bg: rgba(37, 99, 235, 0.10);
+      --accent: #16A34A;
+      --accent-bg: rgba(22, 163, 74, 0.12);
+      --warn: #B45309;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --danger: #BE123C;
+      --danger-bg: rgba(225, 29, 72, 0.12);
+      --shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.14);
+    }
+
+    html[data-theme="royal-gold"] {
+      --bg-app: #080602;
+      --bg-header: rgba(16, 12, 4, 0.97);
+      --bg-card: rgba(24, 18, 7, 0.94);
+      --bg-card-alt: rgba(15, 11, 4, 0.96);
+      --bg-input: #100B03;
+      --border: rgba(251, 191, 36, 0.25);
+      --border-strong: rgba(251, 191, 36, 0.56);
+      --text-main: #FEFCE8;
+      --text-muted: #D6C7A1;
+      --text-inv: #090602;
+      --primary: #FBBF24;
+      --primary-bg: rgba(251, 191, 36, 0.15);
+      --accent: #34D399;
+      --accent-bg: rgba(52, 211, 153, 0.14);
+      --warn: #F59E0B;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --danger: #FB7185;
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.8);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Inter', sans-serif;
+      margin: 0;
+    }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .panel-soft {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .rds-input, .rds-select, .rds-textarea {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .rds-input:focus, .rds-select:focus, .rds-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-bg);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      min-height: 36px;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; min-height: 32px; border-radius: 8px; }
+    .btn-xs { padding: 4px 8px; font-size: 11px; min-height: 28px; border-radius: 7px; }
+    .btn-primary { background: var(--primary); color: var(--text-inv); border-color: var(--primary); }
+    .btn-primary:hover { opacity: 0.92; color: var(--text-inv); }
+    .btn-accent { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .btn-accent:hover { opacity: 0.92; color: #FFFFFF; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+    .btn-danger:hover { background: var(--danger); color: #FFFFFF; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-card-alt);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary-bg); color: var(--primary); border-color: var(--border-strong); }
+    .badge-accent { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+
+    /* Top RDS Hub Bar */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hub-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card-alt);
+    }
+    .hub-strip::-webkit-scrollbar { display: none; }
+    .hub-link {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .hub-link:hover { border-color: var(--primary); color: var(--primary); }
+    .hub-link.active { background: var(--primary-bg); color: var(--primary); border-color: var(--border-strong); }
+
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-alt);
+    }
+    .seg-pill {
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .seg-pill.active { background: var(--primary); color: var(--text-inv); }
+    .seg-pill-lang.active { background: var(--accent); color: #FFFFFF; }
+
+    /* Main Tabs */
+    .main-tab-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-alt);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .main-tab-btn.active {
+      background: var(--primary);
+      color: var(--text-inv);
+      border-color: var(--primary);
+    }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(2, 6, 20, 0.78);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Printable Receipt Card Styling */
+    .receipt-paper {
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Toast */
+    #toastBox {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      max-width: 92vw;
+    }
+    .toast-item {
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--primary);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.2s ease;
+      text-align: center;
+    }
+
+    /* Promo Canvas */
+    #promoCanvas {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      border-radius: 18px;
+      box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.65);
+      border: 1px solid var(--border-strong);
+      background: #060B1E;
+    }
+
+    /* Clean Print CSS: Prints ONLY the Branded UPI Receipt */
+    @media print {
+      body * { visibility: hidden !important; }
+      #receiptPrintArea, #receiptPrintArea * { visibility: visible !important; }
+      #receiptPrintArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 680px !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+        border: 1.5px solid #0F172A !important;
+      }
+      @page { margin: 12mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER & RDS HUB BAR ==================== -->
+  <header class="app-header">
+    <nav class="hub-strip" aria-label="RDS Ecosystem Suite">
+      <span class="text-[10px] font-mono uppercase tracking-wider mr-1" style="color:var(--text-muted)">RDS Suite:</span>
+      <a class="hub-link" href="https://dudawe29-prog.github.io/radheshyam-digital-hub/index.html" target="_blank" rel="noopener noreferrer">📱 <span data-i18n="hubMenu">Digital Menu</span> ↗</a>
+      <a class="hub-link" href="https://dudawe29-prog.github.io/radheshyam-digital-hub/product-os.html" target="_blank" rel="noopener noreferrer">⚡ <span data-i18n="hubProduct">Product OS</span> ↗</a>
+      <span class="hub-link active">💰 <span data-i18n="hubSales">Sales OS (v1.0)</span></span>
+    </nav>
+
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-heading font-extrabold text-xs shrink-0"
+          style="background:var(--primary-bg); border:1.5px solid var(--primary); color:var(--primary);">
+          RDS
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-heading font-extrabold text-sm sm:text-base tracking-tight truncate" data-i18n="appTitle">RDS Revenue &amp; Billing Hub</span>
+            <span class="badge badge-primary font-mono">v1.0</span>
+            <button id="cloudBadgeBtn" type="button" class="badge cursor-pointer" title="Firebase Cloud Sync">
+              <span id="cloudDot" class="w-2 h-2 rounded-full inline-block" style="background:var(--warn)"></span>
+              <span id="cloudLabel">Local Auto-Save</span>
+            </button>
+          </div>
+          <div class="text-[11px] truncate" style="color:var(--text-muted)" data-i18n="appSubtitle">
+            Radheshyam Digital Solutions • B2B CRM + UPI Receipt + Promo Card • 9:00 AM – 5:00 PM
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="seg-group" role="group" aria-label="Language">
+          <button type="button" class="seg-pill seg-pill-lang active" data-lang-btn="en">EN</button>
+          <button type="button" class="seg-pill seg-pill-lang" data-lang-btn="hi">हिंदी</button>
+        </div>
+        <div class="seg-group" role="group" aria-label="Theme">
+          <button type="button" class="seg-pill active" data-theme-btn="cyber-neon" data-i18n="themeNeon">Neon</button>
+          <button type="button" class="seg-pill" data-theme-btn="crystal-white" data-i18n="themeWhite">White</button>
+          <button type="button" class="seg-pill" data-theme-btn="royal-gold" data-i18n="themeGold">Gold</button>
+        </div>
+        <button id="pinToggleBtn" type="button" class="btn btn-sm"><span id="pinBtnText">🔒 Locked</span></button>
+        <button id="settingsBtn" type="button" class="btn btn-sm" title="Settings & JSON Backup">⚙️</button>
+        <button id="cloudOpenBtn" type="button" class="btn btn-sm" title="Firebase Config">☁️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 sm:py-5 space-y-5">
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="panel p-4">
+        <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--text-muted)" data-i18n="kpiPipeline">Pipeline Value</div>
+        <div id="kpiPipelineVal" class="text-2xl sm:text-3xl font-extrabold font-mono mt-1" style="color:var(--primary)">₹0</div>
+      </div>
+      <div class="panel p-4">
+        <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--text-muted)" data-i18n="kpiActiveLeads">Active Leads</div>
+        <div id="kpiActiveCount" class="text-2xl sm:text-3xl font-extrabold font-mono mt-1" style="color:var(--text-main)">0</div>
+      </div>
+      <div class="panel p-4">
+        <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--text-muted)" data-i18n="kpiClosedWon">Closed Won Receipts</div>
+        <div id="kpiReceiptsVal" class="text-2xl sm:text-3xl font-extrabold font-mono mt-1" style="color:var(--accent)">₹0</div>
+      </div>
+      <div class="panel p-4">
+        <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--text-muted)" data-i18n="kpiFollowups">Pending Follow-ups</div>
+        <div id="kpiFollowupCount" class="text-2xl sm:text-3xl font-extrabold font-mono mt-1" style="color:var(--warn)">0</div>
+      </div>
+    </section>
+
+    <!-- 3 Main Tab Switcher -->
+    <nav class="flex gap-2 overflow-x-auto pb-1" role="tablist">
+      <button type="button" class="main-tab-btn active" data-tab="crm">📈 <span data-i18n="tabCrm">1. B2B Lead CRM</span></button>
+      <button type="button" class="main-tab-btn" data-tab="receipt">🧾 <span data-i18n="tabReceipt">2. UPI Receipt</span></button>
+      <button type="button" class="main-tab-btn" data-tab="promo">🎨 <span data-i18n="tabPromo">3. Promo Card Studio</span></button>
+    </nav>
+
+    <!-- ==================== TAB 1: B2B LEAD CRM ==================== -->
+    <section id="tab-crm" class="tab-panel active space-y-4">
+      <div class="panel p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2.5 flex-1 min-w-[240px]">
+          <input id="crmSearch" class="rds-input sm:w-64" type="search" data-i18n-ph="phCrmSearch" placeholder="🔍 Search name, business, phone..." />
+          <select id="crmStageFilter" class="rds-select sm:w-48">
+            <option value="ALL" data-i18n="optAllStages">All Stages</option>
+            <option value="New Lead">New Lead</option>
+            <option value="Demo Sent">Demo Sent</option>
+            <option value="Negotiation">Negotiation</option>
+            <option value="Closed Won">Closed Won</option>
+            <option value="Follow-Up">Follow-Up</option>
+          </select>
+        </div>
+        <button id="addLeadBtn" type="button" class="btn btn-primary" data-i18n="btnAddLead">+ Add New Lead</button>
+      </div>
+
+      <div id="crmLeadsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 2: INSTANT UPI RECEIPT ==================== -->
+    <section id="tab-receipt" class="tab-panel space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Left: Form Inputs -->
+        <div class="panel p-4 sm:p-5 lg:col-span-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold" data-i18n="rcFormTitle">🧾 Generate UPI Receipt</h2>
+            <button id="rcNewNoBtn" type="button" class="btn btn-xs" data-i18n="btnNewRcNo">↻ New Receipt No.</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="text-xs font-semibold block mb-1" data-i18n="lblRcNo">Receipt No.</label><input id="rcNo" class="rds-input font-mono" /></div>
+            <div><label class="text-xs font-semibold block mb-1" data-i18n="lblDate">Date</label><input id="rcDate" type="date" class="rds-input font-mono" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="text-xs font-semibold block mb-1" data-i18n="lblClientName">Client Name *</label><input id="rcClient" class="rds-input" placeholder="e.g. Rajesh Verma" /></div>
+            <div><label class="text-xs font-semibold block mb-1" data-i18n="lblPhone">WhatsApp Phone</label><input id="rcPhone" class="rds-input font-mono" maxlength="13" placeholder="10-digit mobile" /></div>
+          </div>
+          <div><label class="text-xs font-semibold block mb-1" data-i18n="lblBusiness">Business / Shop Name</label><input id="rcBusiness" class="rds-input" placeholder="e.g. Verma Kirana Store" /></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-semibold block mb-1" data-i18n="lblProduct">Product / Service</label>
+              <select id="rcProduct" class="rds-select"></select>
+            </div>
+            <div><label class="text-xs font-semibold block mb-1" data-i18n="lblAmount">Amount (₹) *</label><input id="rcAmount" type="number" min="0" class="rds-input font-mono font-bold" value="1499" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-semibold block mb-1" data-i18n="lblPayMode">Payment Mode</label>
+              <select id="rcMode" class="rds-select">
+                <option value="UPI">UPI (PhonePe / GPay / Paytm)</option>
+                <option value="Bank Transfer">Bank Transfer (IMPS/NEFT)</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+            <div><label class="text-xs font-semibold block mb-1" data-i18n="lblUpiRef">UPI Ref / UTR No.</label><input id="rcRef" class="rds-input font-mono" placeholder="e.g. 635412987654" /></div>
+          </div>
+          <div><label class="text-xs font-semibold block mb-1" data-i18n="lblNote">GST / Udyam Note (optional)</label><input id="rcNote" class="rds-input" placeholder="e.g. Digital setup + 3-min video handover" /></div>
+
+          <div class="grid grid-cols-2 gap-2 pt-2">
+            <button id="rcSaveHistoryBtn" type="button" class="btn btn-primary" data-i18n="btnSaveHistory">💾 Save to History</button>
+            <button id="rcPrintBtn" type="button" class="btn" data-i18n="btnPrintPdf">🖨️ Print / Save PDF</button>
+            <button id="rcCopyWaBtn" type="button" class="btn" data-i18n="btnCopyWaRc">📋 Copy WhatsApp Receipt</button>
+            <a id="rcSendWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent" data-i18n="btnSendWa">💬 Send on WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Right: Live Printable Branded UPI Receipt Card -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="receiptPrintArea" class="receipt-paper space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b-2 border-slate-900">
+              <div>
+                <div class="text-xs font-mono font-bold uppercase tracking-widest text-blue-700">RDS TECH • DIGITAL RECEIPT</div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Radheshyam Digital Solutions</h3>
+                <div class="text-xs text-slate-600 mt-0.5">Timing: 9:00 AM – 5:00 PM | WhatsApp: wa.me/917999029169 | Call: 7999029169</div>
+              </div>
+              <div class="flex flex-col items-end gap-1">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wider bg-emerald-600 text-white">PAID</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-900 text-amber-300">ZERO UDHARI</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+              <div><div class="text-slate-500 font-semibold">Receipt No.</div><div id="pvRcNo" class="font-mono font-bold text-sm text-slate-900">RDS-2026-001</div></div>
+              <div><div class="text-slate-500 font-semibold">Date</div><div id="pvRcDate" class="font-mono font-bold text-sm text-slate-900">2026-12-22</div></div>
+              <div><div class="text-slate-500 font-semibold">Payment Mode</div><div id="pvRcMode" class="font-bold text-sm text-slate-900">UPI</div></div>
+              <div><div class="text-slate-500 font-semibold">Client Name</div><div id="pvRcClient" class="font-bold text-sm text-slate-900">—</div></div>
+              <div><div class="text-slate-500 font-semibold">Business</div><div id="pvRcBusiness" class="font-bold text-sm text-slate-900">—</div></div>
+              <div><div class="text-slate-500 font-semibold">UPI Ref / UTR</div><div id="pvRcRef" class="font-mono font-bold text-sm text-slate-900">—</div></div>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200 overflow-hidden">
+              <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 text-white text-xs font-bold">
+                <span>Product / SaaS Setup</span>
+                <span>Amount (INR)</span>
+              </div>
+              <div class="flex items-center justify-between px-4 py-3.5 text-sm">
+                <div>
+                  <div id="pvRcProduct" class="font-bold text-slate-900">RDS ERP Lite</div>
+                  <div id="pvRcNote" class="text-xs text-slate-500 mt-0.5">100% Online Digital Service Center</div>
+                </div>
+                <div id="pvRcAmount" class="font-mono font-extrabold text-xl text-emerald-700">₹1,499</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 pt-2 border-t border-slate-200">
+              <span>Thank you for your payment! System generated official receipt.</span>
+              <span class="font-mono font-bold text-slate-900">RDS Tech • Zero Udhari Policy</span>
+            </div>
+          </div>
+
+          <!-- Saved Receipts History Table -->
+          <div class="panel p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold" data-i18n="rcHistoryTitle">📜 Saved Receipts History</h3>
+              <span id="rcHistoryCount" class="badge badge-accent font-mono">0</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="border-b" style="border-color:var(--border); color:var(--text-muted)">
+                    <th class="py-2 pr-3">No.</th>
+                    <th class="py-2 pr-3">Date</th>
+                    <th class="py-2 pr-3">Client / Business</th>
+                    <th class="py-2 pr-3">Product</th>
+                    <th class="py-2 pr-3">Amount</th>
+                    <th class="py-2 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="rcHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DIGITAL PROMO CARD STUDIO ==================== -->
+    <section id="tab-promo" class="tab-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="panel p-4 sm:p-5 lg:col-span-5 space-y-3">
+          <h2 class="text-base font-extrabold" data-i18n="promoTitle">🎨 5-SaaS Promo Card Studio</h2>
+          <div>
+            <label class="text-xs font-semibold block mb-1" data-i18n="lblSelectSaas">Select SaaS Product</label>
+            <select id="promoProductSelect" class="rds-select"></select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold block mb-1" data-i18n="lblHeadline">Custom Headline</label>
+            <input id="promoHeadline" class="rds-input" value="Apne Business Ko Smart Banayein!" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold block mb-1" data-i18n="lblOffer">Offer / Tagline</label>
+            <input id="promoOffer" class="rds-input" value="60-Second Live Demo • 100% Online Setup" />
+          </div>
+          <div class="panel-soft p-3 text-xs space-y-1">
+            <div class="font-bold" style="color:var(--primary)" data-i18n="lblPromoPreviewTxt">WhatsApp Promo Caption:</div>
+            <pre id="promoCaptionPre" class="whitespace-pre-wrap font-sans text-[11.5px] leading-relaxed" style="color:var(--text-main)"></pre>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <button id="promoDownloadBtn" type="button" class="btn btn-primary" data-i18n="btnDownloadPng">⬇️ Download PNG</button>
+            <button id="promoCopyBtn" type="button" class="btn" data-i18n="btnCopyPromo">📋 Copy Text</button>
+            <a id="promoWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent" data-i18n="btnShareWa">💬 WhatsApp</a>
+          </div>
+          <p class="text-[11px]" style="color:var(--text-muted)">
+            * Official RDS Digital-First card — zero physical shop address anywhere.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col items-center justify-center panel p-4 sm:p-6">
+          <canvas id="promoCanvas" width="800" height="800"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Digital-First Footer -->
+    <footer class="panel-soft p-4 mt-4 text-center text-xs leading-relaxed" style="color:var(--text-muted)">
+      <strong style="color:var(--text-main)">Radheshyam Digital Solutions (RDS Tech)</strong> — Sales OS v1.0<br />
+      Timing: <span class="font-mono">9:00 AM – 5:00 PM</span> &nbsp;|&nbsp;
+      WhatsApp: <a href="https://wa.me/917999029169" target="_blank" rel="noopener noreferrer" class="font-mono underline" style="color:var(--primary)">wa.me/917999029169</a> &nbsp;|&nbsp;
+      Call: <a href="tel:7999029169" class="font-mono underline" style="color:var(--accent)">7999029169</a> 🙏🙏
+    </footer>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Add / Edit Lead Modal -->
+  <div id="modalLead" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="leadModalTitle" class="text-base font-extrabold">📈 Add New Lead</h3>
+        <button type="button" class="btn btn-xs" data-close-modal>✕</button>
+      </div>
+      <form id="formLead" class="space-y-3">
+        <input type="hidden" id="leadId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div><label class="text-xs font-semibold block mb-1">Contact Name *</label><input id="leadName" class="rds-input" required placeholder="e.g. Suresh Patel" /></div>
+          <div><label class="text-xs font-semibold block mb-1">Business / Shop *</label><input id="leadBiz" class="rds-input" required placeholder="e.g. Patel Kirana Store" /></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div><label class="text-xs font-semibold block mb-1">WhatsApp Mobile *</label><input id="leadPhone" class="rds-input font-mono" required maxlength="13" placeholder="10-digit mobile" /></div>
+          <div><label class="text-xs font-semibold block mb-1">Stage</label>
+            <select id="leadStage" class="rds-select">
+              <option value="New Lead">New Lead</option>
+              <option value="Demo Sent">Demo Sent</option>
+              <option value="Negotiation">Negotiation</option>
+              <option value="Closed Won">Closed Won</option>
+              <option value="Follow-Up">Follow-Up</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div><label class="text-xs font-semibold block mb-1">SaaS Product</label><select id="leadProduct" class="rds-select"></select></div>
+          <div><label class="text-xs font-semibold block mb-1">Deal Value (₹) *</label><input id="leadAmount" type="number" min="0" class="rds-input font-mono" required /></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div><label class="text-xs font-semibold block mb-1">Next Follow-up Date</label><input id="leadFollowup" type="date" class="rds-input font-mono" /></div>
+          <div><label class="text-xs font-semibold block mb-1">Notes</label><input id="leadNotes" class="rds-input" placeholder="e.g. Wants UPI QR demo" /></div>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" class="btn btn-sm" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-sm btn-primary">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin PIN Modal -->
+  <div id="modalPin" class="modal-backdrop">
+    <div class="modal-box" style="max-width:360px;">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold">🔐 Admin PIN Unlock</h3>
+        <button type="button" class="btn btn-xs" data-close-modal>✕</button>
+      </div>
+      <p class="text-xs mb-3" style="color:var(--text-muted)">Enter 4-digit PIN for delete &amp; reset actions (Default: 1234).</p>
+      <form id="formPin" class="space-y-3">
+        <input id="pinInput" class="rds-input font-mono text-center text-lg tracking-[0.5em]" type="password" inputmode="numeric" maxlength="6" placeholder="••••" required />
+        <div id="pinErr" class="text-xs font-semibold hidden" style="color:var(--danger)">Wrong PIN! Try again.</div>
+        <div class="flex justify-end gap-2">
+          <button type="button" class="btn btn-sm" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-sm btn-primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings & JSON Backup Modal -->
+  <div id="modalSettings" class="modal-backdrop">
+    <div class="modal-box space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">⚙️ Settings &amp; Backup</h3>
+        <button type="button" class="btn btn-xs" data-close-modal>✕</button>
+      </div>
+      <form id="formChangePin" class="panel-soft p-3.5 space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--primary)">Change Admin PIN</div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="oldPinInp" class="rds-input font-mono" type="password" maxlength="6" placeholder="Current PIN" required />
+          <input id="newPinInp" class="rds-input font-mono" type="password" maxlength="6" placeholder="New 4-digit PIN" required />
+        </div>
+        <button type="submit" class="btn btn-sm btn-primary">Update PIN</button>
+      </form>
+      <div class="panel-soft p-3.5 space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--accent)">JSON Export / Import Backup</div>
+        <div class="flex flex-wrap gap-2">
+          <button id="exportJsonBtn" type="button" class="btn btn-sm btn-accent">⬇️ Export JSON</button>
+          <label class="btn btn-sm cursor-pointer">
+            <span>⬆️ Import JSON</span>
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Cloud Sync Modal -->
+  <div id="modalCloud" class="modal-backdrop">
+    <div class="modal-box space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">☁️ Firebase Live Sync</h3>
+          <p class="text-xs" style="color:var(--text-muted)">Collection: <span class="font-mono">rds_sales_os_hub / master</span></p>
+        </div>
+        <button type="button" class="btn btn-xs" data-close-modal>✕</button>
+      </div>
+      <div class="panel-soft p-3 space-y-2">
+        <label class="text-xs font-bold block" style="color:var(--primary)">Smart Paste (firebaseConfig snippet)</label>
+        <textarea id="fbRawPaste" class="rds-textarea font-mono text-xs" rows="3" placeholder='const firebaseConfig = { apiKey: "AIza...", projectId: "..." };'></textarea>
+        <button id="fbParseBtn" type="button" class="btn btn-xs btn-primary">Auto-Fill Fields</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input id="fbApiKey" class="rds-input font-mono text-xs" placeholder="apiKey *" />
+        <input id="fbProjectId" class="rds-input font-mono text-xs" placeholder="projectId *" />
+        <input id="fbAuthDomain" class="rds-input font-mono text-xs" placeholder="authDomain" />
+        <input id="fbAppId" class="rds-input font-mono text-xs" placeholder="appId" />
+        <input id="fbStorageBucket" class="rds-input font-mono text-xs" placeholder="storageBucket" />
+        <input id="fbMessagingSenderId" class="rds-input font-mono text-xs" placeholder="messagingSenderId" />
+      </div>
+      <div class="flex flex-wrap justify-between gap-2 pt-2 border-t" style="border-color:var(--border)">
+        <button id="fbDisconnectBtn" type="button" class="btn btn-sm btn-danger">Use Local Mode</button>
+        <div class="flex gap-2">
+          <button id="fbPushBtn" type="button" class="btn btn-sm btn-accent">↑ Push Local</button>
+          <button id="fbConnectBtn" type="button" class="btn btn-sm btn-primary">Save &amp; Connect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Box -->
+  <div id="toastBox" aria-live="polite"></div>
+
+  <!-- ==================== COMPLETE APPLICATION LOGIC ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'rds_sales_os_v1_0';
+      const FB_CFG_KEY = 'rds_sales_os_fb_config_v1';
+      const CLOUD_COL = 'rds_sales_os_hub';
+      const CLOUD_DOC = 'master';
+
+      const SAAS_PRODUCTS = [
+        { id: 'menu', name: 'Live Digital Menu', price: 999, priceLabel: '₹999 One-Time', desc: '1-sec QR Mobile Menu + WhatsApp Order CTA' },
+        { id: 'lite', name: 'RDS ERP Lite', price: 1499, priceLabel: '₹1,499 One-Time', desc: 'Google Sheet Sale, Expense & Udhari Ledger' },
+        { id: 'ultra', name: 'RDS ERP Ultra', price: 2999, priceLabel: '₹2,999 + ₹299/mo', desc: 'Cloud Sync + Dynamic UPI QR + 5 PM Closing' },
+        { id: 'finance', name: 'RDS Finance ERP', price: 4999, priceLabel: '₹4,999 + ₹499/mo', desc: 'Loan/EMI Schedule + Overdue PAR Risk Radar' },
+        { id: 'crm', name: 'RDS B2B Lead CRM', price: 1999, priceLabel: '₹1,999 One-Time', desc: '6-Stage Pipeline + 1-Click WhatsApp Pitch' }
+      ];
+
+      const I18N = {
+        en: {
+          hubMenu: 'Digital Menu', hubProduct: 'Product OS', hubSales: 'Sales OS (v1.0)',
+          appTitle: 'RDS Revenue & Billing Hub',
+          appSubtitle: 'Radheshyam Digital Solutions • B2B CRM + UPI Receipt + Promo Card • 9:00 AM – 5:00 PM',
+          themeNeon: 'Neon', themeWhite: 'White', themeGold: 'Gold',
+          kpiPipeline: 'Pipeline Value', kpiActiveLeads: 'Active Leads', kpiClosedWon: 'Closed Won Receipts', kpiFollowups: 'Pending Follow-ups',
+          tabCrm: '1. B2B Lead CRM', tabReceipt: '2. UPI Receipt', tabPromo: '3. Promo Card Studio',
+          btnAddLead: '+ Add New Lead', phCrmSearch: '🔍 Search name, business, phone...', optAllStages: 'All Stages',
+          rcFormTitle: '🧾 Generate UPI Receipt', btnNewRcNo: '↻ New Receipt No.',
+          lblRcNo: 'Receipt No.', lblDate: 'Date', lblClientName: 'Client Name *', lblPhone: 'WhatsApp Phone',
+          lblBusiness: 'Business / Shop Name', lblProduct: 'Product / Service', lblAmount: 'Amount (₹) *',
+          lblPayMode: 'Payment Mode', lblUpiRef: 'UPI Ref / UTR No.', lblNote: 'GST / Udyam Note (optional)',
+          btnSaveHistory: '💾 Save to History', btnPrintPdf: '🖨️ Print / Save PDF',
+          btnCopyWaRc: '📋 Copy WhatsApp Receipt', btnSendWa: '💬 Send on WhatsApp',
+          rcHistoryTitle: '📜 Saved Receipts History',
+          promoTitle: '🎨 5-SaaS Promo Card Studio', lblSelectSaas: 'Select SaaS Product',
+          lblHeadline: 'Custom Headline', lblOffer: 'Offer / Tagline', lblPromoPreviewTxt: 'WhatsApp Promo Caption:',
+          btnDownloadPng: '⬇️ Download PNG', btnCopyPromo: '📋 Copy Text', btnShareWa: '💬 WhatsApp',
+          locked: '🔒 Locked', unlocked: '🔓 Admin Active'
+        },
+        hi: {
+          hubMenu: 'डिजिटल मेनू', hubProduct: 'प्रोडक्ट OS', hubSales: 'सेल्स OS (v1.0)',
+          appTitle: 'RDS रेवेन्यू व बिलिंग हब',
+          appSubtitle: 'राधेश्याम डिजिटल सॉल्यूशंस • B2B CRM + UPI रसीद + प्रोमो कार्ड • 9:00 AM – 5:00 PM',
+          themeNeon: 'नियॉन', themeWhite: 'सफ़ेद', themeGold: 'गोल्ड',
+          kpiPipeline: 'पाइपलाइन वैल्यू', kpiActiveLeads: 'सक्रिय लीड्स', kpiClosedWon: 'प्राप्त रसीदें', kpiFollowups: 'पेंडिंग फॉलो-अप',
+          tabCrm: '1. B2B लीड CRM', tabReceipt: '2. UPI रसीद', tabPromo: '3. प्रोमो कार्ड स्टूडियो',
+          btnAddLead: '+ नई लीड जोड़ें', phCrmSearch: '🔍 नाम, दुकान या फोन खोजें...', optAllStages: 'सभी स्टेज',
+          rcFormTitle: '🧾 UPI रसीद बनाएं', btnNewRcNo: '↻ नया रसीद नंबर',
+          lblRcNo: 'रसीद नं.', lblDate: 'तारीख', lblClientName: 'ग्राहक का नाम *', lblPhone: 'WhatsApp नंबर',
+          lblBusiness: 'दुकान / व्यापार का नाम', lblProduct: 'प्रोडक्ट / सेवा', lblAmount: 'राशि (₹) *',
+          lblPayMode: 'भुगतान माध्यम', lblUpiRef: 'UPI रेफ / UTR नं.', lblNote: 'GST / Udyam नोट (वैकल्पिक)',
+          btnSaveHistory: '💾 हिस्ट्री में सेव', btnPrintPdf: '🖨️ प्रिंट / PDF',
+          btnCopyWaRc: '📋 WhatsApp रसीद कॉपी', btnSendWa: '💬 WhatsApp भेजें',
+          rcHistoryTitle: '📜 सेव की गई रसीदें',
+          promoTitle: '🎨 5-SaaS प्रोमो कार्ड स्टूडियो', lblSelectSaas: 'SaaS प्रोडक्ट चुनें',
+          lblHeadline: 'कस्टम हेडलाइन', lblOffer: 'ऑफ़र / टैगलाइन', lblPromoPreviewTxt: 'WhatsApp प्रोमो कैप्शन:',
+          btnDownloadPng: '⬇️ PNG डाउनलोड', btnCopyPromo: '📋 टेक्स्ट कॉपी', btnShareWa: '💬 WhatsApp',
+          locked: '🔒 लॉक्ड', unlocked: '🔓 एडमिन सक्रिय'
+        }
+      };
+
+      function todayISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function buildDefaultState() {
+        return {
+          updatedAt: Date.now(),
+          settings: { adminPin: '1234', theme: 'cyber-neon', lang: 'en' },
+          leads: [
+            { id: 'ld-1', name: 'Ramesh Agarwal', biz: 'Agarwal Kirana Store', phone: '9826011223', product: 'RDS ERP Lite', amount: 1499, stage: 'Negotiation', followup: todayISO(), notes: 'Interested in WhatsApp Udhari reminder.' },
+            { id: 'ld-2', name: 'Dr. Priya Verma', biz: 'Verma Care Clinic', phone: '9425044556', product: 'Live Digital Menu', amount: 999, stage: 'Closed Won', followup: todayISO(), notes: 'Paid via PhonePe UPI.' },
+            { id: 'ld-3', name: 'Ankit Sharma', biz: 'Success Coaching Hub', phone: '9755099887', product: 'RDS ERP Ultra', amount: 2999, stage: 'Demo Sent', followup: todayISO(), notes: 'Sent 60-sec video demo on WhatsApp.' },
+            { id: 'ld-4', name: 'Kailash Patidar', biz: 'Patidar Micro Finance', phone: '8120077665', product: 'RDS Finance ERP', amount: 4999, stage: 'Follow-Up', followup: todayISO(), notes: 'Needs weekly EMI overdue radar.' }
+          ],
+          receipts: [
+            { id: 'rc-1', no: 'RDS-2026-101', date: '2026-12-20', client: 'Dr. Priya Verma', business: 'Verma Care Clinic', phone: '9425044556', product: 'Live Digital Menu', amount: 999, mode: 'UPI', ref: '635512904411', note: '1-Year QR Menu setup complete' },
+            { id: 'rc-2', no: 'RDS-2026-102', date: '2026-12-21', client: 'Mohan Joshi', business: 'Joshi Hardware', phone: '9893022334', product: 'RDS ERP Lite', amount: 1499, mode: 'UPI', ref: '635609182736', note: 'Google Sheet ERP handover complete' }
+          ]
+        };
+      }
+
+      let state = loadState();
+      let isAdminUnlocked = false;
+      let pendingAdminCb = null;
+      let fbApp = null, db = null, unsub = null, isCloud = false, pushTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return buildDefaultState();
+          const p = JSON.parse(raw);
+          const def = buildDefaultState();
+          return {
+            updatedAt: p.updatedAt || Date.now(),
+            settings: { ...def.settings, ...(p.settings || {}) },
+            leads: Array.isArray(p.leads) ? p.leads : def.leads,
+            receipts: Array.isArray(p.receipts) ? p.receipts : def.receipts
+          };
+        } catch { return buildDefaultState(); }
+      }
+
+      function saveState(skipCloud) {
+        state.updatedAt = Date.now();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+        if (!skipCloud && isCloud && db) {
+          clearTimeout(pushTimer);
+          pushTimer = setTimeout(() => pushToCloud(false), 350);
+        }
+      }
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function fmtINR(n) {
+        return '₹' + Number(n || 0).toLocaleString('en-IN');
+      }
+
+      function toast(msg) {
+        const box = document.getElementById('toastBox');
+        const el = document.createElement('div');
+        el.className = 'toast-item';
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2600);
+      }
+
+      function copyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch {}
+        document.body.removeChild(ta);
+        toast(ok ? 'Copied to clipboard!' : 'Copy failed');
+      }
+
+      function getLang() { return state.settings.lang === 'hi' ? 'hi' : 'en'; }
+      function t(k) { return (I18N[getLang()] && I18N[getLang()][k]) || I18N.en[k] || k; }
+
+      function applyLang(lang) {
+        state.settings.lang = lang === 'hi' ? 'hi' : 'en';
+        document.documentElement.setAttribute('lang', state.settings.lang);
+        document.querySelectorAll('[data-lang-btn]').forEach(b => b.classList.toggle('active', b.dataset.langBtn === state.settings.lang));
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.dataset.i18n;
+          if (I18N[state.settings.lang][k]) el.textContent = I18N[state.settings.lang][k];
+        });
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+          const k = el.dataset.i18nPh;
+          if (I18N[state.settings.lang][k]) el.setAttribute('placeholder', I18N[state.settings.lang][k]);
+        });
+        updatePinUI();
+        saveState();
+      }
+
+      function applyTheme(theme) {
+        const valid = ['cyber-neon', 'crystal-white', 'royal-gold'].includes(theme) ? theme : 'cyber-neon';
+        document.documentElement.setAttribute('data-theme', valid);
+        state.settings.theme = valid;
+        document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.toggle('active', b.dataset.themeBtn === valid));
+        saveState();
+        renderPromoCanvas();
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
+        document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+        if (tabId === 'promo') renderPromoCanvas();
+      }
+
+      function updatePinUI() {
+        document.getElementById('pinBtnText').textContent = isAdminUnlocked ? t('unlocked') : t('locked');
+        document.getElementById('pinToggleBtn').classList.toggle('btn-accent', isAdminUnlocked);
+      }
+
+      function requireAdmin(cb) {
+        if (isAdminUnlocked) { cb(); return; }
+        pendingAdminCb = cb;
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinErr').classList.add('hidden');
+        document.getElementById('modalPin').classList.add('open');
+      }
+
+      // Firebase Live Sync
+      function getFbCfg() {
+        try { const c = JSON.parse(localStorage.getItem(FB_CFG_KEY) || 'null'); return c && c.apiKey && c.projectId ? c : null; } catch { return null; }
+      }
+      function updateCloudBadge(s) {
+        const dot = document.getElementById('cloudDot');
+        const lbl = document.getElementById('cloudLabel');
+        if (s === 'on') { dot.style.background = 'var(--accent)'; lbl.textContent = 'Firebase Live Sync'; }
+        else if (s === 'err') { dot.style.background = 'var(--danger)'; lbl.textContent = 'Cloud Error'; }
+        else { dot.style.background = 'var(--warn)'; lbl.textContent = 'Local Auto-Save'; }
+      }
+      function initFirebase() {
+        const cfg = getFbCfg();
+        if (!cfg || typeof firebase === 'undefined') { isCloud = false; updateCloudBadge('local'); return; }
+        try {
+          if (unsub) { unsub(); unsub = null; }
+          fbApp = firebase.apps && firebase.apps.length ? firebase.apps[0] : firebase.initializeApp(cfg);
+          db = fbApp.firestore();
+          unsub = db.collection(CLOUD_COL).doc(CLOUD_DOC).onSnapshot(snap => {
+            isCloud = true; updateCloudBadge('on');
+            if (snap.exists) {
+              const r = snap.data();
+              if (r && r.updatedAt && r.updatedAt > state.updatedAt) {
+                state = { ...buildDefaultState(), ...r, settings: { ...(r.settings || {}), theme: state.settings.theme, lang: state.settings.lang } };
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+                renderAll();
+                toast('Synced from Firebase!');
+              }
+            }
+          }, () => { isCloud = false; updateCloudBadge('err'); });
+        } catch { isCloud = false; updateCloudBadge('err'); }
+      }
+      function pushToCloud(msg) {
+        if (!db || !isCloud) return;
+        db.collection(CLOUD_COL).doc(CLOUD_DOC).set(JSON.parse(JSON.stringify(state)), { merge: true })
+          .then(() => { if (msg) toast('Pushed to Firebase Cloud!'); })
+          .catch(() => toast('Cloud write failed — check rules'));
+      }
+
+      // Render KPIs
+      function renderKPIs() {
+        const pipe = state.leads.filter(l => l.stage !== 'Closed Won').reduce((s, l) => s + Number(l.amount || 0), 0);
+        const active = state.leads.filter(l => l.stage !== 'Closed Won').length;
+        const rev = state.receipts.reduce((s, r) => s + Number(r.amount || 0), 0);
+        const fol = state.leads.filter(l => l.stage === 'Follow-Up' || l.stage === 'Demo Sent').length;
+        document.getElementById('kpiPipelineVal').textContent = fmtINR(pipe);
+        document.getElementById('kpiActiveCount').textContent = active;
+        document.getElementById('kpiReceiptsVal').textContent = fmtINR(rev);
+        document.getElementById('kpiFollowupCount').textContent = fol;
+      }
+
+      // Render CRM
+      function renderCRM() {
+        const q = (document.getElementById('crmSearch').value || '').toLowerCase();
+        const st = document.getElementById('crmStageFilter').value;
+        const rows = state.leads.filter(l => {
+          if (st !== 'ALL' && l.stage !== st) return false;
+          if (q && !`${l.name} ${l.biz} ${l.phone} ${l.product}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        const grid = document.getElementById('crmLeadsGrid');
+        if (!rows.length) { grid.innerHTML = `<div class="panel p-6 text-center text-xs md:col-span-2" style="color:var(--text-muted)">No leads found.</div>`; return; }
+
+        grid.innerHTML = rows.map(l => {
+          const stBadge = l.stage === 'Closed Won' ? 'badge-accent' : l.stage === 'Negotiation' ? 'badge-primary' : l.stage === 'Follow-Up' ? 'badge-warn' : '';
+          const waMsg = `Namaste ${l.name} ji! Radheshyam Digital Solutions (RDS Tech) se baat kar raha hoon regarding *${l.product}* (${fmtINR(l.amount)}) for ${l.biz}. Timing: 9:00 AM - 5:00 PM | Call: 7999029169`;
+          const waUrl = `https://wa.me/91${String(l.phone).replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(waMsg)}`;
+          return `
+            <article class="panel p-4 flex flex-col gap-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-sm">${esc(l.biz)}</h3>
+                  <div class="text-xs" style="color:var(--text-muted)">${esc(l.name)} • <span class="font-mono">${esc(l.phone)}</span></div>
+                </div>
+                <span class="badge ${stBadge}">${esc(l.stage)}</span>
+              </div>
+              <div class="flex items-center justify-between text-xs panel-soft p-2.5">
+                <span class="font-semibold" style="color:var(--primary)">${esc(l.product)}</span>
+                <span class="font-mono font-extrabold text-sm">${fmtINR(l.amount)}</span>
+              </div>
+              ${l.notes ? `<p class="text-[11.5px]" style="color:var(--text-muted)">${esc(l.notes)}</p>` : ''}
+              <div class="flex flex-wrap items-center gap-1.5 pt-1 mt-auto">
+                <button type="button" class="btn btn-xs btn-primary" data-to-receipt="${esc(l.id)}">🧾 Generate UPI Receipt</button>
+                <a class="btn btn-xs btn-accent" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 WA</a>
+                <button type="button" class="btn btn-xs" data-edit-lead="${esc(l.id)}">✏️</button>
+                <button type="button" class="btn btn-xs btn-danger" data-del-lead="${esc(l.id)}">🗑️</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-to-receipt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const l = state.leads.find(x => x.id === btn.dataset.toReceipt);
+            if (!l) return;
+            document.getElementById('rcClient').value = l.name;
+            document.getElementById('rcBusiness').value = l.biz;
+            document.getElementById('rcPhone').value = l.phone;
+            document.getElementById('rcProduct').value = l.product;
+            document.getElementById('rcAmount').value = l.amount;
+            document.getElementById('rcNote').value = l.notes || '100% Online Digital Service';
+            updateReceiptPreview();
+            switchTab('receipt');
+            toast(`Pre-filled receipt for ${l.name}!`);
+          });
+        });
+        grid.querySelectorAll('[data-edit-lead]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const l = state.leads.find(x => x.id === btn.dataset.editLead);
+            if (!l) return;
+            document.getElementById('leadModalTitle').textContent = '✏️ Edit Lead';
+            document.getElementById('leadId').value = l.id;
+            document.getElementById('leadName').value = l.name;
+            document.getElementById('leadBiz').value = l.biz;
+            document.getElementById('leadPhone').value = l.phone;
+            document.getElementById('leadStage').value = l.stage;
+            document.getElementById('leadProduct').value = l.product;
+            document.getElementById('leadAmount').value = l.amount;
+            document.getElementById('leadFollowup').value = l.followup || todayISO();
+            document.getElementById('leadNotes').value = l.notes || '';
+            document.getElementById('modalLead').classList.add('open');
+          });
+        });
+        grid.querySelectorAll('[data-del-lead]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            requireAdmin(() => {
+              state.leads = state.leads.filter(x => x.id !== btn.dataset.delLead);
+              saveState(); renderAll(); toast('Lead deleted');
+            });
+          });
+        });
+      }
+
+      // Receipt Preview & History
+      function buildReceiptWaText() {
+        const no = document.getElementById('rcNo').value || 'RDS-2026-103';
+        const dt = document.getElementById('rcDate').value || todayISO();
+        const cl = document.getElementById('rcClient').value || 'Client';
+        const biz = document.getElementById('rcBusiness').value || '-';
+        const prod = document.getElementById('rcProduct').value;
+        const amt = fmtINR(document.getElementById('rcAmount').value);
+        const mode = document.getElementById('rcMode').value;
+        const ref = document.getElementById('rcRef').value || '-';
+        return `🧾 *OFFICIAL PAYMENT RECEIPT — RDS TECH*\nRadheshyam Digital Solutions\n\nReceipt No: ${no}\nDate: ${dt}\nClient: ${cl}\nBusiness: ${biz}\nProduct: ${prod}\nAmount: *${amt}*\nMode: ${mode} (Ref: ${ref})\nStatus: *PAID (Zero Udhari)*\n\n🕘 Timing: 9:00 AM – 5:00 PM\n💬 WhatsApp: wa.me/917999029169\n📞 Call: 7999029169 🙏🙏`;
+      }
+
+      function updateReceiptPreview() {
+        document.getElementById('pvRcNo').textContent = document.getElementById('rcNo').value || 'RDS-2026-103';
+        document.getElementById('pvRcDate').textContent = document.getElementById('rcDate').value || todayISO();
+        document.getElementById('pvRcClient').textContent = document.getElementById('rcClient').value || '—';
+        document.getElementById('pvRcBusiness').textContent = document.getElementById('rcBusiness').value || '—';
+        document.getElementById('pvRcProduct').textContent = document.getElementById('rcProduct').value;
+        document.getElementById('pvRcAmount').textContent = fmtINR(document.getElementById('rcAmount').value);
+        document.getElementById('pvRcMode').textContent = document.getElementById('rcMode').value;
+        document.getElementById('pvRcRef').textContent = document.getElementById('rcRef').value || '—';
+        document.getElementById('pvRcNote').textContent = document.getElementById('rcNote').value || '100% Online Digital Service Center';
+        const phone = (document.getElementById('rcPhone').value || '').replace(/\D/g, '').slice(-10);
+        const txt = buildReceiptWaText();
+        document.getElementById('rcSendWaLink').href = phone.length === 10
+          ? `https://wa.me/91${phone}?text=${encodeURIComponent(txt)}`
+          : `https://wa.me/?text=${encodeURIComponent(txt)}`;
+      }
+
+      function renderReceiptHistory() {
+        document.getElementById('rcHistoryCount').textContent = state.receipts.length;
+        const body = document.getElementById('rcHistoryBody');
+        body.innerHTML = state.receipts.map(r => `
+          <tr class="border-b" style="border-color:var(--border)">
+            <td class="py-2 pr-3 font-mono font-bold">${esc(r.no)}</td>
+            <td class="py-2 pr-3 font-mono">${esc(r.date)}</td>
+            <td class="py-2 pr-3"><strong>${esc(r.client)}</strong><br/><span style="color:var(--text-muted)">${esc(r.business)}</span></td>
+            <td class="py-2 pr-3">${esc(r.product)}</td>
+            <td class="py-2 pr-3 font-mono font-bold" style="color:var(--accent)">${fmtINR(r.amount)}</td>
+            <td class="py-2 text-right">
+              <button type="button" class="btn btn-xs" data-load-rc="${esc(r.id)}">View</button>
+              <button type="button" class="btn btn-xs btn-danger" data-del-rc="${esc(r.id)}">🗑️</button>
+            </td>
+          </tr>
+        `).join('');
+        body.querySelectorAll('[data-load-rc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const r = state.receipts.find(x => x.id === btn.dataset.loadRc);
+            if (!r) return;
+            document.getElementById('rcNo').value = r.no;
+            document.getElementById('rcDate').value = r.date;
+            document.getElementById('rcClient').value = r.client;
+            document.getElementById('rcBusiness').value = r.business;
+            document.getElementById('rcPhone').value = r.phone || '';
+            document.getElementById('rcProduct').value = r.product;
+            document.getElementById('rcAmount').value = r.amount;
+            document.getElementById('rcMode').value = r.mode;
+            document.getElementById('rcRef').value = r.ref || '';
+            document.getElementById('rcNote').value = r.note || '';
+            updateReceiptPreview();
+            toast(`Loaded ${r.no}`);
+          });
+        });
+        body.querySelectorAll('[data-del-rc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            requireAdmin(() => {
+              state.receipts = state.receipts.filter(x => x.id !== btn.dataset.delRc);
+              saveState(); renderAll(); toast('Receipt deleted');
+            });
+          });
+        });
+      }
+
+      // Promo Card Studio (Canvas PNG)
+      function renderPromoCanvas() {
+        const cvs = document.getElementById('promoCanvas');
+        if (!cvs) return;
+        const ctx = cvs.getContext('2d');
+        const id = document.getElementById('promoProductSelect').value;
+        const p = SAAS_PRODUCTS.find(x => x.id === id) || SAAS_PRODUCTS[0];
+        const headline = document.getElementById('promoHeadline').value.trim() || 'Apne Business Ko Smart Banayein!';
+        const offer = document.getElementById('promoOffer').value.trim() || '60-Second Live Demo • 100% Online Setup';
+
+        // Background
+        const bg = ctx.createLinearGradient(0, 0, 800, 800);
+        bg.addColorStop(0, '#040816');
+        bg.addColorStop(1, '#0F1F4B');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 800, 800);
+
+        // Top Accent Line
+        const bar = ctx.createLinearGradient(0, 0, 800, 0);
+        bar.addColorStop(0, '#00E5FF');
+        bar.addColorStop(1, '#10B981');
+        ctx.fillStyle = bar;
+        ctx.fillRect(0, 0, 800, 14);
+
+        // Outer Frame
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.35)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(34, 34, 732, 732);
+
+        // Brand Tag
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = 'bold 22px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('RADHESHYAM DIGITAL SOLUTIONS • RDS TECH', 400, 108);
+
+        // Headline
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = 'bold 34px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(headline.slice(0, 36), 400, 195);
+
+        // Product Box
+        ctx.fillStyle = 'rgba(0, 229, 255, 0.12)';
+        ctx.fillRect(90, 250, 620, 260);
+        ctx.strokeStyle = '#00E5FF';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(90, 250, 620, 260);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 48px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(p.name, 400, 340);
+
+        ctx.fillStyle = '#10B981';
+        ctx.font = 'bold 42px "JetBrains Mono", monospace';
+        ctx.fillText(p.priceLabel, 400, 412);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '24px "Inter", sans-serif';
+        ctx.fillText(p.desc, 400, 468);
+
+        // Offer Tag
+        ctx.fillStyle = '#FBBF24';
+        ctx.font = 'bold 24px "Inter", sans-serif';
+        ctx.fillText(offer.slice(0, 48), 400, 580);
+
+        // Footer Bar (NO physical address)
+        ctx.fillStyle = 'rgba(6, 11, 30, 0.9)';
+        ctx.fillRect(60, 635, 680, 105);
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.7)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(60, 635, 680, 105);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 22px "JetBrains Mono", monospace';
+        ctx.fillText('Timing: 9:00 AM – 5:00 PM  |  Call: 7999029169', 400, 678);
+        ctx.fillStyle = '#00E5FF';
+        ctx.font = 'bold 20px "JetBrains Mono", monospace';
+        ctx.fillText('WhatsApp: wa.me/917999029169  •  100% Online Setup', 400, 714);
+
+        // Caption update
+        const caption = `🚀 *${headline}*\n\n✨ *${p.name}* — *${p.priceLabel}*\n✅ ${p.desc}\n🎯 ${offer}\n\n🕘 Timing: 9:00 AM – 5:00 PM\n💬 WhatsApp: wa.me/917999029169\n📞 Call: 7999029169 🙏🙏`;
+        document.getElementById('promoCaptionPre').textContent = caption;
+        document.getElementById('promoWaLink').href = `https://wa.me/?text=${encodeURIComponent(caption)}`;
+      }
+
+      function populateDropdowns() {
+        const prodOpts = SAAS_PRODUCTS.map(p => `<option value="${esc(p.name)}">${esc(p.name)} (${p.priceLabel})</option>`).join('');
+        document.getElementById('rcProduct').innerHTML = prodOpts;
+        document.getElementById('leadProduct').innerHTML = prodOpts;
+        document.getElementById('promoProductSelect').innerHTML = SAAS_PRODUCTS.map(p => `<option value="${p.id}">${esc(p.name)} — ${p.priceLabel}</option>`).join('');
+      }
+
+      function renderAll() {
+        renderKPIs();
+        renderCRM();
+        renderReceiptHistory();
+        updateReceiptPreview();
+        renderPromoCanvas();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('[data-lang-btn]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.langBtn)));
+        document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeBtn)));
+        document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+        document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'))));
+
+        // CRM
+        document.getElementById('crmSearch').addEventListener('input', renderCRM);
+        document.getElementById('crmStageFilter').addEventListener('change', renderCRM);
+        document.getElementById('addLeadBtn').addEventListener('click', () => {
+          document.getElementById('leadModalTitle').textContent = '📈 Add New Lead';
+          document.getElementById('formLead').reset();
+          document.getElementById('leadId').value = '';
+          document.getElementById('leadFollowup').value = todayISO();
+          document.getElementById('modalLead').classList.add('open');
+        });
+        document.getElementById('leadProduct').addEventListener('change', e => {
+          const p = SAAS_PRODUCTS.find(x => x.name === e.target.value);
+          if (p) document.getElementById('leadAmount').value = p.price;
+        });
+        document.getElementById('formLead').addEventListener('submit', e => {
+          e.preventDefault();
+          const id = document.getElementById('leadId').value;
+          const obj = {
+            id: id || 'ld-' + Date.now().toString(36),
+            name: document.getElementById('leadName').value.trim(),
+            biz: document.getElementById('leadBiz').value.trim(),
+            phone: document.getElementById('leadPhone').value.replace(/\D/g, '').slice(-10),
+            stage: document.getElementById('leadStage').value,
+            product: document.getElementById('leadProduct').value,
+            amount: Number(document.getElementById('leadAmount').value || 0),
+            followup: document.getElementById('leadFollowup').value,
+            notes: document.getElementById('leadNotes').value.trim()
+          };
+          if (id) { const i = state.leads.findIndex(x => x.id === id); if (i >= 0) state.leads[i] = obj; }
+          else state.leads.unshift(obj);
+          saveState(); document.getElementById('modalLead').classList.remove('open'); renderAll(); toast('Lead saved!');
+        });
+
+        // Receipt
+        ['rcNo', 'rcDate', 'rcClient', 'rcPhone', 'rcBusiness', 'rcProduct', 'rcAmount', 'rcMode', 'rcRef', 'rcNote'].forEach(id => {
+          document.getElementById(id).addEventListener('input', updateReceiptPreview);
+        });
+        document.getElementById('rcProduct').addEventListener('change', e => {
+          const p = SAAS_PRODUCTS.find(x => x.name === e.target.value);
+          if (p) { document.getElementById('rcAmount').value = p.price; updateReceiptPreview(); }
+        });
+        document.getElementById('rcNewNoBtn').addEventListener('click', () => {
+          document.getElementById('rcNo').value = `RDS-2026-${Math.floor(100 + Math.random() * 900)}`;
+          document.getElementById('rcDate').value = todayISO();
+          updateReceiptPreview();
+        });
+        document.getElementById('rcSaveHistoryBtn').addEventListener('click', () => {
+          const cl = document.getElementById('rcClient').value.trim();
+          const amt = Number(document.getElementById('rcAmount').value || 0);
+          if (!cl || !amt) { toast('Client Name & Amount required!'); return; }
+          state.receipts.unshift({
+            id: 'rc-' + Date.now().toString(36),
+            no: document.getElementById('rcNo').value.trim(),
+            date: document.getElementById('rcDate').value || todayISO(),
+            client: cl, business: document.getElementById('rcBusiness').value.trim(),
+            phone: document.getElementById('rcPhone').value.replace(/\D/g, '').slice(-10),
+            product: document.getElementById('rcProduct').value,
+            amount: amt, mode: document.getElementById('rcMode').value,
+            ref: document.getElementById('rcRef').value.trim(),
+            note: document.getElementById('rcNote').value.trim()
+          });
+          saveState(); renderAll(); toast('Receipt saved to history!');
+        });
+        document.getElementById('rcPrintBtn').addEventListener('click', () => window.print());
+        document.getElementById('rcCopyWaBtn').addEventListener('click', () => copyText(buildReceiptWaText()));
+
+        // Promo
+        ['promoProductSelect', 'promoHeadline', 'promoOffer'].forEach(id => document.getElementById(id).addEventListener('input', renderPromoCanvas));
+        document.getElementById('promoCopyBtn').addEventListener('click', () => copyText(document.getElementById('promoCaptionPre').textContent));
+        document.getElementById('promoDownloadBtn').addEventListener('click', () => {
+          renderPromoCanvas();
+          const a = document.createElement('a');
+          a.href = document.getElementById('promoCanvas').toDataURL('image/png', 1.0);
+          a.download = `RDS_Promo_${document.getElementById('promoProductSelect').value}.png`;
+          a.click();
+          toast('Promo PNG downloaded!');
+        });
+
+        // PIN & Settings
+        document.getElementById('pinToggleBtn').addEventListener('click', () => {
+          if (isAdminUnlocked) { isAdminUnlocked = false; updatePinUI(); }
+          else requireAdmin(() => {});
+        });
+        document.getElementById('formPin').addEventListener('submit', e => {
+          e.preventDefault();
+          if (document.getElementById('pinInput').value.trim() === String(state.settings.adminPin || '1234')) {
+            isAdminUnlocked = true; updatePinUI();
+            const cb = pendingAdminCb; pendingAdminCb = null;
+            document.getElementById('modalPin').classList.remove('open');
+            if (cb) cb();
+          } else document.getElementById('pinErr').classList.remove('hidden');
+        });
+        document.getElementById('settingsBtn').addEventListener('click', () => document.getElementById('modalSettings').classList.add('open'));
+        document.getElementById('formChangePin').addEventListener('submit', e => {
+          e.preventDefault();
+          if (document.getElementById('oldPinInp').value.trim() !== String(state.settings.adminPin || '1234')) { toast('Wrong current PIN!'); return; }
+          const np = document.getElementById('newPinInp').value.trim();
+          if (np.length < 4) { toast('Minimum 4 digits!'); return; }
+          state.settings.adminPin = np; saveState(); e.target.reset(); toast('Admin PIN updated!');
+        });
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `RDS_Sales_OS_Backup_${todayISO()}.json`;
+          a.click();
+          toast('JSON backup exported!');
+        });
+        document.getElementById('importJsonInput').addEventListener('change', e => {
+          const f = e.target.files && e.target.files[0]; if (!f) return;
+          const r = new FileReader();
+          r.onload = ev => {
+            try {
+              const p = JSON.parse(ev.target.result);
+              if (!Array.isArray(p.leads)) throw new Error();
+              state = { ...buildDefaultState(), ...p };
+              saveState(); renderAll(); toast('Backup restored!');
+              document.getElementById('modalSettings').classList.remove('open');
+            } catch { toast('Invalid JSON file!'); }
+          };
+          r.readAsText(f);
+        });
+
+        // Cloud
+        const openCloud = () => {
+          const c = getFbCfg() || {};
+          document.getElementById('fbApiKey').value = c.apiKey || '';
+          document.getElementById('fbProjectId').value = c.projectId || '';
+          document.getElementById('fbAuthDomain').value = c.authDomain || '';
+          document.getElementById('fbAppId').value = c.appId || '';
+          document.getElementById('fbStorageBucket').value = c.storageBucket || '';
+          document.getElementById('fbMessagingSenderId').value = c.messagingSenderId || '';
+          document.getElementById('modalCloud').classList.add('open');
+        };
+        document.getElementById('cloudBadgeBtn').addEventListener('click', openCloud);
+        document.getElementById('cloudOpenBtn').addEventListener('click', openCloud);
+        document.getElementById('fbParseBtn').addEventListener('click', () => {
+          const raw = document.getElementById('fbRawPaste').value;
+          [['apiKey', 'fbApiKey'], ['projectId', 'fbProjectId'], ['authDomain', 'fbAuthDomain'], ['appId', 'fbAppId'], ['storageBucket', 'fbStorageBucket'], ['messagingSenderId', 'fbMessagingSenderId']].forEach(([k, id]) => {
+            const m = raw.match(new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`));
+            if (m && m[1]) document.getElementById(id).value = m[1].trim();
+          });
+          toast('Fields auto-filled!');
+        });
+        document.getElementById('fbConnectBtn').addEventListener('click', () => {
+          const cfg = {
+            apiKey: document.getElementById('fbApiKey').value.trim(),
+            projectId: document.getElementById('fbProjectId').value.trim(),
+            authDomain: document.getElementById('fbAuthDomain').value.trim(),
+            appId: document.getElementById('fbAppId').value.trim(),
+            storageBucket: document.getElementById('fbStorageBucket').value.trim(),
+            messagingSenderId: document.getElementById('fbMessagingSenderId').value.trim()
+          };
+          if (!cfg.apiKey || !cfg.projectId) { toast('apiKey & projectId required'); return; }
+          localStorage.setItem(FB_CFG_KEY, JSON.stringify(cfg));
+          document.getElementById('modalCloud').classList.remove('open');
+          initFirebase();
+        });
+        document.getElementById('fbPushBtn').addEventListener('click', () => pushToCloud(true));
+        document.getElementById('fbDisconnectBtn').addEventListener('click', () => {
+          localStorage.removeItem(FB_CFG_KEY);
+          if (unsub) { unsub(); unsub = null; }
+          isCloud = false; db = null; updateCloudBadge('local');
+          document.getElementById('modalCloud').classList.remove('open');
+        });
+      }
+
+      // Bootstrap
+      populateDropdowns();
+      document.getElementById('rcNo').value = `RDS-2026-${101 + state.receipts.length}`;
+      document.getElementById('rcDate').value = todayISO();
+      applyTheme(state.settings.theme || 'cyber-neon');
+      applyLang(state.settings.lang || 'en');
+      bindEvents();
+      renderAll();
+      initFirebase();
+    })();
+  </script>
+</body>
+</html>
