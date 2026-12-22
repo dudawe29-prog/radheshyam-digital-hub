@@ -490,9 +490,7 @@
     <nav class="hub-strip" aria-label="RDS Ecosystem Links">
       <span class="text-[10px] font-mono uppercase tracking-wider mr-1" style="color:var(--text-muted)">RDS Suite:</span>
       <a class="hub-link" href="https://dudawe29-prog.github.io/radheshyam-digital-hub/index.html" target="_blank" rel="noopener noreferrer">📱 <span data-i18n="hubMenu">Digital Menu</span> ↗</a>
-      <a class="hub-link" href="https://dudawe29-prog.github.io/radheshyam-digital-hub/receipt.html" target="_blank" rel="noopener noreferrer">🧾 <span data-i18n="hubReceipt">UPI Receipt</span> ↗</a>
-      <a class="hub-link" href="https://dudawe29-prog.github.io/radheshyam-digital-hub/crm.html" target="_blank" rel="noopener noreferrer">📈 <span data-i18n="hubCrm">B2B CRM</span> ↗</a>
-      <a class="hub-link" href="https://dudawe29-prog.github.io/radheshyam-digital-hub/promo.html" target="_blank" rel="noopener noreferrer">🎬 <span data-i18n="hubPromo">Promo Card</span> ↗</a>
+      <a class="hub-link" href="https://dudawe29-prog.github.io/radheshyam-digital-hub/sales-os.html" target="_blank" rel="noopener noreferrer">💰 <span data-i18n="hubSales">Sales OS (v1.0)</span> ↗</a>
       <span class="hub-link active">⚡ <span data-i18n="hubOs">Tech &amp; Team OS (v6.0)</span></span>
     </nav>
 
@@ -1228,6 +1226,7 @@ service cloud.firestore {
       const I18N = {
         en: {
           hubMenu: 'Digital Menu',
+          hubSales: 'Sales OS (v1.0)',
           hubReceipt: 'UPI Receipt',
           hubCrm: 'B2B CRM',
           hubPromo: 'Promo Card',
@@ -1471,6 +1470,7 @@ service cloud.firestore {
         },
         hi: {
           hubMenu: 'डिजिटल मेनू',
+          hubSales: 'सेल्स OS (v1.0)',
           hubReceipt: 'UPI रसीद',
           hubCrm: 'B2B CRM',
           hubPromo: 'प्रोमो कार्ड',
@@ -3131,16 +3131,14 @@ ENGINEERING REQUIREMENTS:
         const hi = getLang() === 'hi';
         const map = {
           'SOP-00': [
-            { label: hi ? '📈 B2B CRM खोलें' : '📈 Open B2B CRM', href: `${HUB_BASE}/crm.html`, ext: true },
-            { label: hi ? '🎬 प्रोमो कार्ड' : '🎬 Open Promo Card', href: `${HUB_BASE}/promo.html`, ext: true }
+            { label: hi ? '💰 Sales OS खोलें (CRM + Promo)' : '💰 Open Sales OS (CRM + Promo)', href: `${HUB_BASE}/sales-os.html`, ext: true }
           ],
           'SOP-01': [
             { label: hi ? '❓ डिस्कवरी बैंक' : '❓ Discovery Bank', tab: 'questions' },
-            { label: hi ? '📈 B2B CRM खोलें' : '📈 Open B2B CRM', href: `${HUB_BASE}/crm.html`, ext: true }
+            { label: hi ? '💰 Sales OS खोलें' : '💰 Open Sales OS', href: `${HUB_BASE}/sales-os.html`, ext: true }
           ],
           'SOP-02': [
-            { label: hi ? '🧾 UPI रसीद खोलें' : '🧾 Open UPI Receipt', href: `${HUB_BASE}/receipt.html`, ext: true },
-            { label: hi ? '📈 B2B CRM खोलें' : '📈 Open B2B CRM', href: `${HUB_BASE}/crm.html`, ext: true }
+            { label: hi ? '💰 Sales OS खोलें (UPI Receipt)' : '💰 Open Sales OS (UPI Receipt)', href: `${HUB_BASE}/sales-os.html`, ext: true }
           ],
           'SOP-03': [
             { label: hi ? '📦 5 प्रोडक्ट प्लेबुक्स' : '📦 5 Product Playbooks', subtab: 'playbooks' },
@@ -3151,11 +3149,10 @@ ENGINEERING REQUIREMENTS:
             { label: hi ? '🧩 फीचर बोर्ड' : '🧩 Feature Board', tab: 'features' }
           ],
           'SOP-05': [
-            { label: hi ? '🧾 UPI रसीद खोलें' : '🧾 Open UPI Receipt', href: `${HUB_BASE}/receipt.html`, ext: true },
-            { label: hi ? '📈 B2B CRM खोलें' : '📈 Open B2B CRM', href: `${HUB_BASE}/crm.html`, ext: true }
+            { label: hi ? '💰 Sales OS खोलें (Renewal + Receipt)' : '💰 Open Sales OS (Renewal + Receipt)', href: `${HUB_BASE}/sales-os.html`, ext: true }
           ],
           'SOP-06': [
-            { label: hi ? '📈 B2B CRM खोलें' : '📈 Open B2B CRM', href: `${HUB_BASE}/crm.html`, ext: true },
+            { label: hi ? '💰 Sales OS खोलें' : '💰 Open Sales OS', href: `${HUB_BASE}/sales-os.html`, ext: true },
             { label: hi ? '🚀 रोडमैप व लॉग' : '🚀 Roadmap & Log', tab: 'roadmap' }
           ]
         };
